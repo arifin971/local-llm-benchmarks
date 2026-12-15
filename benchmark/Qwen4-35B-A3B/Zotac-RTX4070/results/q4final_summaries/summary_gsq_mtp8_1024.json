@@ -1,0 +1,88 @@
+{
+  "mode": "poly",
+  "label": "GSQ_MTP8_1024",
+  "ts_utc": "20261215T191832Z",
+  "gate_gib": 7.0,
+  "target_gib": 8.0,
+  "ple": "mmap",
+  "drafter": "mtp8",
+  "ram_floor_gib": 5.0,
+  "args": [
+    "--model",
+    "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "--max-context",
+    "200000",
+    "--expert-profile",
+    "expert-profile.txt",
+    "--kv",
+    "nvfp4",
+    "--vram-reserve-mib",
+    "960",
+    "--threads",
+    "16",
+    "--vram-pool",
+    "--ram-experts-mib",
+    "1024",
+    "--pool-uncached",
+    "--window",
+    "8",
+    "--mtp-window",
+    "8"
+  ],
+  "load_ram_min_gib": 13.250892639160156,
+  "engine_pid": 3400,
+  "tier_attempts": [
+    {
+      "tier": 180000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=4.951 < 5.0')",
+      "min_gib": 4.951210021972656
+    },
+    {
+      "tier": 170000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=4.861 < 5.0')",
+      "min_gib": 4.860851287841797
+    },
+    {
+      "tier": 160000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=4.967 < 5.0')",
+      "min_gib": 4.967254638671875
+    }
+  ],
+  "carrier": {
+    "label": "CARRIER",
+    "phase": "carrier",
+    "ok": true,
+    "genwin": 100.9,
+    "prefill_tps": 3102.4,
+    "draft_accepted": 711,
+    "draft_n": 919,
+    "elapsed_s": 68.76,
+    "prompt_tokens": 179983,
+    "completion_tokens": 1024,
+    "cum_ram_min_gib": 5.701301574707031
+  },
+  "results": [
+    {
+      "label": "RQ01",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 99.6,
+      "prefill_tps": 3024.3,
+      "draft_accepted": 263,
+      "draft_n": 318,
+      "elapsed_s": 63.78,
+      "prompt_tokens": 180094,
+      "completion_tokens": 393,
+      "cum_ram_min_gib": 5.362262725830078
+    }
+  ],
+  "global_ram_min_gib": 4.860851287841797,
+  "cum_ram_min_gib": 4.860851287841797,
+  "floor_pass": false,
+  "preferred_pass": false,
+  "target8_pass": false,
+  "gate_pass": false
+}

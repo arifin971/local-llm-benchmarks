@@ -1,0 +1,101 @@
+{
+  "mode": "poly",
+  "label": "GSQ_MTP8_FINAL",
+  "ts_utc": "20261215T191158Z",
+  "gate_gib": 7.0,
+  "target_gib": 8.0,
+  "ple": "mmap",
+  "drafter": "mtp8",
+  "ram_floor_gib": 5.0,
+  "args": [
+    "--model",
+    "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "--max-context",
+    "200000",
+    "--expert-profile",
+    "expert-profile.txt",
+    "--kv",
+    "nvfp4",
+    "--vram-reserve-mib",
+    "960",
+    "--threads",
+    "16",
+    "--vram-pool",
+    "--ram-experts-mib",
+    "2048",
+    "--pool-uncached",
+    "--window",
+    "8",
+    "--mtp-window",
+    "8"
+  ],
+  "load_ram_min_gib": 14.658855438232422,
+  "engine_pid": 22112,
+  "tier_attempts": [
+    {
+      "tier": 180000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=4.987 < 5.0')",
+      "min_gib": 4.986644744873047
+    },
+    {
+      "tier": 170000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=4.999 < 5.0')",
+      "min_gib": 4.999141693115234
+    },
+    {
+      "tier": 160000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=4.940 < 5.0')",
+      "min_gib": 4.9402618408203125
+    }
+  ],
+  "carrier": {
+    "label": "CARRIER",
+    "phase": "carrier",
+    "ok": true,
+    "genwin": 83.7,
+    "prefill_tps": 2972.4,
+    "draft_accepted": 676,
+    "draft_n": 915,
+    "elapsed_s": 73.45,
+    "prompt_tokens": 179983,
+    "completion_tokens": 1024,
+    "cum_ram_min_gib": 5.165443420410156
+  },
+  "results": [
+    {
+      "label": "RQ01",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 109.3,
+      "prefill_tps": 3020.6,
+      "draft_accepted": 185,
+      "draft_n": 206,
+      "elapsed_s": 62.22,
+      "prompt_tokens": 180094,
+      "completion_tokens": 259,
+      "cum_ram_min_gib": 5.165443420410156
+    },
+    {
+      "label": "RQ02",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 105.0,
+      "prefill_tps": 3068.0,
+      "draft_accepted": 212,
+      "draft_n": 267,
+      "elapsed_s": 62.45,
+      "prompt_tokens": 180062,
+      "completion_tokens": 350,
+      "cum_ram_min_gib": 5.052490234375
+    }
+  ],
+  "global_ram_min_gib": 4.9402618408203125,
+  "cum_ram_min_gib": 4.9402618408203125,
+  "floor_pass": false,
+  "preferred_pass": false,
+  "target8_pass": false,
+  "gate_pass": false
+}

@@ -1,0 +1,60 @@
+{
+  "mode": "poly",
+  "label": "UD_MTP8_FINAL",
+  "ts_utc": "20261215T190908Z",
+  "gate_gib": 7.0,
+  "target_gib": 8.0,
+  "ple": "mmap",
+  "drafter": "mtp8",
+  "ram_floor_gib": 5.0,
+  "args": [
+    "--model",
+    "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "--max-context",
+    "200000",
+    "--expert-profile",
+    "expert-profile.txt",
+    "--vram-reserve-mib",
+    "960",
+    "--kv",
+    "nvfp4",
+    "--threads",
+    "16",
+    "--vram-pool",
+    "--ram-experts-mib",
+    "2048",
+    "--pool-uncached",
+    "--window",
+    "8",
+    "--mtp-window",
+    "8"
+  ],
+  "load_ram_min_gib": 14.052051544189453,
+  "engine_pid": 49940,
+  "tier_attempts": [
+    {
+      "tier": 180000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=4.849 < 5.0')",
+      "min_gib": 4.8487396240234375
+    },
+    {
+      "tier": 170000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=4.664 < 5.0')",
+      "min_gib": 4.66357421875
+    },
+    {
+      "tier": 160000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=4.628 < 5.0')",
+      "min_gib": 4.6278228759765625
+    }
+  ],
+  "global_ram_min_gib": 4.6278228759765625,
+  "cum_ram_min_gib": 4.6278228759765625,
+  "floor_pass": false,
+  "preferred_pass": false,
+  "target8_pass": false,
+  "gate_pass": false
+}

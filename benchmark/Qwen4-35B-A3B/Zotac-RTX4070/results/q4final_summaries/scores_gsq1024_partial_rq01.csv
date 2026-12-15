@@ -1,0 +1,2 @@
+TaskID,Category,StrictPass,SemanticPass,Detail
+RQ01,executable_coding,True,True,harness rc=0 out=PASS err=
