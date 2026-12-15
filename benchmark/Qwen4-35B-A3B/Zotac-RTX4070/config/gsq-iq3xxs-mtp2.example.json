@@ -1,0 +1,31 @@
+{
+  "_comment": "Sanitized example of the sealed GSQ-RCO IQ3_XXS MTP2 baseline. Replace every <PLACEHOLDER> with local paths. Strata setup/launch may derive additional args; the effective sealed argv is documented in docs/CONFIGURATION.md.",
+  "model_name": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+  "port": 8080,
+  "effort": "high",
+  "thinking": "on",
+  "drafting": "off",
+  "qwen4_mtp_mode": "on",
+  "qwen4_mtp_spec": 2,
+  "qwen4_mtp": "<MTP_SIDECAR_DIR>",
+  "tokenizer": "<PACK_DIR>\\tokenizer",
+  "own_gguf_dir": "<MODEL_DIR>",
+  "env": {
+    "STRATA_SPEC_COST": "1",
+    "STRATA_RAM_KEEP_GIB": "12"
+  },
+  "args": [
+    "--pack", "<PACK_DIR>",
+    "--native", "<MODEL_DIR>\\trunk40-GSQ-RCO-IQ3_XXS.gguf",
+    "--native-dense-gguf", "<MODEL_DIR>\\trunk40-GSQ-RCO-IQ3_XXS.gguf",
+    "--ple-gguf", "<MODEL_DIR>\\<Q8_PLE_FILE>.gguf",
+    "--expert-profile", "<MODEL_DIR>\\expert-profile-40x256.bin",
+    "--expert-cache", "auto",
+    "--vram-reserve-mib", "960",
+    "--max-context", "224000",
+    "--kv-resident", "20480",
+    "--prefill", "4096",
+    "--kv", "q4_0",
+    "--spec", "2"
+  ]
+}
