@@ -1,0 +1,26 @@
+{
+  "mode": "poly",
+  "label": "UD_NVFP4_2048",
+  "ts_utc": "20261215T153457Z",
+  "args": [
+    "--model",
+    "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "--max-context",
+    "200000",
+    "--expert-profile",
+    "expert-profile.txt",
+    "--vram-reserve-mib",
+    "960",
+    "--kv",
+    "nvfp4",
+    "--threads",
+    "16",
+    "--vram-pool",
+    "--ram-experts-mib",
+    "2048",
+    "--pool-uncached"
+  ],
+  "load_ram_min_gib": 16.472686767578125,
+  "error": "RuntimeError('RAM_ABORT min=6.957 < 7.0')",
+  "cum_ram_min_gib": 6.956714630126953
+}

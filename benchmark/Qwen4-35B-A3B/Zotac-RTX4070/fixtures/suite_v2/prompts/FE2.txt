@@ -1,0 +1,24 @@
+Build a small single-page web app. Output exactly one file block in this format and nothing else:
+
+===FILE: index.html ===
+<complete HTML document with inline <style> and inline <script>; no external resources>
+===END FILE===
+
+Requirements:
+- Title heading <h1>Plant Care Tracker</h1>.
+- Use exactly this data array in your script (same names, order, values):
+  const PLANTS = [
+    {name:"Boston Fern", waterDays:3, light:"Low"},
+    {name:"Golden Pothos", waterDays:7, light:"Medium"},
+    {name:"Monstera Deliciosa", waterDays:10, light:"Bright"},
+    {name:"Snake Plant", waterDays:14, light:"Low"},
+    {name:"Fiddle Leaf Fig", waterDays:9, light:"Bright"},
+    {name:"Peace Lily", waterDays:5, light:"Medium"}
+  ];
+- Render the currently visible plants as <li> items inside a <ul>. Each <li> must show the plant name and the text "Every N days" where N is that plant's waterDays.
+- A search input with placeholder "Search plants" filters plants by case-insensitive substring match on the name.
+- A <select> light filter with options "All", "Low", "Medium", "Bright" filters by exact light value ("All" shows every plant). Search and light filters combine (both apply).
+- A count line with the text formats "Showing 6 plants" (update the number as filters change).
+- Clicking a plant <li> toggles a details line for that plant containing the exact text "Water in N days" where N is its waterDays value. Clicking again hides it.
+- Filtering re-renders the list. Clearing the search box restores plants (subject to the light filter).
+- Keep it dependency-free vanilla HTML/CSS/JS. The page must load without console errors.

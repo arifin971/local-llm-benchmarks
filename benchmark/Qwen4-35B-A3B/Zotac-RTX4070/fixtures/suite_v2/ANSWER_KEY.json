@@ -1,0 +1,10 @@
+{
+  "COD2": "validators/validate_v2.py cod2",
+  "SQL2": "validators/validate_v2.py sql2",
+  "RET2": {
+    "early": "V2-EMBER-4821-XQ",
+    "mid": "V2-MID-7733-KP",
+    "late": "V2-COBALT-9034-ZM"
+  },
+  "FE2": "validators/validate_v2_frontend.py"
+}

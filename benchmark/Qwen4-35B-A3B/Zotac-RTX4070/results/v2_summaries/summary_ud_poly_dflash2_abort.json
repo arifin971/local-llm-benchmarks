@@ -1,0 +1,28 @@
+{
+  "mode": "poly",
+  "label": "UD_NVFP4_2048_DFLASH2",
+  "ts_utc": "20261215T153724Z",
+  "args": [
+    "--model",
+    "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "--max-context",
+    "200000",
+    "--expert-profile",
+    "expert-profile.txt",
+    "--vram-reserve-mib",
+    "960",
+    "--kv",
+    "nvfp4",
+    "--threads",
+    "16",
+    "--vram-pool",
+    "--ram-experts-mib",
+    "2048",
+    "--pool-uncached",
+    "--dflash2",
+    "C:\\\\StrataData\\\\polystrata\\\\dflash2"
+  ],
+  "load_ram_min_gib": 16.156375885009766,
+  "error": "RuntimeError('RAM_ABORT min=6.949 < 7.0')",
+  "cum_ram_min_gib": 6.948677062988281
+}

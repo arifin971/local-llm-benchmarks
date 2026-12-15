@@ -1,0 +1,12 @@
+{
+  "raw": {
+    "strict_pass": true,
+    "genwin": 71.8,
+    "elapsed_s": 95.51,
+    "prompt_tokens": 180122
+  },
+  "assisted": {
+    "strict_pass": true,
+    "note": "repair not triggered: raw passed"
+  }
+}

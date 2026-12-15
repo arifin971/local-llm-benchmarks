@@ -1,0 +1,18 @@
+ACCURACY-FIRST V2 (v1.1.0) — EXECUTED-SCRIPT SHA-256 MANIFEST
+Published runners/ are path-parameterized copies of these executed originals
+(env-var defaults replace absolute host paths; logic unchanged). Hashes computed 2026-12-15.
+
+3735BEA7670A8AA5E22360A82DD25B4BD164DF20A45200D817880038C682917C  run_v2_session.py
+B2CD840E03E7BB24AC875429799D1761D2642744202323EA74987315F2974F79  validate_v2.py
+E7E2E45DD70A36647D65D4A40DB59F65C81C17D0C28A9E41A985546545C5F861  validate_v2_frontend.py
+5493C2C4C1E56ECE0AAD2A93358E78F9EDCB244F535BE9A58CE6F4D77BEFA9A2  frontend_validate_v2.cjs
+6755C320F29B2C17B52157C7972DD7F0E633C09B74F4E58200F4EF09F87E6187  make_v2_suite.py
+73DED2586E04305B5F979C5320B393C36B787A9E35C0C483DAD2E0F52C5B5A09  run_selfrepair.py (COD3; not republished as runner)
+D9F127D8F320286896B12120CCFFF3FB5B76F894452B4B1378C8C372B3994299  run_rq08_selfrepair.py (not republished as runner)
+E8C24F13353292A2215890D716E599D1A073A50D9F0E66EF359D01FB1CCBAAD6  validate_cod3.py (not republished as runner)
+
+VALIDATOR SELF-TESTS (before model runs): COD2/SQL2/RET2/FE2/COD3 validators all PASS on
+known-good synthetic solutions (exit 0); COD2 validator correctly FAILs the prompt text itself.
+
+MEASUREMENT SUMMARIES in results/v2_summaries/ are byte-level copies of session summary.json
+files with absolute paths scrubbed to basenames (values unchanged).

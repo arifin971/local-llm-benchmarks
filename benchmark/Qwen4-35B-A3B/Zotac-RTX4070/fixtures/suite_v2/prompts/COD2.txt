@@ -1,0 +1,23 @@
+You will write a small Python module. Output ONLY one fenced python code block (```python ... ```) containing the complete module. No explanations.
+
+Implement exactly these two functions:
+
+1) parse_cents(text: str) -> int
+Parse a money amount string into integer cents.
+- Leading/trailing whitespace is ignored.
+- An optional leading '-' sign negates the amount (it appears before an optional '$': "-$12.00" is valid; "$-12.00" is NOT required to be valid).
+- An optional '$' may appear (after the optional sign).
+- Digits with optional thousands separators (commas) and an optional fractional part.
+- Examples: "$1,234.56" -> 123456; "-$12.00" -> -1200; "12.5" -> 1250; "12" -> 1200; "0" -> 0; "  $3.07 " -> 307.
+- Raise ValueError for invalid input: empty/whitespace-only, no digits, letters anywhere, more than one '.', a lone '$' or '-', or a fractional part with more than 2 digits (raise ValueError rather than rounding).
+
+2) summarize(entries: list[tuple[str, str]]) -> dict
+entries is a list of (category, amount_text) pairs; amount_text is parsed with parse_cents.
+Return a dict with exactly these keys:
+- "total_cents": sum of all parsed amounts (int)
+- "by_category": dict mapping each category to its total cents (int); categories with a zero net total are still included if they appear
+- "count": number of entries (int)
+- "largest_category": category with the greatest total; ties are broken by earliest first appearance in entries; None if entries is empty
+- "negative_count": number of entries whose parsed amount is < 0 (int)
+
+The module must be self-contained (standard library only) and importable without side effects.

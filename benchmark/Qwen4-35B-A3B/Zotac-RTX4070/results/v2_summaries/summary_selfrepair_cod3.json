@@ -1,0 +1,14 @@
+{
+  "raw": {
+    "pass": true,
+    "checks_failed": [],
+    "error": null,
+    "genwin": 104.1,
+    "elapsed_s": 12.73,
+    "completion_tokens": 1217
+  },
+  "assisted": {
+    "pass": true,
+    "note": "repair not triggered: raw passed"
+  }
+}

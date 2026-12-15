@@ -1,0 +1,13 @@
+Write ONE SQL query (SQLite dialect) that answers the question below. Output ONLY the SQL statement. No explanations, no markdown fences.
+
+Database schema:
+CREATE TABLE artists (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE tracks (id INTEGER PRIMARY KEY, artist_id INTEGER REFERENCES artists(id), title TEXT, price_cents INTEGER, active INTEGER);
+
+Data:
+INSERT INTO artists VALUES (1,'Nova Reyes'),(2,'Kite Parade'),(3,'Moss & Pine'),(4,'Glacier Club'),(5,'Paper Satellites');
+INSERT INTO tracks VALUES (1,1,'Aurora',499,1),(2,1,'Bloom',299,1),(3,1,'Comet',199,0),(4,2,'Drift',899,1),(5,2,'Ember',101,1),(6,2,'Fable',250,1),(7,3,'Grove',750,1),(8,3,'Harbor',750,1),(9,4,'Icecap',1200,1),(10,4,'Juniper',100,1),(11,4,'Kite',100,0),(12,5,'Lagoon',600,0),(13,5,'Meadow',600,0),(14,1,'Lumen',2,1);
+
+Question: For each artist who has at least 2 active tracks (active = 1), return the artist name, the total price_cents summed over that artist's ACTIVE tracks, and the count of active tracks.
+Return exactly three columns in this order: name, total_cents, n_tracks.
+Order rows by total_cents descending, then name ascending.
