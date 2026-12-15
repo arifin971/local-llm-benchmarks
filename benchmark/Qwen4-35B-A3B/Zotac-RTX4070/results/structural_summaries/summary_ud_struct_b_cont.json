@@ -1,0 +1,79 @@
+{
+  "mode": "poly_continue",
+  "config": "UD_STRUCT_B",
+  "ts_utc": "20261215T201405Z",
+  "floor_gib": 7.0,
+  "tier": 160000,
+  "args": [
+    "--model",
+    "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "--max-context",
+    "188000",
+    "--expert-profile",
+    "expert-profile.txt",
+    "--vram-reserve-mib",
+    "960",
+    "--kv",
+    "nvfp4",
+    "--threads",
+    "16",
+    "--vram-pool",
+    "--ram-experts-mib",
+    "2048",
+    "--pool-uncached",
+    "--window",
+    "8",
+    "--mtp-window",
+    "8"
+  ],
+  "env": {
+    "STRATA_COLD_POOL": "1"
+  },
+  "load_ram_min_gib": 12.589088439941406,
+  "engine_pid": 44580,
+  "carrier": {
+    "label": "CARRIER",
+    "phase": "carrier",
+    "ok": true,
+    "genwin": 42.0,
+    "prefill_tps": 2089.0,
+    "draft_accepted": 673,
+    "draft_n": 798,
+    "elapsed_s": 101.01,
+    "prompt_tokens": 160052,
+    "completion_tokens": 1024,
+    "cum_ram_min_gib": 7.626152038574219
+  },
+  "results": [
+    {
+      "label": "RQ09",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 38.7,
+      "prefill_tps": 1855.4,
+      "draft_accepted": 304,
+      "draft_n": 332,
+      "elapsed_s": 96.67,
+      "prompt_tokens": 160221,
+      "completion_tokens": 394,
+      "cum_ram_min_gib": 7.536914825439453
+    },
+    {
+      "label": "RQ10",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 33.8,
+      "prefill_tps": 1851.3,
+      "draft_accepted": 211,
+      "draft_n": 229,
+      "elapsed_s": 96.13,
+      "prompt_tokens": 160139,
+      "completion_tokens": 319,
+      "cum_ram_min_gib": 7.461978912353516
+    }
+  ],
+  "error": "RuntimeError('RAM_ABORT min=6.933 < 7.0')",
+  "cum_ram_min_gib": 6.932971954345703,
+  "gate_pass": false,
+  "preferred_pass": false
+}

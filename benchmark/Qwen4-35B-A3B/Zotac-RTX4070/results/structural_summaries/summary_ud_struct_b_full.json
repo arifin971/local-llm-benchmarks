@@ -1,0 +1,182 @@
+{
+  "mode": "poly",
+  "label": "UD_STRUCT_B_FULL",
+  "ts_utc": "20261215T195316Z",
+  "gate_gib": 7.0,
+  "target_gib": 8.0,
+  "ple": "mmap",
+  "drafter": "mtp8",
+  "ram_floor_gib": 7.0,
+  "env_extra": {
+    "STRATA_COLD_POOL": "1"
+  },
+  "args": [
+    "--model",
+    "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "--max-context",
+    "188000",
+    "--expert-profile",
+    "expert-profile.txt",
+    "--vram-reserve-mib",
+    "960",
+    "--kv",
+    "nvfp4",
+    "--threads",
+    "16",
+    "--vram-pool",
+    "--ram-experts-mib",
+    "2048",
+    "--pool-uncached",
+    "--window",
+    "8",
+    "--mtp-window",
+    "8"
+  ],
+  "load_ram_min_gib": 12.587039947509766,
+  "engine_pid": 36260,
+  "tier_attempts": [
+    {
+      "tier": 180000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=6.792 < 7.0')",
+      "min_gib": 6.791713714599609
+    },
+    {
+      "tier": 170000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=6.684 < 7.0')",
+      "min_gib": 6.683677673339844
+    },
+    {
+      "tier": 160000,
+      "ok": false,
+      "error": "RuntimeError('RAM_ABORT min=6.921 < 7.0')",
+      "min_gib": 6.920906066894531
+    }
+  ],
+  "carrier": {
+    "label": "CARRIER",
+    "phase": "carrier",
+    "ok": true,
+    "genwin": 46.6,
+    "prefill_tps": 1688.8,
+    "draft_accepted": 638,
+    "draft_n": 828,
+    "elapsed_s": 117.7,
+    "prompt_tokens": 160052,
+    "completion_tokens": 1024,
+    "cum_ram_min_gib": 7.3954620361328125
+  },
+  "results": [
+    {
+      "label": "RQ01",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 36.4,
+      "prefill_tps": 1892.7,
+      "draft_accepted": 129,
+      "draft_n": 148,
+      "elapsed_s": 89.57,
+      "prompt_tokens": 160163,
+      "completion_tokens": 176,
+      "cum_ram_min_gib": 7.3954620361328125
+    },
+    {
+      "label": "RQ02",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 31.4,
+      "prefill_tps": 1905.2,
+      "draft_accepted": 83,
+      "draft_n": 96,
+      "elapsed_s": 88.46,
+      "prompt_tokens": 160131,
+      "completion_tokens": 134,
+      "cum_ram_min_gib": 7.3954620361328125
+    },
+    {
+      "label": "RQ03",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 26.9,
+      "prefill_tps": 1768.3,
+      "draft_accepted": 60,
+      "draft_n": 79,
+      "elapsed_s": 95.27,
+      "prompt_tokens": 160137,
+      "completion_tokens": 123,
+      "cum_ram_min_gib": 7.2769775390625
+    },
+    {
+      "label": "RQ04",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 40.0,
+      "prefill_tps": 1811.3,
+      "draft_accepted": 68,
+      "draft_n": 88,
+      "elapsed_s": 91.02,
+      "prompt_tokens": 160169,
+      "completion_tokens": 98,
+      "cum_ram_min_gib": 7.2769775390625
+    },
+    {
+      "label": "RQ05",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 35.5,
+      "prefill_tps": 1779.1,
+      "draft_accepted": 203,
+      "draft_n": 255,
+      "elapsed_s": 99.38,
+      "prompt_tokens": 160161,
+      "completion_tokens": 327,
+      "cum_ram_min_gib": 7.2769775390625
+    },
+    {
+      "label": "RQ06",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 33.0,
+      "prefill_tps": 1861.6,
+      "draft_accepted": 91,
+      "draft_n": 94,
+      "elapsed_s": 90.73,
+      "prompt_tokens": 160113,
+      "completion_tokens": 152,
+      "cum_ram_min_gib": 7.2769775390625
+    },
+    {
+      "label": "RQ07",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 29.1,
+      "prefill_tps": 1780.3,
+      "draft_accepted": 77,
+      "draft_n": 93,
+      "elapsed_s": 95.37,
+      "prompt_tokens": 160143,
+      "completion_tokens": 154,
+      "cum_ram_min_gib": 7.222450256347656
+    },
+    {
+      "label": "RQ08",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 41.8,
+      "prefill_tps": 1799.1,
+      "draft_accepted": 472,
+      "draft_n": 575,
+      "elapsed_s": 105.61,
+      "prompt_tokens": 160109,
+      "completion_tokens": 690,
+      "cum_ram_min_gib": 7.222450256347656
+    }
+  ],
+  "global_ram_min_gib": 6.683677673339844,
+  "cum_ram_min_gib": 6.683677673339844,
+  "floor_pass": false,
+  "preferred_pass": false,
+  "target8_pass": false,
+  "gate_pass": false
+}
