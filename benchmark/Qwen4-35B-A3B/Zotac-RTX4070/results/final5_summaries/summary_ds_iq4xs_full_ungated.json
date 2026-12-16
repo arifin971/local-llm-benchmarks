@@ -1,0 +1,632 @@
+{
+  "schema": "final5_candidate_comparison_v1",
+  "mode": "poly",
+  "label": "C1_FULL_UNGATED",
+  "ts_utc": "20261216T143702Z",
+  "purpose": "Complete measured comparison of C1 (DeepSeek-distilled IQ4_XS, Poly MTP8) against the deployed sealed winner, matched 20 tasks at ~180K actual context. Ungated (3.0 GiB crash guard); mission gate >=6.0 GiB verdict FAILED (4.763), coding block passes.",
+  "candidate": {
+    "name": "C1 - Qwen4-35B-A3B DeepSeek-V4.1-Flash-Coding-Distilled IQ4_XS",
+    "model_file": "Qwen4-35B-A3B-DeepSeek-V4.1-Flash-Coding-Distilled-GGUF-IQ4_XS.gguf",
+    "model_bytes": 19661896672,
+    "model_sha256_verified": "5FF90B9BF86958E97E6E74B96D9568806256DC634B820E724D93733AF202168D",
+    "ple_file_bytes": 11520258240,
+    "ple_sha256_verified": "419B93856E79A6F2338160D98D3B6B75042C57786AF92C3010405B7B808DC4B4",
+    "config": "strata-qwen4-ds_iq4xs.json",
+    "config_sha256_pre_run": "8747C9C49C231F7CA40CB8C5918298DA8862ED9CA1F28513BB8F898123AAAE13",
+    "config_sha256_post_run": "9701923D26E314C900885418CC5A68E9A0111C3FD129BF46F1F66DFE8824E192",
+    "config_note": "The runner re-serializes the config on start/restore; content is semantically identical. The exact run argv in the session summary is authoritative."
+  },
+  "reference": {
+    "name": "Sealed winner - GSQ-RCO IQ3_XXS MTP2 (deployed, 127.0.0.1:8080)",
+    "matched20_raw": "19/20",
+    "matched20_assisted": "20/20",
+    "coding_raw": "15/15",
+    "frontend_raw": "4/5",
+    "frontend_assisted": "5/5",
+    "gen_median_tok_s": 105.194,
+    "prefill_tok_s_reference": 2739,
+    "retained_min_avail_gib": 7.605,
+    "engine_private_gib_idle_audit": 16.86,
+    "engine_ws_gib_idle_audit": 2.21,
+    "config_sha256": "84BB5063241851180D30BD1AEC3D0B2C7F2659C1040DD02231B0F71F33A7682F",
+    "sources": [
+      "docs/Q4FINAL_REPORT.md",
+      "docs/DISTILLED_FINAL.md",
+      "docs/FINAL5_REPORT.md",
+      "docs/BENCHMARKS.md"
+    ],
+    "paired_mission_note": "docs/BENCHMARKS.md also records a paired-mission re-run of the winner at 16/20 raw (17/20 validator-corrected). The frozen reference bar used for qualification is 19/20 raw / 20/20 assisted."
+  },
+  "conditions": {
+    "engine": "Strata 0.1.79 CUDA",
+    "kv": "nvfp4",
+    "threads": 4,
+    "vram_reserve_mib": 256,
+    "prompt_batch": 1024,
+    "stage_mib": 512,
+    "ram_experts_mib": 1024,
+    "pool_uncached": true,
+    "ple": "direct",
+    "ple_cache_rows": 262144,
+    "window": 8,
+    "mtp_window": 8,
+    "drafter": "mtp8",
+    "max_context": 192000,
+    "tier": 180000,
+    "actual_prompt_tokens_min": 180040,
+    "actual_prompt_tokens_max": 180680,
+    "ram_floor_gib_guard": 3.0,
+    "mission_gate_gib": 6.0,
+    "fresh": true,
+    "frontend_repair": true,
+    "task_max_tokens": 8192,
+    "frontend_max_tokens": 9216,
+    "runner": "run_mtp8_session.py (poly mode)",
+    "env_extra": {
+      "STRATA_PLE_CACHE_ROWS": "262144"
+    }
+  },
+  "accuracy": {
+    "matched20_raw": "19/20",
+    "matched20_assisted": "19/20",
+    "coding_raw": "15/15",
+    "coding_assisted": "15/15",
+    "frontend_raw": "4/5",
+    "frontend_assisted": "4/5",
+    "per_task": [
+      {
+        "task": "RQ01",
+        "phase": "coding",
+        "genwin_tok_s": 77.2,
+        "completion_tokens": 124,
+        "prompt_tokens": 180094,
+        "pass": true,
+        "note": "harness rc=0 out=PASS err="
+      },
+      {
+        "task": "RQ02",
+        "phase": "coding",
+        "genwin_tok_s": 93.0,
+        "completion_tokens": 130,
+        "prompt_tokens": 180062,
+        "pass": true,
+        "note": "harness rc=0 out=PASS err="
+      },
+      {
+        "task": "RQ03",
+        "phase": "coding",
+        "genwin_tok_s": 114.5,
+        "completion_tokens": 187,
+        "prompt_tokens": 180068,
+        "pass": true,
+        "note": "harness rc=0 out=PASS err="
+      },
+      {
+        "task": "RQ04",
+        "phase": "coding",
+        "genwin_tok_s": 122.9,
+        "completion_tokens": 109,
+        "prompt_tokens": 180100,
+        "pass": true,
+        "note": "harness rc=0 out=PASS err="
+      },
+      {
+        "task": "RQ05",
+        "phase": "coding",
+        "genwin_tok_s": 121.8,
+        "completion_tokens": 329,
+        "prompt_tokens": 180092,
+        "pass": true,
+        "note": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+      },
+      {
+        "task": "RQ06",
+        "phase": "coding",
+        "genwin_tok_s": 131.6,
+        "completion_tokens": 378,
+        "prompt_tokens": 180044,
+        "pass": true,
+        "note": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+      },
+      {
+        "task": "RQ07",
+        "phase": "coding",
+        "genwin_tok_s": 105.6,
+        "completion_tokens": 905,
+        "prompt_tokens": 180074,
+        "pass": true,
+        "note": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+      },
+      {
+        "task": "RQ08",
+        "phase": "coding",
+        "genwin_tok_s": 110.0,
+        "completion_tokens": 921,
+        "prompt_tokens": 180040,
+        "pass": true,
+        "note": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+      },
+      {
+        "task": "RQ09",
+        "phase": "coding",
+        "genwin_tok_s": 106.0,
+        "completion_tokens": 749,
+        "prompt_tokens": 180152,
+        "pass": true,
+        "note": "harness rc=0 out=PASS err="
+      },
+      {
+        "task": "RQ10",
+        "phase": "coding",
+        "genwin_tok_s": 139.1,
+        "completion_tokens": 388,
+        "prompt_tokens": 180070,
+        "pass": true,
+        "note": "harness rc=0 out=PASS err="
+      },
+      {
+        "task": "RQ11",
+        "phase": "coding",
+        "genwin_tok_s": 114.3,
+        "completion_tokens": 937,
+        "prompt_tokens": 180102,
+        "pass": true,
+        "note": "harness rc=0 out=PASS err="
+      },
+      {
+        "task": "RQ12",
+        "phase": "coding",
+        "genwin_tok_s": 118.6,
+        "completion_tokens": 564,
+        "prompt_tokens": 180070,
+        "pass": true,
+        "note": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+      },
+      {
+        "task": "RD01",
+        "phase": "coding",
+        "genwin_tok_s": 122.1,
+        "completion_tokens": 173,
+        "prompt_tokens": 180218,
+        "pass": true,
+        "note": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+      },
+      {
+        "task": "RD02",
+        "phase": "coding",
+        "genwin_tok_s": 106.0,
+        "completion_tokens": 219,
+        "prompt_tokens": 180316,
+        "pass": true,
+        "note": "harness rc=0 out=PASS err="
+      },
+      {
+        "task": "RD03",
+        "phase": "coding",
+        "genwin_tok_s": 119.7,
+        "completion_tokens": 149,
+        "prompt_tokens": 180198,
+        "pass": true,
+        "note": "harness rc=0 out=PASS err="
+      },
+      {
+        "task": "RF01",
+        "phase": "frontend",
+        "genwin_tok_s": 121.3,
+        "completion_tokens": 2889,
+        "prompt_tokens": 180680,
+        "pass": true,
+        "note": "build+Playwright PASS"
+      },
+      {
+        "task": "RF02",
+        "phase": "frontend",
+        "genwin_tok_s": 104.0,
+        "completion_tokens": 2063,
+        "prompt_tokens": 180566,
+        "pass": true,
+        "note": "build+Playwright PASS"
+      },
+      {
+        "task": "RF03",
+        "phase": "frontend",
+        "genwin_tok_s": 111.7,
+        "completion_tokens": 2739,
+        "prompt_tokens": 180526,
+        "pass": true,
+        "note": "build+Playwright PASS"
+      },
+      {
+        "task": "RF04",
+        "phase": "frontend",
+        "genwin_tok_s": 130.5,
+        "completion_tokens": 3169,
+        "prompt_tokens": 180606,
+        "pass": false,
+        "note": "Playwright: price_filter failed"
+      },
+      {
+        "task": "RF05",
+        "phase": "frontend",
+        "genwin_tok_s": 127.5,
+        "completion_tokens": 2008,
+        "prompt_tokens": 180660,
+        "pass": true,
+        "note": "build+Playwright PASS"
+      }
+    ],
+    "self_repair": {
+      "note": "not triggered: all coding tasks raw-passed"
+    },
+    "rf04_raw_checks": {
+      "h1": true,
+      "rows": true,
+      "search_no_match_empty": true,
+      "search_restore": true,
+      "price_filter": false,
+      "_prices": [],
+      "price_restore": true
+    },
+    "rf04_repair": {
+      "task": "RF04",
+      "raw_pass": false,
+      "assisted_pass": false,
+      "checks_failed_raw": [
+        "price_filter"
+      ],
+      "genwin": 111.1,
+      "elapsed_s": 92.22
+    },
+    "rf04_repair_validation": {
+      "task": "RF04",
+      "pass": false,
+      "checks": {
+        "h1": true,
+        "rows": true,
+        "search_no_match_empty": true,
+        "search_restore": true,
+        "price_filter": false,
+        "_prices": [],
+        "price_restore": true
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "h1": "Catalog Fix",
+      "screenshots": [
+        "RF04_desktop.png",
+        "RF04_mobile.png"
+      ],
+      "validator_rc": 0
+    },
+    "frontend_validation": {
+      "dir": "MTP8_poly_C1_FULL_UNGATED_20261216T143702Z_20261216T150421Z",
+      "passed": "4/5",
+      "per_task": {
+        "RF01": true,
+        "RF02": true,
+        "RF03": true,
+        "RF04": false,
+        "RF05": true
+      },
+      "note": "In-session validator ran normally (npm functional); RF04 fails price_filter only."
+    },
+    "c1": {
+      "recorded_pass": false,
+      "substantive_pass": false,
+      "returned": "visible empty; finish_reason=length at 256 tokens, all in reasoning_content",
+      "note": "Genuine budget/behavior failure: the model never emitted the JSON answer within the 256-token budget."
+    },
+    "rq08_repeat": {
+      "pass": true,
+      "genwin": 113.3,
+      "elapsed_s": 68.18
+    },
+    "rq08_repeat_note": "PASS; no isolation-policy block in this run.",
+    "fresh_suite": {
+      "COD2": {
+        "task": "COD2",
+        "pass": false,
+        "checks": {
+          "code_block": true
+        },
+        "error": "execution error: invalid literal for int() with base 10: '$1234'\nTraceback (most recent call last):\n  File \"C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\suite_v2\\validators\\validate_v2.py\", line 41, in check_cod2\n    eq(\"parse_1234_56\", mod.parse_cents(\"$1,234.56\"), 123456)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\du\\AppData\\Local\\Temp\\tmpnyhu91_8\\ledger.py\", line 52, in parse_cents\nValueError: invalid literal for int() with base 10: '$1234'\n"
+      },
+      "SQL2": {
+        "task": "SQL2",
+        "pass": true,
+        "checks": {
+          "single_statement": true,
+          "prompt_inserts_parsed": true,
+          "columns": true,
+          "rows_exact_ordered": true
+        },
+        "error": null
+      },
+      "RET2": {
+        "task": "RET2",
+        "pass": true,
+        "checks": {
+          "json_parsed": true,
+          "early_exact": true,
+          "mid_exact": true,
+          "late_exact": true
+        },
+        "error": null
+      },
+      "FE2": {
+        "pass": true
+      }
+    },
+    "cod2_note": "Real functional bug: parse_cents('$1,234.56') -> int('$1234') ValueError."
+  },
+  "performance": {
+    "genwin_all20": {
+      "n": 20,
+      "min": 77.2,
+      "median": 116.55,
+      "mean": 114.87,
+      "max": 139.1
+    },
+    "genwin_coding15": {
+      "n": 15,
+      "min": 77.2,
+      "median": 114.5,
+      "mean": 113.493,
+      "max": 139.1
+    },
+    "genwin_frontend5": {
+      "n": 5,
+      "min": 104.0,
+      "median": 121.3,
+      "mean": 119.0,
+      "max": 130.5
+    },
+    "carrier": {
+      "genwin_tok_s": 86.5,
+      "prefill_tok_s": 2581.5,
+      "draft_accepted": 662,
+      "draft_n": 825,
+      "prompt_tokens": 179983,
+      "completion_tokens": 1024,
+      "elapsed_s": 82.53
+    },
+    "task_prefill_tok_s": {
+      "n": 20,
+      "min": 3257.6,
+      "median": 3345.6,
+      "mean": 3330.585,
+      "max": 3385.1
+    },
+    "draft_acceptance_aggregate": {
+      "accepted": 14257,
+      "n": 16714,
+      "pct": 85.3
+    },
+    "mttp8_activation": "summary drafter=mtp8; argv --window 8 --mtp-window 8; draft acceptance measured",
+    "reference_gen_median_tok_s": 105.194,
+    "delta_pct_vs_reference_all20": 10.8,
+    "c2_comparison": {
+      "gen_median_tok_s": 123.5,
+      "delta_pct_c1_vs_c2": -5.63
+    }
+  },
+  "memory": {
+    "task_only_engine": {
+      "definition": "Benchmark engine process counters from proc_telemetry.csv (500 ms), not system-wide.",
+      "private_peak_gib": 15.718,
+      "private_peak_phase": "RF04_REPAIR",
+      "workingset_peak_gib": 18.216,
+      "workingset_peak_phase": "RF04_REPAIR",
+      "load_min_available_gib": 22.345
+    },
+    "gate_ladder": [
+      {
+        "phase": "CARRIER",
+        "completion_tokens": 1024,
+        "engine_ws_peak_gib": 13.858,
+        "min_available_gib": 9.667
+      },
+      {
+        "phase": "RQ01",
+        "completion_tokens": 124,
+        "engine_ws_peak_gib": 13.736,
+        "min_available_gib": 9.812
+      },
+      {
+        "phase": "RQ02",
+        "completion_tokens": 130,
+        "engine_ws_peak_gib": 13.621,
+        "min_available_gib": 9.85
+      },
+      {
+        "phase": "RQ03",
+        "completion_tokens": 187,
+        "engine_ws_peak_gib": 13.704,
+        "min_available_gib": 9.738
+      },
+      {
+        "phase": "RQ04",
+        "completion_tokens": 109,
+        "engine_ws_peak_gib": 13.645,
+        "min_available_gib": 9.72
+      },
+      {
+        "phase": "RQ05",
+        "completion_tokens": 329,
+        "engine_ws_peak_gib": 13.933,
+        "min_available_gib": 9.387
+      },
+      {
+        "phase": "RQ06",
+        "completion_tokens": 378,
+        "engine_ws_peak_gib": 14.125,
+        "min_available_gib": 9.027
+      },
+      {
+        "phase": "RQ07",
+        "completion_tokens": 905,
+        "engine_ws_peak_gib": 15.445,
+        "min_available_gib": 7.87
+      },
+      {
+        "phase": "RQ08",
+        "completion_tokens": 921,
+        "engine_ws_peak_gib": 15.528,
+        "min_available_gib": 7.78
+      },
+      {
+        "phase": "RQ09",
+        "completion_tokens": 749,
+        "engine_ws_peak_gib": 15.367,
+        "min_available_gib": 7.927
+      },
+      {
+        "phase": "RQ10",
+        "completion_tokens": 388,
+        "engine_ws_peak_gib": 14.078,
+        "min_available_gib": 8.224
+      },
+      {
+        "phase": "RQ11",
+        "completion_tokens": 937,
+        "engine_ws_peak_gib": 15.654,
+        "min_available_gib": 7.561
+      },
+      {
+        "phase": "RQ12",
+        "completion_tokens": 564,
+        "engine_ws_peak_gib": 14.316,
+        "min_available_gib": 8.758
+      },
+      {
+        "phase": "RD01",
+        "completion_tokens": 173,
+        "engine_ws_peak_gib": 13.699,
+        "min_available_gib": 9.566
+      },
+      {
+        "phase": "RD02",
+        "completion_tokens": 219,
+        "engine_ws_peak_gib": 14.015,
+        "min_available_gib": 9.174
+      },
+      {
+        "phase": "RD03",
+        "completion_tokens": 149,
+        "engine_ws_peak_gib": 13.744,
+        "min_available_gib": 9.476
+      },
+      {
+        "phase": "RF01",
+        "completion_tokens": 2889,
+        "engine_ws_peak_gib": 18.01,
+        "min_available_gib": 5.049
+      },
+      {
+        "phase": "RF02",
+        "completion_tokens": 2063,
+        "engine_ws_peak_gib": 17.556,
+        "min_available_gib": 5.831
+      },
+      {
+        "phase": "RF03",
+        "completion_tokens": 2739,
+        "engine_ws_peak_gib": 18.061,
+        "min_available_gib": 5.321
+      },
+      {
+        "phase": "RF04",
+        "completion_tokens": 3169,
+        "engine_ws_peak_gib": 17.145,
+        "min_available_gib": 5.668
+      },
+      {
+        "phase": "RF05",
+        "completion_tokens": 2008,
+        "engine_ws_peak_gib": 16.68,
+        "min_available_gib": 6.716
+      },
+      {
+        "phase": "C1",
+        "completion_tokens": null,
+        "engine_ws_peak_gib": 13.937,
+        "min_available_gib": 9.439
+      },
+      {
+        "phase": "RQ08R",
+        "completion_tokens": null,
+        "engine_ws_peak_gib": 17.076,
+        "min_available_gib": 6.334
+      },
+      {
+        "phase": "COD2",
+        "completion_tokens": null,
+        "engine_ws_peak_gib": 13.953,
+        "min_available_gib": 9.422
+      },
+      {
+        "phase": "SQL2",
+        "completion_tokens": null,
+        "engine_ws_peak_gib": 8.269,
+        "min_available_gib": 15.099
+      },
+      {
+        "phase": "FE2",
+        "completion_tokens": null,
+        "engine_ws_peak_gib": 12.245,
+        "min_available_gib": 11.082
+      },
+      {
+        "phase": "RET2",
+        "completion_tokens": null,
+        "engine_ws_peak_gib": 13.901,
+        "min_available_gib": 9.525
+      },
+      {
+        "phase": "RF04_REPAIR",
+        "completion_tokens": null,
+        "engine_ws_peak_gib": 18.216,
+        "min_available_gib": 4.763
+      }
+    ],
+    "mission_gate": {
+      "threshold_gib": 6.0,
+      "min_available_gib": 4.763,
+      "min_phase": "RF04_REPAIR",
+      "verdict": "FAILED",
+      "coding_block_floor_gib": 7.561,
+      "frontend_block_floor_gib": 5.049,
+      "rf04_repair_floor_gib": 4.763
+    },
+    "runner_floor_pass_note": "Raw summary floor_pass=true refers to the 3.0 GiB crash guard, not the 6.0 GiB mission gate; gate_pass (>=7.0) and target8_pass (>=8.0) are false."
+  },
+  "disclosures": [
+    "Ungated measurement: mission gate >=6.0 GiB FAILED (4.763 at RF04 repair; frontend block 5.049-6.716); coding block 7.561-9.850 passes.",
+    "C1 retrieval: budget exhausted in reasoning_content at 256 tokens (finish_reason=length; visible empty); genuine fail, not a format artifact.",
+    "RF04 one-attempt repair failed the same price_filter check (frontend assisted 4/5).",
+    "COD2 failed on a real input-parsing bug ($1,234.56), not a format check.",
+    "Config file re-serialized by the runner; pre-run and post-run hashes cited; exact argv in session summary.",
+    "No isolation-policy blocks occurred in this run (RD01 and RQ08 repeat both executed and passed).",
+    "No deployment change; the sealed winner remains deployed and was restored after the run."
+  ],
+  "evidence": {
+    "host_session_dir": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\MTP8_poly_C1_FULL_UNGATED_20261216T143702Z",
+    "host_run_log": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\evidence\\FINAL5_C1_FULL_UNGATED.out.txt",
+    "host_frontend_validation": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\frontend_validation\\MTP8_poly_C1_FULL_UNGATED_20261216T143702Z_20261216T150421Z\\validation_summary.json",
+    "host_rf04_repair_validation": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\frontend_validation\\MTP8_poly_C1_FULL_UNGATED_20261216T143702ZFIX_20261216T150708Z\\validation_summary.json",
+    "published_files_sha256": {
+      "session_summary_raw_ds_iq4xs_full_ungated.json": "FCF0CADE957251CE60A81D9352E1E4ED2D3A9D6E39D94D2B2A507C1AD774745E",
+      "scores_ds_iq4xs_full_ungated.csv": "51C40069F841514764E81347AD3D222A7394DBED4D069EC44813F9D44B54266A",
+      "frontend_validation_ds_iq4xs_ungated.json": "2C24970A2372BD019A2E7333148E6920B49D3F70D8F3A369CA3A880F877A1D75",
+      "frontend_rf04_repair_ds_iq4xs_ungated.json": "E85298465B1130558215A5FE294572E9B1ACC62BBAD865173B247FD938F31D79"
+    },
+    "published_hash_method": "SHA-256 of the published LF-normalized files (content identical to the host evidence; CRLF normalized to LF).",
+    "doc_sha256": "2AD25389227CAB8C0385CBB1A0C68A4F311804F6D8119598DFE12833DEEF5776",
+    "doc": "docs/C1_VS_WINNER.md"
+  },
+  "deployment": {
+    "changed": false,
+    "winner_retained": true,
+    "winner_restored": "WINNER_RESTORED ok=True model_id=qwen4-35b-a3b-gsq-rco-iq3_xxs pid=29128"
+  }
+}

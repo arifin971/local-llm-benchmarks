@@ -1,0 +1,16 @@
+TaskID,Category,StrictPass,SemanticPass,Detail
+RD01,executable_coding_multistep,True,True,isolated=PASS policy=accepted static policy v4 detail=PASS
+RD02,executable_coding_multistep,True,True,harness rc=0 out=PASS err=
+RD03,executable_coding_multistep,True,True,harness rc=0 out=PASS err=
+RQ01,executable_coding,True,True,harness rc=0 out=PASS err=
+RQ02,executable_coding,True,True,harness rc=0 out=PASS err=
+RQ03,executable_coding,True,True,harness rc=0 out=PASS err=
+RQ04,executable_coding_multistep,True,True,harness rc=0 out=PASS err=
+RQ05,executable_coding_multistep,True,True,isolated=PASS policy=accepted static policy v4 detail=PASS
+RQ06,executable_coding,True,True,isolated=PASS policy=accepted static policy v4 detail=PASS
+RQ07,executable_coding,True,True,isolated=PASS policy=accepted static policy v4 detail=PASS
+RQ08,executable_coding_multistep,True,True,isolated=PASS policy=accepted static policy v4 detail=PASS
+RQ09,executable_coding_multistep,True,True,harness rc=0 out=PASS err=
+RQ10,executable_coding,True,True,harness rc=0 out=PASS err=
+RQ11,executable_coding_multistep,True,True,harness rc=0 out=PASS err=
+RQ12,executable_coding_multistep,True,True,isolated=PASS policy=accepted static policy v4 detail=PASS

@@ -1,0 +1,77 @@
+{
+  "label": "MTP8_poly_C1_FULL_UNGATED_20261216T143702ZFIX",
+  "session_dir": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\MTP8_poly_C1_FULL_UNGATED_20261216T143702Z\\repair_RF04",
+  "ts_utc": "20261216T150708Z",
+  "results": [
+    {
+      "task": "RF01",
+      "label": "MTP8_poly_C1_FULL_UNGATED_20261216T143702ZFIX",
+      "pass": false,
+      "stage": "missing_response"
+    },
+    {
+      "task": "RF02",
+      "label": "MTP8_poly_C1_FULL_UNGATED_20261216T143702ZFIX",
+      "pass": false,
+      "stage": "missing_response"
+    },
+    {
+      "task": "RF03",
+      "label": "MTP8_poly_C1_FULL_UNGATED_20261216T143702ZFIX",
+      "pass": false,
+      "stage": "missing_response"
+    },
+    {
+      "task": "RF04",
+      "label": "MTP8_poly_C1_FULL_UNGATED_20261216T143702ZFIX",
+      "files": [
+        "package.json",
+        "vite.config.js",
+        "index.html",
+        "src/main.jsx",
+        "src/App.jsx",
+        "src/styles.css"
+      ],
+      "npm_install": {
+        "rc": 0,
+        "elapsed_s": 3.6,
+        "tail": "\nadded 63 packages in 4s\n"
+      },
+      "build": {
+        "rc": 0,
+        "elapsed_s": 0.7,
+        "tail": "ring chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.41 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.28 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-NMvBG24F.css  \u001b[39m\u001b[1m\u001b[2m  0.72 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.42 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-Cf5vQj_F.js   \u001b[39m\u001b[1m\u001b[2m144.25 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip: 46.45 kB\u001b[22m\n\u001b[32m\u00e2\u0153\u201c built in 279ms\u001b[39m\n"
+      },
+      "playwright": {
+        "task": "RF04",
+        "pass": false,
+        "checks": {
+          "h1": true,
+          "rows": true,
+          "search_no_match_empty": true,
+          "search_restore": true,
+          "price_filter": false,
+          "_prices": [],
+          "price_restore": true
+        },
+        "console_errors": [],
+        "page_errors": [],
+        "h1": "Catalog Fix",
+        "screenshots": [
+          "RF04_desktop.png",
+          "RF04_mobile.png"
+        ],
+        "validator_rc": 0
+      },
+      "pass": false
+    },
+    {
+      "task": "RF05",
+      "label": "MTP8_poly_C1_FULL_UNGATED_20261216T143702ZFIX",
+      "pass": false,
+      "stage": "missing_response"
+    }
+  ],
+  "passed": 0,
+  "total": 5
+}
