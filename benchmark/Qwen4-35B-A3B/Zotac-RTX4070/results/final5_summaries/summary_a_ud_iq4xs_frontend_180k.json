@@ -1,0 +1,150 @@
+{
+  "mode": "poly",
+  "label": "A_FE_25",
+  "ts_utc": "20261216T200806Z",
+  "gate_gib": 7.0,
+  "target_gib": 8.0,
+  "vram_reserve_mib": 256,
+  "prompt_batch": 1024,
+  "stage_mib": 512,
+  "env_extra": {
+    "STRATA_PLE_CACHE_ROWS": "262144"
+  },
+  "ple": "direct",
+  "drafter": "mtp8",
+  "ram_floor_gib": 2.5,
+  "no_spec": false,
+  "args": [
+    "--model",
+    "C:\\StrataData\\q4_challenger\\modelpath\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "--ple-gguf",
+    "C:\\StrataData\\q4_challenger\\modelpath\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "--max-context",
+    "192000",
+    "--expert-profile",
+    "C:\\StrataData\\polystrata\\PolyStrata-data\\packs\\qwen4-qwen4-35b-a3b-ud-iq4_xs\\expert-profile.txt",
+    "--vram-reserve-mib",
+    "256",
+    "--kv",
+    "nvfp4",
+    "--threads",
+    "4",
+    "--vram-pool",
+    "--ram-experts-mib",
+    "1024",
+    "--pool-uncached",
+    "--prompt-batch",
+    "1024",
+    "--stage-mib",
+    "512",
+    "--window",
+    "8",
+    "--mtp-window",
+    "8",
+    "--ple-direct"
+  ],
+  "load_ram_min_gib": 17.93160629272461,
+  "engine_pid": 50420,
+  "tier_attempts": [
+    {
+      "tier": 180000,
+      "ok": true,
+      "min_gib": 2.8704910278320312
+    }
+  ],
+  "results": [
+    {
+      "label": "RF01",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 65.5,
+      "prefill_tps": 2367.0,
+      "draft_accepted": 1925,
+      "draft_n": 2356,
+      "elapsed_s": 119.3,
+      "prompt_tokens": 180680,
+      "completion_tokens": 2803,
+      "cum_ram_min_gib": 2.8704910278320312
+    },
+    {
+      "label": "RF02",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 107.3,
+      "prefill_tps": 3235.8,
+      "draft_accepted": 1803,
+      "draft_n": 2190,
+      "elapsed_s": 80.24,
+      "prompt_tokens": 180566,
+      "completion_tokens": 2496,
+      "cum_ram_min_gib": 2.8704910278320312
+    },
+    {
+      "label": "RF03",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 102.8,
+      "prefill_tps": 3274.6,
+      "draft_accepted": 1583,
+      "draft_n": 1874,
+      "elapsed_s": 77.92,
+      "prompt_tokens": 180526,
+      "completion_tokens": 2232,
+      "cum_ram_min_gib": 2.8704910278320312
+    },
+    {
+      "label": "RF04",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 105.8,
+      "prefill_tps": 3247.2,
+      "draft_accepted": 1450,
+      "draft_n": 1671,
+      "elapsed_s": 75.59,
+      "prompt_tokens": 180606,
+      "completion_tokens": 2003,
+      "cum_ram_min_gib": 2.8704910278320312
+    },
+    {
+      "label": "RF05",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 121.6,
+      "prefill_tps": 3276.7,
+      "draft_accepted": 1652,
+      "draft_n": 1913,
+      "elapsed_s": 74.19,
+      "prompt_tokens": 180660,
+      "completion_tokens": 2192,
+      "cum_ram_min_gib": 2.8704910278320312
+    }
+  ],
+  "frontend_validation": {
+    "pass_by_task": {
+      "RF01": true,
+      "RF02": true,
+      "RF03": true,
+      "RF04": false,
+      "RF05": true
+    },
+    "dir": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\frontend_validation\\MTP8_poly_A_FE_25_20261216T200806Z_20261216T201557Z"
+  },
+  "frontend_self_repair": {
+    "task": "RF04",
+    "raw_pass": false,
+    "assisted_pass": false,
+    "checks_failed_raw": [
+      "search_no_match_empty",
+      "price_filter"
+    ],
+    "genwin": 89.0,
+    "elapsed_s": 88.66
+  },
+  "chosen_tier": 180000,
+  "global_ram_min_gib": 2.8704910278320312,
+  "cum_ram_min_gib": 2.8704910278320312,
+  "floor_pass": true,
+  "preferred_pass": false,
+  "target8_pass": false,
+  "gate_pass": false
+}

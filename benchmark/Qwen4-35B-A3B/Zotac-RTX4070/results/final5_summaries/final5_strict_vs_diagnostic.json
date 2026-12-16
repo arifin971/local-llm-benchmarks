@@ -1,0 +1,176 @@
+{
+  "schema": "final5_strict_vs_diagnostic_v2",
+  "created_utc": "2026-12-16",
+  "rule": "Strict scores are the frozen harness results recorded during each run. Diagnostic scores apply only the two corrections shown to be harness defects (RF04 hard-coded price filter; retrieval label prefix); genuine model failures (C2/A/winner RF04 search-empty, B1 RQ05 KeyError, A RQ08, C1 retrieval budget) remain failures.",
+  "corrections": {
+    "retrieval": "accept marker value with optional EARLY_CODE=/LATE_CODE= label prefix",
+    "rf04_price_filter": "derive max-price threshold from the model's rendered dataset instead of hard-coding 10 (validator frontend_validate_one_v2.cjs)"
+  },
+  "candidates": {
+    "C1": {
+      "coding_strict": "15/15",
+      "coding_assisted": "15/15",
+      "frontend_strict": "4/5",
+      "frontend_diagnostic": "5/5",
+      "matched20_raw_strict": "19/20",
+      "matched20_assisted_strict": "19/20",
+      "matched20_raw_diagnostic": "20/20",
+      "matched20_assisted_diagnostic": "20/20",
+      "retrieval_strict": "fail",
+      "retrieval_diagnostic": "fail",
+      "retrieval_detail": "no parsable JSON object",
+      "rf04_v2_pass": true,
+      "rf04_v2_checks": {
+        "h1": true,
+        "rows": true,
+        "search_no_match_empty": true,
+        "search_restore": true,
+        "price_filter_excludes": true,
+        "price_filter": true,
+        "_prices": [
+          12
+        ],
+        "_cheapest": 12,
+        "_baseline": 8,
+        "price_filter_narrows": true,
+        "price_restore": true
+      },
+      "rf04_strict_failed_checks": []
+    },
+    "C2": {
+      "coding_strict": "14/15",
+      "coding_assisted": "15/15",
+      "frontend_strict": "4/5",
+      "frontend_diagnostic": "4/5",
+      "matched20_raw_strict": "18/20",
+      "matched20_assisted_strict": "19/20",
+      "matched20_raw_diagnostic": "18/20",
+      "matched20_assisted_diagnostic": "19/20",
+      "retrieval_strict": "fail",
+      "retrieval_diagnostic": "pass",
+      "retrieval_detail": {
+        "returned_early": "EARLY_CODE=EMBER-7Q4M-91XK",
+        "returned_late": "LATE_CODE=COBALT-3N8P-62VF"
+      },
+      "rf04_v2_pass": false,
+      "rf04_v2_checks": {
+        "h1": true,
+        "rows": true,
+        "search_no_match_empty": false,
+        "search_restore": true,
+        "price_filter_excludes": true,
+        "price_filter": true,
+        "_prices": [
+          12
+        ],
+        "_cheapest": 12,
+        "_baseline": 8,
+        "price_filter_narrows": true,
+        "price_restore": true
+      },
+      "rf04_strict_failed_checks": [
+        "search_no_match_empty"
+      ]
+    },
+    "B1": {
+      "coding_strict": "14/15",
+      "coding_assisted": "15/15",
+      "frontend_strict": "4/5",
+      "frontend_diagnostic": "5/5",
+      "matched20_raw_strict": "18/20",
+      "matched20_assisted_strict": "19/20",
+      "matched20_raw_diagnostic": "19/20",
+      "matched20_assisted_diagnostic": "20/20",
+      "retrieval_strict": "fail",
+      "retrieval_diagnostic": "pass",
+      "retrieval_detail": {
+        "returned_early": "EARLY_CODE=EMBER-7Q4M-91XK",
+        "returned_late": "LATE_CODE=COBALT-3N8P-62VF"
+      },
+      "rf04_v2_pass": true,
+      "rf04_v2_checks": {
+        "h1": true,
+        "rows": true,
+        "search_no_match_empty": true,
+        "search_restore": true,
+        "price_filter_excludes": true,
+        "price_filter": true,
+        "_prices": [
+          12.25
+        ],
+        "_cheapest": 12.25,
+        "_baseline": 8,
+        "price_filter_narrows": true,
+        "price_restore": true
+      },
+      "rf04_strict_failed_checks": []
+    },
+    "A": {
+      "coding_strict": "14/15",
+      "coding_assisted": "15/15",
+      "coding_detail": "180K RQ08 failed; bounded self-repair passed; 170K/160K 15/15",
+      "frontend_strict": "4/5",
+      "frontend_diagnostic": "4/5",
+      "matched20_raw_strict": "18/20",
+      "matched20_assisted_strict": "19/20",
+      "matched20_raw_diagnostic": "18/20",
+      "matched20_assisted_diagnostic": "19/20",
+      "retrieval_strict": "not measured",
+      "retrieval_diagnostic": "not measured",
+      "retrieval_detail": "full session aborted at RF01 before extras",
+      "rf04_v2_pass": false,
+      "rf04_v2_checks": {
+        "h1": true,
+        "rows": true,
+        "search_no_match_empty": false,
+        "search_restore": true,
+        "price_filter_excludes": true,
+        "price_filter": true,
+        "_prices": [
+          12
+        ],
+        "_cheapest": 12,
+        "_baseline": 8,
+        "price_filter_narrows": true,
+        "price_restore": true
+      },
+      "rf04_strict_failed_checks": [
+        "search_no_match_empty",
+        "price_filter"
+      ]
+    },
+    "B2": {
+      "coding_strict": "15/15",
+      "coding_assisted": "15/15",
+      "coding_detail": "180K dedicated run 15/15",
+      "frontend_strict": "4/5",
+      "frontend_diagnostic": "5/5",
+      "matched20_raw_strict": "19/20",
+      "matched20_assisted_strict": "19/20",
+      "matched20_raw_diagnostic": "20/20",
+      "matched20_assisted_diagnostic": "20/20",
+      "retrieval_strict": "not measured",
+      "retrieval_diagnostic": "not measured",
+      "retrieval_detail": "full session aborted at RF01 before extras",
+      "rf04_v2_pass": true,
+      "rf04_v2_checks": {
+        "h1": true,
+        "rows": true,
+        "search_no_match_empty": true,
+        "search_restore": true,
+        "price_filter_excludes": true,
+        "price_filter": true,
+        "_prices": [
+          12
+        ],
+        "_cheapest": 12,
+        "_baseline": 8,
+        "price_filter_narrows": true,
+        "price_restore": true
+      },
+      "rf04_strict_failed_checks": [
+        "price_filter"
+      ]
+    }
+  }
+}

@@ -1,0 +1,315 @@
+{
+ "Winner": {
+  "quant": "GSQ RCO IQ3_XXS",
+  "context": "224K server / 180K measured",
+  "coding": [
+   15,
+   15
+  ],
+  "frontend_strict": [
+   4,
+   5
+  ],
+  "frontend_diag": [
+   4,
+   5
+  ],
+  "frontend_assisted": [
+   5,
+   5
+  ],
+  "matched_strict": [
+   19,
+   20
+  ],
+  "matched_assisted": [
+   20,
+   20
+  ],
+  "matched_diag": [
+   19,
+   20
+  ],
+  "matched_diag_assisted": [
+   20,
+   20
+  ],
+  "retrieval": "not measured (sealed)",
+  "fresh": "not measured (sealed)",
+  "hard": "not measured (sealed)",
+  "floor_gib": 7.605,
+  "qual_floor_gib": 7.605,
+  "floor_note": "retained qualification run",
+  "gen_median": 105.194,
+  "prefill_median": 2739.0,
+  "draft_pct": null,
+  "note": "Frozen qualification score. RF04 raw failure is genuine search_no_match_empty; repair passed."
+ },
+ "B1": {
+  "quant": "Fable IQ4_XS",
+  "context": "180K (192K ctx)",
+  "coding": [
+   14,
+   15
+  ],
+  "frontend_strict": [
+   4,
+   5
+  ],
+  "frontend_diag": [
+   5,
+   5
+  ],
+  "frontend_assisted": [
+   4,
+   5
+  ],
+  "matched_strict": [
+   18,
+   20
+  ],
+  "matched_assisted": [
+   19,
+   20
+  ],
+  "matched_diag": [
+   19,
+   20
+  ],
+  "matched_diag_assisted": [
+   20,
+   20
+  ],
+  "retrieval": "pass",
+  "fresh": "4/4",
+  "hard": "2/2",
+  "floor_gib": 6.702781677246094,
+  "qual_floor_gib": 6.702781677246094,
+  "floor_note": "full-suite minimum, 3.0 guard",
+  "gen_median": 118.5,
+  "prefill_median": 3378.3,
+  "draft_pct": 86.0,
+  "rf04_v2": true
+ },
+ "C1": {
+  "quant": "DeepSeek IQ4_XS",
+  "context": "180K (192K ctx)",
+  "coding": [
+   15,
+   15
+  ],
+  "frontend_strict": [
+   4,
+   5
+  ],
+  "frontend_diag": [
+   5,
+   5
+  ],
+  "frontend_assisted": [
+   4,
+   5
+  ],
+  "matched_strict": [
+   19,
+   20
+  ],
+  "matched_assisted": [
+   19,
+   20
+  ],
+  "matched_diag": [
+   20,
+   20
+  ],
+  "matched_diag_assisted": [
+   20,
+   20
+  ],
+  "retrieval": "fail",
+  "fresh": "3/4",
+  "hard": "1/2",
+  "floor_gib": 4.762565612792969,
+  "qual_floor_gib": 4.762565612792969,
+  "floor_note": "full-suite minimum, 3.0 guard",
+  "gen_median": 116.55,
+  "prefill_median": 3345.6000000000004,
+  "draft_pct": 85.3,
+  "rf04_v2": true
+ },
+ "C2": {
+  "quant": "DeepSeek Q4_K_M",
+  "context": "180K (192K ctx)",
+  "coding": [
+   14,
+   15
+  ],
+  "frontend_strict": [
+   4,
+   5
+  ],
+  "frontend_diag": [
+   4,
+   5
+  ],
+  "frontend_assisted": [
+   4,
+   5
+  ],
+  "matched_strict": [
+   18,
+   20
+  ],
+  "matched_assisted": [
+   19,
+   20
+  ],
+  "matched_diag": [
+   18,
+   20
+  ],
+  "matched_diag_assisted": [
+   19,
+   20
+  ],
+  "retrieval": "pass",
+  "fresh": "3/4",
+  "hard": "2/2",
+  "floor_gib": 3.178752899169922,
+  "qual_floor_gib": 3.178752899169922,
+  "floor_note": "full-suite minimum, 3.0 guard",
+  "gen_median": 123.5,
+  "prefill_median": 3147.35,
+  "draft_pct": 86.4,
+  "rf04_v2": false
+ },
+ "A": {
+  "quant": "original UD-IQ4_XS (MTP8)",
+  "context": "180K (192K ctx), frontend-only run",
+  "coding": [
+   14,
+   15
+  ],
+  "frontend_strict": [
+   4,
+   5
+  ],
+  "frontend_diag": [
+   4,
+   5
+  ],
+  "frontend_assisted": [
+   4,
+   5
+  ],
+  "matched_strict": [
+   18,
+   20
+  ],
+  "matched_assisted": [
+   19,
+   20
+  ],
+  "matched_diag": [
+   18,
+   20
+  ],
+  "matched_diag_assisted": [
+   19,
+   20
+  ],
+  "retrieval": "not measured (frontend-only)",
+  "fresh": "not measured",
+  "hard": "2/2",
+  "floor_gib": 2.8704910278320312,
+  "qual_floor_gib": 3.93,
+  "floor_note": "frontend-only at 2.5 diagnostic guard; 180K full-coding floor was 3.930 (A) / 3.954 (B2) before RF01 abort",
+  "gen_median": 105.8,
+  "prefill_median": 3247.2,
+  "draft_pct": 84.1,
+  "rf04_v2": false,
+  "frontend_pass_by_task": {
+   "RF01": true,
+   "RF02": true,
+   "RF03": true,
+   "RF04": false,
+   "RF05": true
+  },
+  "frontend_self_repair": {
+   "task": "RF04",
+   "raw_pass": false,
+   "assisted_pass": false,
+   "checks_failed_raw": [
+    "search_no_match_empty",
+    "price_filter"
+   ],
+   "genwin": 89.0,
+   "elapsed_s": 88.66
+  },
+  "coding_note": "180K: 14/15 (RQ08 failed; self-repair passed to 15/15 assisted); 170K and 160K: 15/15"
+ },
+ "B2": {
+  "quant": "Fable Q4_K_M",
+  "context": "180K (192K ctx), frontend-only run",
+  "coding": [
+   15,
+   15
+  ],
+  "frontend_strict": [
+   4,
+   5
+  ],
+  "frontend_diag": [
+   5,
+   5
+  ],
+  "frontend_assisted": [
+   4,
+   5
+  ],
+  "matched_strict": [
+   19,
+   20
+  ],
+  "matched_assisted": [
+   19,
+   20
+  ],
+  "matched_diag": [
+   20,
+   20
+  ],
+  "matched_diag_assisted": [
+   20,
+   20
+  ],
+  "retrieval": "not measured (frontend-only)",
+  "fresh": "not measured",
+  "hard": "1/2",
+  "floor_gib": 2.933990478515625,
+  "qual_floor_gib": 3.954,
+  "floor_note": "frontend-only at 2.5 diagnostic guard; 180K full-coding floor was 3.930 (A) / 3.954 (B2) before RF01 abort",
+  "gen_median": 103.0,
+  "prefill_median": 3015.8,
+  "draft_pct": 86.4,
+  "rf04_v2": true,
+  "frontend_pass_by_task": {
+   "RF01": true,
+   "RF02": true,
+   "RF03": true,
+   "RF04": false,
+   "RF05": true
+  },
+  "frontend_self_repair": {
+   "task": "RF04",
+   "raw_pass": false,
+   "assisted_pass": false,
+   "checks_failed_raw": [
+    "price_filter"
+   ],
+   "genwin": 163.9,
+   "elapsed_s": 113.83
+  },
+  "coding_note": "180K dedicated run 15/15 (no repair needed)"
+ }
+}
