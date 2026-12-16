@@ -1,0 +1,228 @@
+{
+  "label": "MTP8_poly_C2_FULL_UNGATED_20261216T135417Z_RERUN",
+  "session_dir": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\MTP8_poly_C2_FULL_UNGATED_20261216T135417Z",
+  "ts_utc": "20261216T143233Z",
+  "results": [
+    {
+      "task": "RF01",
+      "label": "MTP8_poly_C2_FULL_UNGATED_20261216T135417Z_RERUN",
+      "files": [
+        "package.json",
+        "vite.config.js",
+        "index.html",
+        "src/main.jsx",
+        "src/App.jsx",
+        "src/styles.css"
+      ],
+      "npm_install": {
+        "rc": 0,
+        "elapsed_s": 16.2,
+        "tail": "\nadded 63 packages in 16s\n"
+      },
+      "build": {
+        "rc": 0,
+        "elapsed_s": 0.7,
+        "tail": "ring chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.42 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.28 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-DCCkRXEU.css  \u001b[39m\u001b[1m\u001b[2m  1.58 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.73 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-PU5o_R4K.js   \u001b[39m\u001b[1m\u001b[2m144.78 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip: 46.69 kB\u001b[22m\n\u001b[32m\u00e2\u0153\u201c built in 281ms\u001b[39m\n"
+      },
+      "playwright": {
+        "task": "RF01",
+        "pass": true,
+        "checks": {
+          "h1": true,
+          "kpis": true,
+          "svg_chart": true,
+          "table_rows": true,
+          "search_filter_reduces": true,
+          "search_restore": true
+        },
+        "console_errors": [],
+        "page_errors": [],
+        "h1": "Northwind Metrics",
+        "screenshots": [
+          "RF01_desktop.png",
+          "RF01_mobile.png"
+        ],
+        "validator_rc": 0
+      },
+      "pass": true
+    },
+    {
+      "task": "RF02",
+      "label": "MTP8_poly_C2_FULL_UNGATED_20261216T135417Z_RERUN",
+      "files": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "src/styles.css"
+      ],
+      "npm_install": {
+        "rc": 0,
+        "elapsed_s": 2.4,
+        "tail": "\nadded 11 packages in 2s\n"
+      },
+      "build": {
+        "rc": 0,
+        "elapsed_s": 0.4,
+        "tail": "med.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m3.62 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip: 1.39 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-CWguTnFg.css  \u001b[39m\u001b[1m\u001b[2m1.80 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip: 0.82 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-Dw2TCjsm.js   \u001b[39m\u001b[1m\u001b[2m0.98 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip: 0.53 kB\u001b[22m\n\u001b[32m\u00e2\u0153\u201c built in 72ms\u001b[39m\n"
+      },
+      "playwright": {
+        "task": "RF02",
+        "pass": true,
+        "checks": {
+          "h1": true,
+          "pricing": true,
+          "svg_icons": true,
+          "faq_present": true,
+          "faq_toggle": true
+        },
+        "console_errors": [],
+        "page_errors": [],
+        "h1": "Flowboard",
+        "screenshots": [
+          "RF02_desktop.png",
+          "RF02_mobile.png"
+        ],
+        "validator_rc": 0
+      },
+      "pass": true
+    },
+    {
+      "task": "RF03",
+      "label": "MTP8_poly_C2_FULL_UNGATED_20261216T135417Z_RERUN",
+      "files": [
+        "package.json",
+        "vite.config.js",
+        "index.html",
+        "src/main.jsx",
+        "src/App.jsx",
+        "src/styles.css"
+      ],
+      "npm_install": {
+        "rc": 0,
+        "elapsed_s": 2.8,
+        "tail": "\nadded 63 packages in 3s\n"
+      },
+      "build": {
+        "rc": 0,
+        "elapsed_s": 0.7,
+        "tail": "ring chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.41 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.28 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-KELW_Qvq.css  \u001b[39m\u001b[1m\u001b[2m  0.97 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.51 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-FUQv7rsR.js   \u001b[39m\u001b[1m\u001b[2m144.67 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip: 46.52 kB\u001b[22m\n\u001b[32m\u00e2\u0153\u201c built in 269ms\u001b[39m\n"
+      },
+      "playwright": {
+        "task": "RF03",
+        "pass": true,
+        "checks": {
+          "h1": true,
+          "rows": true,
+          "low_stock_text": true,
+          "select_present": true,
+          "select_options": true,
+          "filter_reduces": true,
+          "sort_ascending": true,
+          "_stocks": [
+            7,
+            42,
+            120
+          ]
+        },
+        "console_errors": [],
+        "page_errors": [],
+        "h1": "Inventory Board",
+        "screenshots": [
+          "RF03_desktop.png",
+          "RF03_mobile.png"
+        ],
+        "validator_rc": 0
+      },
+      "pass": true
+    },
+    {
+      "task": "RF04",
+      "label": "MTP8_poly_C2_FULL_UNGATED_20261216T135417Z_RERUN",
+      "files": [
+        "package.json",
+        "vite.config.js",
+        "index.html",
+        "src/main.jsx",
+        "src/data.js",
+        "src/App.jsx",
+        "src/styles.css"
+      ],
+      "npm_install": {
+        "rc": 0,
+        "elapsed_s": 2.9,
+        "tail": "\nadded 63 packages in 3s\n"
+      },
+      "build": {
+        "rc": 0,
+        "elapsed_s": 0.7,
+        "tail": "ring chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.41 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.28 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-J-SIXXiY.css  \u001b[39m\u001b[1m\u001b[2m  0.92 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.51 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-Dl-y2pMj.js   \u001b[39m\u001b[1m\u001b[2m144.37 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip: 46.46 kB\u001b[22m\n\u001b[32m\u00e2\u0153\u201c built in 282ms\u001b[39m\n"
+      },
+      "playwright": {
+        "task": "RF04",
+        "pass": false,
+        "checks": {
+          "h1": true,
+          "rows": true,
+          "search_no_match_empty": false,
+          "search_restore": true,
+          "price_filter": false,
+          "_prices": [],
+          "price_restore": true
+        },
+        "console_errors": [],
+        "page_errors": [],
+        "h1": "Catalog Fix",
+        "screenshots": [
+          "RF04_desktop.png",
+          "RF04_mobile.png"
+        ],
+        "validator_rc": 0
+      },
+      "pass": false
+    },
+    {
+      "task": "RF05",
+      "label": "MTP8_poly_C2_FULL_UNGATED_20261216T135417Z_RERUN",
+      "files": [
+        "package.json",
+        "vite.config.js",
+        "index.html",
+        "src/main.jsx",
+        "src/App.jsx",
+        "src/styles.css",
+        "public/api.json"
+      ],
+      "npm_install": {
+        "rc": 0,
+        "elapsed_s": 2.8,
+        "tail": "\nadded 63 packages in 3s\n"
+      },
+      "build": {
+        "rc": 0,
+        "elapsed_s": 0.7,
+        "tail": "ring chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.41 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.28 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BDHxYsL1.css  \u001b[39m\u001b[1m\u001b[2m  0.99 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.54 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-9-urKr0P.js   \u001b[39m\u001b[1m\u001b[2m143.65 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip: 46.25 kB\u001b[22m\n\u001b[32m\u00e2\u0153\u201c built in 286ms\u001b[39m\n"
+      },
+      "playwright": {
+        "task": "RF05",
+        "pass": true,
+        "checks": {
+          "h1": true,
+          "api_fetch_ok": true,
+          "books_rendered": true,
+          "search_filter": true
+        },
+        "console_errors": [],
+        "page_errors": [],
+        "h1": "My Bookshelf",
+        "screenshots": [
+          "RF05_desktop.png",
+          "RF05_mobile.png"
+        ],
+        "validator_rc": 0
+      },
+      "pass": true
+    }
+  ],
+  "passed": 4,
+  "total": 5
+}

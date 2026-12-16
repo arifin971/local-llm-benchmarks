@@ -1,0 +1,493 @@
+{
+  "mode": "poly",
+  "label": "C2_FULL_UNGATED",
+  "ts_utc": "20261216T135417Z",
+  "gate_gib": 7.0,
+  "target_gib": 8.0,
+  "vram_reserve_mib": 256,
+  "prompt_batch": 1024,
+  "stage_mib": 512,
+  "env_extra": {
+    "STRATA_PLE_CACHE_ROWS": "262144"
+  },
+  "ple": "direct",
+  "drafter": "mtp8",
+  "ram_floor_gib": 3.0,
+  "args": [
+    "--model",
+    "C:\\StrataData\\distilled\\Qwen4-35B-A3B-DeepSeek-V4.1-Flash-Coding-Distilled-GGUF-Q4_K_M.gguf",
+    "--ple-gguf",
+    "C:\\StrataData\\q4_challenger\\modelpath\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "--max-context",
+    "192000",
+    "--expert-profile",
+    "C:\\StrataData\\polystrata\\PolyStrata-data\\packs\\qwen4-qwen4-35b-a3b-ud-iq4_xs\\expert-profile.txt",
+    "--vram-reserve-mib",
+    "256",
+    "--kv",
+    "nvfp4",
+    "--threads",
+    "4",
+    "--vram-pool",
+    "--ram-experts-mib",
+    "1024",
+    "--pool-uncached",
+    "--prompt-batch",
+    "1024",
+    "--stage-mib",
+    "512",
+    "--window",
+    "8",
+    "--mtp-window",
+    "8",
+    "--ple-direct"
+  ],
+  "load_ram_min_gib": 21.087135314941406,
+  "engine_pid": 23052,
+  "tier_attempts": [
+    {
+      "tier": 180000,
+      "ok": true,
+      "min_gib": 3.178752899169922
+    }
+  ],
+  "carrier": {
+    "label": "CARRIER",
+    "phase": "carrier",
+    "ok": true,
+    "genwin": 87.3,
+    "prefill_tps": 2323.4,
+    "draft_accepted": 679,
+    "draft_n": 807,
+    "elapsed_s": 90.21,
+    "prompt_tokens": 179983,
+    "completion_tokens": 1024,
+    "cum_ram_min_gib": 6.573474884033203
+  },
+  "results": [
+    {
+      "label": "RQ01",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 91.4,
+      "prefill_tps": 3154.0,
+      "draft_accepted": 125,
+      "draft_n": 143,
+      "elapsed_s": 59.82,
+      "prompt_tokens": 180094,
+      "completion_tokens": 197,
+      "cum_ram_min_gib": 6.573474884033203
+    },
+    {
+      "label": "RQ02",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 106.4,
+      "prefill_tps": 3159.6,
+      "draft_accepted": 63,
+      "draft_n": 76,
+      "elapsed_s": 58.93,
+      "prompt_tokens": 180062,
+      "completion_tokens": 113,
+      "cum_ram_min_gib": 6.573474884033203
+    },
+    {
+      "label": "RQ03",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 113.7,
+      "prefill_tps": 3165.6,
+      "draft_accepted": 161,
+      "draft_n": 200,
+      "elapsed_s": 60.22,
+      "prompt_tokens": 180068,
+      "completion_tokens": 281,
+      "cum_ram_min_gib": 6.573474884033203
+    },
+    {
+      "label": "RQ04",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 133.2,
+      "prefill_tps": 3167.6,
+      "draft_accepted": 85,
+      "draft_n": 97,
+      "elapsed_s": 58.68,
+      "prompt_tokens": 180100,
+      "completion_tokens": 123,
+      "cum_ram_min_gib": 6.573474884033203
+    },
+    {
+      "label": "RQ05",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 123.5,
+      "prefill_tps": 3154.7,
+      "draft_accepted": 269,
+      "draft_n": 332,
+      "elapsed_s": 61.09,
+      "prompt_tokens": 180092,
+      "completion_tokens": 389,
+      "cum_ram_min_gib": 6.564304351806641
+    },
+    {
+      "label": "RQ06",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 122.3,
+      "prefill_tps": 3175.1,
+      "draft_accepted": 104,
+      "draft_n": 119,
+      "elapsed_s": 58.86,
+      "prompt_tokens": 180044,
+      "completion_tokens": 152,
+      "cum_ram_min_gib": 6.564304351806641
+    },
+    {
+      "label": "RQ07",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 118.6,
+      "prefill_tps": 3160.1,
+      "draft_accepted": 156,
+      "draft_n": 187,
+      "elapsed_s": 59.89,
+      "prompt_tokens": 180074,
+      "completion_tokens": 241,
+      "cum_ram_min_gib": 6.564304351806641
+    },
+    {
+      "label": "RQ08",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 125.9,
+      "prefill_tps": 3173.9,
+      "draft_accepted": 1725,
+      "draft_n": 2108,
+      "elapsed_s": 77.31,
+      "prompt_tokens": 180040,
+      "completion_tokens": 2478,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RQ09",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 123.5,
+      "prefill_tps": 3101.7,
+      "draft_accepted": 317,
+      "draft_n": 355,
+      "elapsed_s": 63.14,
+      "prompt_tokens": 180152,
+      "completion_tokens": 478,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RQ10",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 122.8,
+      "prefill_tps": 3147.5,
+      "draft_accepted": 341,
+      "draft_n": 400,
+      "elapsed_s": 62.27,
+      "prompt_tokens": 180070,
+      "completion_tokens": 503,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RQ11",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 126.1,
+      "prefill_tps": 3135.5,
+      "draft_accepted": 555,
+      "draft_n": 693,
+      "elapsed_s": 65.08,
+      "prompt_tokens": 180102,
+      "completion_tokens": 840,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RQ12",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 119.8,
+      "prefill_tps": 3157.6,
+      "draft_accepted": 308,
+      "draft_n": 355,
+      "elapsed_s": 62.05,
+      "prompt_tokens": 180070,
+      "completion_tokens": 480,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RD01",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 140.6,
+      "prefill_tps": 3146.8,
+      "draft_accepted": 206,
+      "draft_n": 249,
+      "elapsed_s": 60.32,
+      "prompt_tokens": 180218,
+      "completion_tokens": 294,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RD02",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 130.7,
+      "prefill_tps": 3122.0,
+      "draft_accepted": 135,
+      "draft_n": 164,
+      "elapsed_s": 60.17,
+      "prompt_tokens": 180316,
+      "completion_tokens": 196,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RD03",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 87.4,
+      "prefill_tps": 3147.2,
+      "draft_accepted": 113,
+      "draft_n": 149,
+      "elapsed_s": 60.05,
+      "prompt_tokens": 180198,
+      "completion_tokens": 166,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RF01",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 127.0,
+      "prefill_tps": 3084.6,
+      "draft_accepted": 1855,
+      "draft_n": 2062,
+      "elapsed_s": 78.88,
+      "prompt_tokens": 180680,
+      "completion_tokens": 2486,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RF02",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 119.9,
+      "prefill_tps": 3060.0,
+      "draft_accepted": 1945,
+      "draft_n": 2305,
+      "elapsed_s": 82.56,
+      "prompt_tokens": 180566,
+      "completion_tokens": 2682,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RF03",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 145.9,
+      "prefill_tps": 3063.6,
+      "draft_accepted": 3122,
+      "draft_n": 3432,
+      "elapsed_s": 86.35,
+      "prompt_tokens": 180526,
+      "completion_tokens": 3832,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RF04",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 131.9,
+      "prefill_tps": 3047.4,
+      "draft_accepted": 1446,
+      "draft_n": 1614,
+      "elapsed_s": 75.32,
+      "prompt_tokens": 180606,
+      "completion_tokens": 1962,
+      "cum_ram_min_gib": 3.178752899169922
+    },
+    {
+      "label": "RF05",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 131.4,
+      "prefill_tps": 3068.7,
+      "draft_accepted": 1661,
+      "draft_n": 1949,
+      "elapsed_s": 77.18,
+      "prompt_tokens": 180660,
+      "completion_tokens": 2259,
+      "cum_ram_min_gib": 3.178752899169922
+    }
+  ],
+  "coding_scores": {
+    "RD01": {
+      "strict": false,
+      "detail": "isolated=BLOCKED policy= detail="
+    },
+    "RD02": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RD03": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ01": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ02": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ03": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ04": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ05": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "RQ06": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "RQ07": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "RQ08": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "RQ09": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ10": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ11": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ12": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    }
+  },
+  "self_repair": {
+    "task": "RD01",
+    "raw_strict": false,
+    "assisted_strict": true,
+    "genwin": 153.3,
+    "elapsed_s": 59.15,
+    "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+  },
+  "fresh_gens": {
+    "COD2": {
+      "genwin": 126.0,
+      "elapsed_s": 38.85,
+      "prompt_tokens": 465
+    },
+    "SQL2": {
+      "genwin": 108.5,
+      "elapsed_s": 3.31,
+      "prompt_tokens": 408
+    },
+    "FE2": {
+      "genwin": 149.9,
+      "elapsed_s": 13.69,
+      "prompt_tokens": 450
+    },
+    "RET2": {
+      "genwin": 104.6,
+      "elapsed_s": 60.59,
+      "prompt_tokens": 179982
+    }
+  },
+  "frontend_validation": {
+    "pass_by_task": {
+      "RF01": false,
+      "RF02": false,
+      "RF03": false,
+      "RF04": false,
+      "RF05": false
+    },
+    "dir": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\frontend_validation\\MTP8_poly_C2_FULL_UNGATED_20261216T135417Z_20261216T142353Z"
+  },
+  "frontend_self_repair": {
+    "task": "RF04",
+    "raw_pass": false,
+    "assisted_pass": false,
+    "checks_failed_raw": [],
+    "genwin": 164.9,
+    "elapsed_s": 72.17
+  },
+  "extras": {
+    "C1": {
+      "pass": false,
+      "genwin": 85.8,
+      "elapsed_s": 60.93
+    },
+    "RQ08_repeat": {
+      "pass": false,
+      "genwin": 121.1,
+      "elapsed_s": 72.97
+    },
+    "fresh_validation": {
+      "COD2": {
+        "task": "COD2",
+        "pass": false,
+        "checks": {
+          "code_block": false
+        },
+        "error": "no fenced code block"
+      },
+      "SQL2": {
+        "task": "SQL2",
+        "pass": true,
+        "checks": {
+          "single_statement": true,
+          "prompt_inserts_parsed": true,
+          "columns": true,
+          "rows_exact_ordered": true
+        },
+        "error": null
+      },
+      "RET2": {
+        "task": "RET2",
+        "pass": true,
+        "checks": {
+          "json_parsed": true,
+          "early_exact": true,
+          "mid_exact": true,
+          "late_exact": true
+        },
+        "error": null
+      },
+      "FE2": {
+        "pass": true
+      }
+    }
+  },
+  "chosen_tier": 180000,
+  "global_ram_min_gib": 3.178752899169922,
+  "cum_ram_min_gib": 3.178752899169922,
+  "floor_pass": true,
+  "preferred_pass": false,
+  "target8_pass": false,
+  "gate_pass": false
+}

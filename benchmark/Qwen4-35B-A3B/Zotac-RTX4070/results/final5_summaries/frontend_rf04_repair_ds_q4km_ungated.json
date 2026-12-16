@@ -1,0 +1,78 @@
+{
+  "label": "MTP8_C2_RF04FIX_RERUN",
+  "session_dir": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\MTP8_poly_C2_FULL_UNGATED_20261216T135417Z\\repair_RF04",
+  "ts_utc": "20261216T143518Z",
+  "results": [
+    {
+      "task": "RF01",
+      "label": "MTP8_C2_RF04FIX_RERUN",
+      "pass": false,
+      "stage": "missing_response"
+    },
+    {
+      "task": "RF02",
+      "label": "MTP8_C2_RF04FIX_RERUN",
+      "pass": false,
+      "stage": "missing_response"
+    },
+    {
+      "task": "RF03",
+      "label": "MTP8_C2_RF04FIX_RERUN",
+      "pass": false,
+      "stage": "missing_response"
+    },
+    {
+      "task": "RF04",
+      "label": "MTP8_C2_RF04FIX_RERUN",
+      "files": [
+        "package.json",
+        "vite.config.js",
+        "index.html",
+        "src/main.jsx",
+        "src/data.js",
+        "src/App.jsx",
+        "src/styles.css"
+      ],
+      "npm_install": {
+        "rc": 0,
+        "elapsed_s": 2.9,
+        "tail": "\nadded 63 packages in 3s\n"
+      },
+      "build": {
+        "rc": 0,
+        "elapsed_s": 0.7,
+        "tail": "ring chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.41 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.28 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-J-SIXXiY.css  \u001b[39m\u001b[1m\u001b[2m  0.92 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip:  0.51 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-Dl-y2pMj.js   \u001b[39m\u001b[1m\u001b[2m144.37 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u00e2\u201d\u201a gzip: 46.46 kB\u001b[22m\n\u001b[32m\u00e2\u0153\u201c built in 280ms\u001b[39m\n"
+      },
+      "playwright": {
+        "task": "RF04",
+        "pass": false,
+        "checks": {
+          "h1": true,
+          "rows": true,
+          "search_no_match_empty": false,
+          "search_restore": true,
+          "price_filter": false,
+          "_prices": [],
+          "price_restore": true
+        },
+        "console_errors": [],
+        "page_errors": [],
+        "h1": "Catalog Fix",
+        "screenshots": [
+          "RF04_desktop.png",
+          "RF04_mobile.png"
+        ],
+        "validator_rc": 0
+      },
+      "pass": false
+    },
+    {
+      "task": "RF05",
+      "label": "MTP8_C2_RF04FIX_RERUN",
+      "pass": false,
+      "stage": "missing_response"
+    }
+  ],
+  "passed": 0,
+  "total": 5
+}
