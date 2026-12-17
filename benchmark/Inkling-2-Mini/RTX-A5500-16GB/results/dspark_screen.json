@@ -1,0 +1,77 @@
+{
+ "note": "one request per arm; P2 task text; greedy; 1024-token budget",
+ "arms": {
+  "p_ngram_180k": {
+   "depth_tokens": 180000,
+   "draft_width": null,
+   "spec": "ngram-mod",
+   "decode_tok_s": 46.4,
+   "acceptance": null,
+   "completion_tokens": 520,
+   "prompt_tok_s": 885.7,
+   "vram_mib": 13511,
+   "temp_c": 82,
+   "finished": "stop"
+  },
+  "p_dspark_180k_w2": {
+   "depth_tokens": 180000,
+   "draft_width": 2,
+   "spec": "draft-dspark",
+   "decode_tok_s": 51.34,
+   "acceptance": 0.735,
+   "completion_tokens": 522,
+   "prompt_tok_s": 806.1,
+   "vram_mib": 14903,
+   "temp_c": 83,
+   "finished": "stop"
+  },
+  "p_dspark_180k_w3": {
+   "depth_tokens": 180000,
+   "draft_width": 3,
+   "spec": "draft-dspark",
+   "decode_tok_s": 45.1,
+   "acceptance": 0.542,
+   "completion_tokens": 521,
+   "prompt_tok_s": 807.3,
+   "vram_mib": 14907,
+   "temp_c": 82,
+   "finished": "stop"
+  },
+  "p_dspark_180k_w32k": {
+   "depth_tokens": 180000,
+   "draft_width": 4,
+   "spec": "draft-dspark",
+   "decode_tok_s": 47.66,
+   "acceptance": 0.557,
+   "completion_tokens": 521,
+   "prompt_tok_s": 820.5,
+   "vram_mib": 14913,
+   "temp_c": 83,
+   "finished": "stop"
+  },
+  "p_dspark_180k_w7": {
+   "depth_tokens": 180000,
+   "draft_width": 7,
+   "spec": "draft-dspark",
+   "decode_tok_s": 45.73,
+   "acceptance": 0.398,
+   "completion_tokens": 520,
+   "prompt_tok_s": 813.1,
+   "vram_mib": 14925,
+   "temp_c": 84,
+   "finished": "stop"
+  },
+  "p_dspark_w32k_nosj": {
+   "depth_tokens": 40000,
+   "draft_width": 4,
+   "spec": "draft-dspark",
+   "decode_tok_s": 74.6,
+   "acceptance": 0.773,
+   "completion_tokens": 267,
+   "prompt_tok_s": 1083.2,
+   "vram_mib": 14915,
+   "temp_c": 65,
+   "finished": "stop"
+  }
+ }
+}

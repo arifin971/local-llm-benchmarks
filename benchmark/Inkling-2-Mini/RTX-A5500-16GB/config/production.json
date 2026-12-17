@@ -1,0 +1,83 @@
+{
+  "release": "inkling-2-mini-iq3s-200k-r5",
+  "model": {
+    "family": "Inkling 2 Mini",
+    "architecture": "inkling2_loop",
+    "quant": "GSQ-RCO IQ3_S",
+    "file": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+    "sha256": "8a3515374c3cd9b65a1677b17e805bb1e32df8e98756e5f0d2fe1837d62aa4cb",
+    "blocks": 24,
+    "experts": 128,
+    "experts_used": 8,
+    "active_params_b": 3.4,
+    "total_params_b": 26.4
+  },
+  "adapter": {
+    "file": "Inkling-2-Mini-opencode-adapted-lora-F16.gguf",
+    "apply": "--lora",
+    "required": true
+  },
+  "engine": {
+    "name": "llamAmpere",
+    "version": "0.9.0.5",
+    "backend": "CUDA 12",
+    "platform": "windows-x86_64"
+  },
+  "flags": [
+    "-m", "<MODEL>",
+    "--host", "127.0.0.1",
+    "--port", "<ENGINE_PORT>",
+    "-c", "237568",
+    "--parallel", "1",
+    "--jinja",
+    "-ngl", "99",
+    "--lora", "<OPENCODE_LORA>",
+    "--reasoning-effort", "max",
+    "--spec-type", "ngram-mod",
+    "--flash-attn", "on",
+    "--alias", "inkling-2-mini-iq3s-200k"
+  ],
+  "context": {
+    "n_ctx": 237568,
+    "qualified_input_tokens": 200000,
+    "output_capacity_tokens": 32768,
+    "headroom_tokens": 37568,
+    "slots": 1
+  },
+  "kv": {
+    "layout": "SJ-KVaRN",
+    "type_k": "4/4 (engine default)",
+    "type_v": "4/4 (engine default)",
+    "flash_attn": "on"
+  },
+  "residency": {
+    "experts_on_gpu": "all 128",
+    "expert_cache": "off",
+    "expert_skipping": "off"
+  },
+  "public_api": {
+    "listen": "127.0.0.1:8080",
+    "kind": "fail-closed shim in front of the engine",
+    "model_id": "inkling-2-mini-iq3s-200k",
+    "legacy_model_name_accepted": true,
+    "health_fields": ["status", "loaded", "max_context", "model", "identity_verified"]
+  },
+  "optional_dspark": {
+    "enabled": false,
+    "artifact": "Inkling-2-Mini-ATX-Drafter-Q8_0.gguf",
+    "sha256": "34075fcacd5b93f74c2e5ab7f31ac64de1f7a7d1c14183b9d4a51e557ea45dd2",
+    "flags": ["--spec-type", "draft-dspark", "-md", "<DRAFTER>",
+              "--spec-draft-n-min", "1", "--spec-draft-n-max", "2",
+              "--spec-dspark-window", "32768", "--no-spec-draft-sjkvarn"],
+    "measured_decode_180k_tok_s": 51.3,
+    "measured_acceptance_180k": 0.735,
+    "production_use": false,
+    "reason": "single-request screen only; 10.6% over ngram, still below the 70 tok/s target"
+  },
+  "rollback": {
+    "incumbent_model_id": "qwen3.8-flash-next-iq1-m-262k",
+    "method": "disable this task, stop controller, release ownership lock, start incumbent owner task, verify identity",
+    "verified_seconds": 27,
+    "incumbent_files_preserved": true
+  }
+}

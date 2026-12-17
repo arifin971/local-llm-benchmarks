@@ -1,0 +1,69 @@
+{
+ "label": "r5_activation",
+ "summary": {
+  "label": "r5_activation",
+  "boot_seconds": 38.8,
+  "elapsed_seconds": 106.8,
+  "passed": 14,
+  "total": 14,
+  "overall": "PASS"
+ },
+ "checks": [
+  {
+   "ok": true,
+   "name": "port_collision_engine_not_started"
+  },
+  {
+   "ok": true,
+   "name": "cold_start"
+  },
+  {
+   "ok": true,
+   "name": "status_engine_and_shim_alive"
+  },
+  {
+   "ok": true,
+   "name": "health_contract"
+  },
+  {
+   "ok": true,
+   "name": "alias_is_actual_model_name"
+  },
+  {
+   "ok": true,
+   "name": "legacy_model_name_accepted"
+  },
+  {
+   "ok": true,
+   "name": "context_capacity_200k_plus_32k"
+  },
+  {
+   "ok": true,
+   "name": "sse_incremental"
+  },
+  {
+   "ok": true,
+   "name": "tool_call_emit"
+  },
+  {
+   "ok": true,
+   "name": "tool_result_continuation"
+  },
+  {
+   "ok": true,
+   "name": "engine_crash_recovery"
+  },
+  {
+   "ok": true,
+   "name": "shim_crash_recovery"
+  },
+  {
+   "ok": true,
+   "name": "stale_pid_not_trusted"
+  },
+  {
+   "ok": true,
+   "name": "stop_releases_ports"
+  }
+ ]
+}

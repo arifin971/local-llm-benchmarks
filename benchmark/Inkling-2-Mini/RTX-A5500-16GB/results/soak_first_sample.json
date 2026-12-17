@@ -1,0 +1,9 @@
+{
+ "healthy": true,
+ "model": "inkling-2-mini-iq3s-200k",
+ "max_context": 237568,
+ "chat_ok": true,
+ "avail_gib": 36.07,
+ "vram_mib": 13475,
+ "temp_c": 56
+}

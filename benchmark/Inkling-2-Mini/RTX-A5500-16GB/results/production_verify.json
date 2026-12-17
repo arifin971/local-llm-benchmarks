@@ -1,0 +1,49 @@
+{
+ "label": "cutover",
+ "port": 8080,
+ "passed": 10,
+ "total": 10,
+ "overall": "PASS",
+ "checks": [
+  {
+   "name": "health_loaded",
+   "ok": true
+  },
+  {
+   "name": "health_identity",
+   "ok": true
+  },
+  {
+   "name": "health_context",
+   "ok": true
+  },
+  {
+   "name": "models_alias",
+   "ok": true
+  },
+  {
+   "name": "props_n_ctx",
+   "ok": true
+  },
+  {
+   "name": "chat_plain",
+   "ok": true
+  },
+  {
+   "name": "sse_incremental",
+   "ok": true
+  },
+  {
+   "name": "tool_call",
+   "ok": true
+  },
+  {
+   "name": "tool_result_continuation",
+   "ok": true
+  },
+  {
+   "name": "legacy_name_accepted",
+   "ok": true
+  }
+ ]
+}
