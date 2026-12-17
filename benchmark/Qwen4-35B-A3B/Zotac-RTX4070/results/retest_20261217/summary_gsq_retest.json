@@ -1,0 +1,572 @@
+{
+  "mode": "winner",
+  "label": "GSQ_RETEST",
+  "ts_utc": "20261217T061008Z",
+  "gate_gib": 7.0,
+  "target_gib": 8.0,
+  "winner_abort_gib": 0.2,
+  "carrier": {
+    "label": "CARRIER",
+    "phase": "carrier",
+    "ok": true,
+    "genwin": 126.3,
+    "prefill_tps": 3029.9,
+    "draft_accepted": 509,
+    "draft_n": 625,
+    "elapsed_s": 67.51,
+    "prompt_tokens": 179983,
+    "completion_tokens": 1024,
+    "cum_ram_min_gib": 5.640331268310547
+  },
+  "results": [
+    {
+      "label": "RQ01",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 123.2,
+      "prefill_tps": 2966.8,
+      "draft_accepted": 190,
+      "draft_n": 230,
+      "elapsed_s": 63.68,
+      "prompt_tokens": 180094,
+      "completion_tokens": 351,
+      "cum_ram_min_gib": 5.152896881103516
+    },
+    {
+      "label": "RQ02",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 139.1,
+      "prefill_tps": 2966.0,
+      "draft_accepted": 222,
+      "draft_n": 297,
+      "elapsed_s": 64.14,
+      "prompt_tokens": 180062,
+      "completion_tokens": 460,
+      "cum_ram_min_gib": 4.870075225830078
+    },
+    {
+      "label": "RQ03",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 135.0,
+      "prefill_tps": 3004.5,
+      "draft_accepted": 119,
+      "draft_n": 171,
+      "elapsed_s": 61.9,
+      "prompt_tokens": 180068,
+      "completion_tokens": 251,
+      "cum_ram_min_gib": 4.870075225830078
+    },
+    {
+      "label": "RQ04",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 128.6,
+      "prefill_tps": 3001.5,
+      "draft_accepted": 195,
+      "draft_n": 286,
+      "elapsed_s": 62.93,
+      "prompt_tokens": 180100,
+      "completion_tokens": 362,
+      "cum_ram_min_gib": 4.870075225830078
+    },
+    {
+      "label": "RQ05",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 121.1,
+      "prefill_tps": 2972.2,
+      "draft_accepted": 251,
+      "draft_n": 422,
+      "elapsed_s": 64.38,
+      "prompt_tokens": 180092,
+      "completion_tokens": 444,
+      "cum_ram_min_gib": 3.9659500122070312
+    },
+    {
+      "label": "RQ06",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 132.2,
+      "prefill_tps": 2976.6,
+      "draft_accepted": 229,
+      "draft_n": 324,
+      "elapsed_s": 63.65,
+      "prompt_tokens": 180044,
+      "completion_tokens": 402,
+      "cum_ram_min_gib": 3.9659500122070312
+    },
+    {
+      "label": "RQ07",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 126.9,
+      "prefill_tps": 2980.7,
+      "draft_accepted": 192,
+      "draft_n": 284,
+      "elapsed_s": 63.66,
+      "prompt_tokens": 180074,
+      "completion_tokens": 397,
+      "cum_ram_min_gib": 3.9659500122070312
+    },
+    {
+      "label": "RQ08",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 125.1,
+      "prefill_tps": 3008.1,
+      "draft_accepted": 530,
+      "draft_n": 787,
+      "elapsed_s": 67.86,
+      "prompt_tokens": 180040,
+      "completion_tokens": 986,
+      "cum_ram_min_gib": 3.9659500122070312
+    },
+    {
+      "label": "RQ09",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 126.9,
+      "prefill_tps": 2965.3,
+      "draft_accepted": 235,
+      "draft_n": 310,
+      "elapsed_s": 64.38,
+      "prompt_tokens": 180152,
+      "completion_tokens": 446,
+      "cum_ram_min_gib": 3.9659500122070312
+    },
+    {
+      "label": "RQ10",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 133.0,
+      "prefill_tps": 2981.6,
+      "draft_accepted": 352,
+      "draft_n": 512,
+      "elapsed_s": 65.28,
+      "prompt_tokens": 180070,
+      "completion_tokens": 635,
+      "cum_ram_min_gib": 3.8177452087402344
+    },
+    {
+      "label": "RQ11",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 130.3,
+      "prefill_tps": 3003.4,
+      "draft_accepted": 398,
+      "draft_n": 666,
+      "elapsed_s": 65.42,
+      "prompt_tokens": 180102,
+      "completion_tokens": 695,
+      "cum_ram_min_gib": 3.635791778564453
+    },
+    {
+      "label": "RQ12",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 121.7,
+      "prefill_tps": 2948.1,
+      "draft_accepted": 198,
+      "draft_n": 279,
+      "elapsed_s": 64.32,
+      "prompt_tokens": 180070,
+      "completion_tokens": 378,
+      "cum_ram_min_gib": 3.352893829345703
+    },
+    {
+      "label": "RD01",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 132.7,
+      "prefill_tps": 2955.6,
+      "draft_accepted": 250,
+      "draft_n": 375,
+      "elapsed_s": 64.55,
+      "prompt_tokens": 180218,
+      "completion_tokens": 446,
+      "cum_ram_min_gib": 3.352893829345703
+    },
+    {
+      "label": "RD02",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 140.6,
+      "prefill_tps": 2948.9,
+      "draft_accepted": 244,
+      "draft_n": 349,
+      "elapsed_s": 64.15,
+      "prompt_tokens": 180316,
+      "completion_tokens": 404,
+      "cum_ram_min_gib": 3.351825714111328
+    },
+    {
+      "label": "RD03",
+      "phase": "coding",
+      "ok": true,
+      "genwin": 130.1,
+      "prefill_tps": 2960.4,
+      "draft_accepted": 203,
+      "draft_n": 340,
+      "elapsed_s": 63.94,
+      "prompt_tokens": 180198,
+      "completion_tokens": 384,
+      "cum_ram_min_gib": 3.351825714111328
+    },
+    {
+      "label": "RF01",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 131.8,
+      "prefill_tps": 2907.3,
+      "draft_accepted": 1865,
+      "draft_n": 2315,
+      "elapsed_s": 89.49,
+      "prompt_tokens": 180680,
+      "completion_tokens": 3587,
+      "cum_ram_min_gib": 3.351825714111328
+    },
+    {
+      "label": "RF02",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 124.7,
+      "prefill_tps": 2918.7,
+      "draft_accepted": 1816,
+      "draft_n": 2276,
+      "elapsed_s": 89.45,
+      "prompt_tokens": 180566,
+      "completion_tokens": 3420,
+      "cum_ram_min_gib": 2.756011962890625
+    },
+    {
+      "label": "RF03",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 130.1,
+      "prefill_tps": 2895.6,
+      "draft_accepted": 1445,
+      "draft_n": 1705,
+      "elapsed_s": 84.69,
+      "prompt_tokens": 180526,
+      "completion_tokens": 2887,
+      "cum_ram_min_gib": 2.520580291748047
+    },
+    {
+      "label": "RF04",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 138.0,
+      "prefill_tps": 2908.7,
+      "draft_accepted": 1936,
+      "draft_n": 2245,
+      "elapsed_s": 86.53,
+      "prompt_tokens": 180606,
+      "completion_tokens": 3356,
+      "cum_ram_min_gib": 2.259552001953125
+    },
+    {
+      "label": "RF05",
+      "phase": "frontend",
+      "ok": true,
+      "genwin": 137.5,
+      "prefill_tps": 2921.4,
+      "draft_accepted": 1251,
+      "draft_n": 1507,
+      "elapsed_s": 79.59,
+      "prompt_tokens": 180660,
+      "completion_tokens": 2421,
+      "cum_ram_min_gib": 2.1405410766601562
+    }
+  ],
+  "coding_scores": {
+    "RD01": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "RD02": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RD03": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ01": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ02": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ03": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ04": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ05": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "RQ06": {
+      "strict": false,
+      "detail": "isolated=BLOCKED policy= detail="
+    },
+    "RQ07": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "RQ08": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "RQ09": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ10": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ11": {
+      "strict": true,
+      "detail": "harness rc=0 out=PASS err="
+    },
+    "RQ12": {
+      "strict": true,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    }
+  },
+  "self_repair": {
+    "task": "RQ06",
+    "raw_strict": false,
+    "assisted_strict": true,
+    "genwin": 135.4,
+    "elapsed_s": 63.1,
+    "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+  },
+  "fresh_gens": {
+    "COD2": {
+      "genwin": 152.0,
+      "elapsed_s": 25.6,
+      "prompt_tokens": 465
+    },
+    "SQL2": {
+      "genwin": 161.1,
+      "elapsed_s": 1.43,
+      "prompt_tokens": 408
+    },
+    "FE2": {
+      "genwin": 159.6,
+      "elapsed_s": 9.56,
+      "prompt_tokens": 450
+    },
+    "RET2": {
+      "genwin": 117.9,
+      "elapsed_s": 62.3,
+      "prompt_tokens": 179982
+    }
+  },
+  "frontend_validation": {
+    "pass_by_task": {
+      "RF01": true,
+      "RF02": true,
+      "RF03": true,
+      "RF04": true,
+      "RF05": true
+    },
+    "dir": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\frontend_validation\\MTP8_winner_GSQ_RETEST_20261217T061008Z_20261217T063935Z"
+  },
+  "frontend_self_repair": {
+    "note": "not triggered: all frontend raw-passed"
+  },
+  "hard": {
+    "H1": {
+      "label": "H1",
+      "phase": "h1",
+      "ok": true,
+      "genwin": 186.9,
+      "prefill_tps": 891.5,
+      "draft_accepted": 493,
+      "draft_n": 550,
+      "elapsed_s": 4.75,
+      "prompt_tokens": 656,
+      "completion_tokens": 746,
+      "cum_ram_min_gib": 1.2855339050292969,
+      "pass": true,
+      "checks": {
+        "files_found": true,
+        "files": [
+          "calc/ranges.py",
+          "calc/ledger.py",
+          "calc/stats.py"
+        ],
+        "ran": true,
+        "merge_overlap": true,
+        "merge_input_unmutated": true,
+        "merge_touch": true,
+        "merge_reverse_order": true,
+        "merge_empty": true,
+        "merge_nested": true,
+        "settle_new_dict": true,
+        "settle_input_unmutated": true,
+        "settle_zero_dropped": true,
+        "settle_missing_starts_zero": true,
+        "median_odd": true,
+        "median_even": true,
+        "median_empty": true
+      }
+    },
+    "H2": {
+      "label": "H2",
+      "phase": "h2",
+      "ok": true,
+      "genwin": 165.1,
+      "prefill_tps": 513.1,
+      "draft_accepted": 204,
+      "draft_n": 237,
+      "elapsed_s": 2.73,
+      "prompt_tokens": 227,
+      "completion_tokens": 376,
+      "cum_ram_min_gib": 1.2855339050292969,
+      "pass": true,
+      "checks": {
+        "fenced": true,
+        "single_statement": true,
+        "cols_exact": true,
+        "cols": [
+          "customer_name",
+          "order_id",
+          "amount"
+        ],
+        "rows_exact": true,
+        "rows": [
+          [
+            "Ana",
+            2,
+            300.0
+          ],
+          [
+            "Ana",
+            3,
+            300.0
+          ],
+          [
+            "Bo",
+            5,
+            200.0
+          ],
+          [
+            "Bo",
+            7,
+            150.0
+          ],
+          [
+            "Cy",
+            8,
+            10.0
+          ]
+        ],
+        "expected": [
+          [
+            "Ana",
+            2,
+            300.0
+          ],
+          [
+            "Ana",
+            3,
+            300.0
+          ],
+          [
+            "Bo",
+            5,
+            200.0
+          ],
+          [
+            "Bo",
+            7,
+            150.0
+          ],
+          [
+            "Cy",
+            8,
+            10.0
+          ]
+        ]
+      }
+    }
+  },
+  "extras": {
+    "C1": {
+      "pass": false,
+      "detail": "NameError: name '_re' is not defined",
+      "predicted_n": 96,
+      "finish_reason": null,
+      "genwin": 120.6,
+      "elapsed_s": 61.9
+    },
+    "RQ08_repeat": {
+      "pass": true,
+      "genwin": 146.2,
+      "elapsed_s": 71.02
+    },
+    "fresh_validation": {
+      "COD2": {
+        "task": "COD2",
+        "pass": true,
+        "checks": {
+          "code_block": true,
+          "parse_1234_56": true,
+          "parse_neg": true,
+          "parse_12_5": true,
+          "parse_int": true,
+          "parse_zero": true,
+          "parse_ws": true,
+          "parse_invalid_0": true,
+          "parse_invalid_1": true,
+          "parse_invalid_2": true,
+          "parse_invalid_3": true,
+          "parse_invalid_4": true,
+          "summarize_main": true,
+          "summarize_empty": true,
+          "summarize_tie": true,
+          "summarize_zero_cat": true
+        },
+        "error": null
+      },
+      "SQL2": {
+        "task": "SQL2",
+        "pass": true,
+        "checks": {
+          "single_statement": true,
+          "prompt_inserts_parsed": true,
+          "columns": true,
+          "rows_exact_ordered": true
+        },
+        "error": null
+      },
+      "RET2": {
+        "task": "RET2",
+        "pass": true,
+        "checks": {
+          "json_parsed": true,
+          "early_exact": true,
+          "mid_exact": true,
+          "late_exact": true
+        },
+        "error": null
+      },
+      "FE2": {
+        "pass": false
+      }
+    }
+  },
+  "cum_ram_min_gib": 1.2855339050292969,
+  "gate_pass": false
+}

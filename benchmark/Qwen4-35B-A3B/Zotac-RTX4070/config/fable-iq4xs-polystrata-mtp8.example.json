@@ -1,0 +1,35 @@
+{
+  "_comment": "Reproducible example of the measured B1 profile: Fable IQ4_XS + UD-IQ4_XS PLE on PolyStrata 0.1.66 with MTP8. Replace every <PLACEHOLDER> with a local absolute path. This reproduces the captured B1 run args, not the host-side terminal launcher stub, which has different context/reserve values. Re-qualify before changing any flag.",
+  "exe": "<POLYSTRATA_TERMINAL>\\engine-poly\\strata-poly.exe",
+  "cwd": "<POLYSTRATA_TERMINAL>",
+  "tokenizer": "<POLYSTRATA_DATA>\\packs\\qwen4-fable_iq4xs\\tokenizer",
+  "model_name": "qwen4-35b-a3b-fable5-distilled-iq4_xs",
+  "display_name": "Qwen4-35B-A3B-Fable-5-Coding-Distilled-IQ4_XS",
+  "arch": "qwen4exp",
+  "log": "<POLYSTRATA_TERMINAL>\\strata-qwen4-fable_iq4xs.log",
+  "port": 8080,
+  "gpu": 0,
+  "lib_dirs": [
+    "<POLYSTRATA_TERMINAL>\\.venv\\Lib\\site-packages\\nvidia\\cu13\\bin\\x86_64"
+  ],
+  "env": {
+    "STRATA_PLE_CACHE_ROWS": "262144"
+  },
+  "args": [
+    "--model", "<STRATADATA>\\distilled\\Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-IQ4_XS.gguf",
+    "--ple-gguf", "<STRATADATA>\\q4_challenger\\modelpath\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "--max-context", "192000",
+    "--expert-profile", "<POLYSTRATA_DATA>\\packs\\qwen4-qwen4-35b-a3b-ud-iq4_xs\\expert-profile.txt",
+    "--vram-reserve-mib", "256",
+    "--kv", "nvfp4",
+    "--threads", "4",
+    "--vram-pool",
+    "--ram-experts-mib", "1024",
+    "--pool-uncached",
+    "--prompt-batch", "1024",
+    "--stage-mib", "512",
+    "--window", "8",
+    "--mtp-window", "8",
+    "--ple-direct"
+  ]
+}

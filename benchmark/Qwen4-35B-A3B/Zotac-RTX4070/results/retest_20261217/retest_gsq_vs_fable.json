@@ -1,0 +1,247 @@
+{
+  "schema": "v1.9.0_retest_gsq_vs_fable",
+  "released": "2026-12-17",
+  "release_status": "additive documentation and evidence; no benchmark run, download, cleanup or deployment in this release",
+  "design": {
+    "gsq": "Fresh full matched-20 on the deployed sealed Strata GSQ IQ3_XXS config (224K server, q4_0 KV, spec=2, kv-resident 20480).",
+    "fable": "Saved v1.8.0 full matched-20 run for Fable IQ4_XS (PolyStrata, 180K actual, nvfp4 KV, MTP8, low-RAM config). Not rerun.",
+    "same_workload": "Identical RECOVERY20 prompts (RQ01-12, RD01-03, RF01-05), temperature 0, reasoning_effort high, ~180K actual context.",
+    "why_not_rerun_fable": "The v1.8.0 Fable responses/scores/config were produced on the identical prompts and harness. A simultaneous rerun would add ~30 min without changing a corrected 19-19 tie unless a task flipped; single-run noise remains a caveat."
+  },
+  "runtime": {
+    "engine": "PolyStrata strata-poly 0.1.66, CUDA 13.0",
+    "engine_build": {
+      "source": "release",
+      "src": "ee02deab19a38d72",
+      "archs": [
+        75,
+        80,
+        86,
+        89,
+        120
+      ]
+    },
+    "engine_binary": {
+      "bytes": 286513664,
+      "sha256": "3A9AB6077328E6FB327437C7B88FFFB22EFAAB2E755A078DA8B463FED71C643E"
+    },
+    "server_py": {
+      "bytes": 879630,
+      "sha256": "087A46EE09296E0D7B3EDD84BCF4908DFBDE73383C9B1A2A18EF1D1A0A674CC8"
+    },
+    "python": "3.12.16",
+    "fable_model": {
+      "bytes": 19661896672,
+      "sha256": "0B0380138AFC7B992D0B6B1BE3063D05E8F17A9A126689E6549C0F0D2A71816F"
+    },
+    "ple": {
+      "bytes": 11520258240,
+      "sha256": "419B93856E79A6F2338160D98D3B6B75042C57786AF92C3010405B7B808DC4B4"
+    },
+    "expert_profile": {
+      "bytes": 150613,
+      "sha256": "EADAED71B2A4602E63229C2AF2053AC617F823D74B092D3BDA9433CCC011C9B9"
+    },
+    "tokenizer_json": {
+      "sha256": "EAFA058000D134DD645A882C19D813C65712F4158C3FE2ECC04EE8EEE4540FAE"
+    }
+  },
+  "gsq": {
+    "run_dir": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\MTP8_winner_GSQ_RETEST_20261217T061008Z",
+    "coding_raw": "14/15",
+    "coding_assisted": "15/15",
+    "coding_failed_raw": [
+      "RQ06"
+    ],
+    "self_repair": {
+      "task": "RQ06",
+      "raw_strict": false,
+      "assisted_strict": true,
+      "genwin": 135.4,
+      "elapsed_s": 63.1,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "frontend_raw": "5/5",
+    "frontend_diagnostic": "5/5",
+    "frontend_pass_by_task": {
+      "RF01": true,
+      "RF02": true,
+      "RF03": true,
+      "RF04": true,
+      "RF05": true
+    },
+    "rf04_v2_pass": true,
+    "rf04_v2_checks": {
+      "h1": true,
+      "rows": true,
+      "search_no_match_empty": true,
+      "search_restore": true,
+      "price_filter_excludes": true,
+      "price_filter": true,
+      "_prices": [
+        8.99
+      ],
+      "_cheapest": 8.99,
+      "_baseline": 8,
+      "price_filter_narrows": true,
+      "price_restore": true
+    },
+    "matched20_raw_strict": "19/20",
+    "matched20_assisted_strict": "20/20",
+    "matched20_raw_diagnostic": "19/20",
+    "matched20_assisted_diagnostic": "20/20",
+    "fresh_validation": {
+      "COD2": true,
+      "SQL2": true,
+      "RET2": true,
+      "FE2": false
+    },
+    "fresh_fe2_failure": {
+      "pass": false,
+      "h1": "TV Intelligence Monitor",
+      "checks": {
+        "h1": false,
+        "count_line_initial": false,
+        "initial_items": false,
+        "all_names_rendered": false,
+        "search_present": false,
+        "select_present": false,
+        "snake_item": false
+      },
+      "note": "Genuine task failure: generated a TV Intelligence Monitor instead of the required Plant Care Tracker."
+    },
+    "hard": {
+      "H1": true,
+      "H2": true
+    },
+    "retrieval": {
+      "raw_runner": false,
+      "diagnostic": true,
+      "detail": {
+        "returned_early": "EMBER-7Q4M-91XK",
+        "returned_late": "COBALT-3N8P-62VF"
+      },
+      "note": "Runner harness bug: NameError _re in the marker re-score. The saved response is correct JSON."
+    },
+    "ram_min_available_gib": 1.286,
+    "winner_abort_gib": 0.2,
+    "speed": {
+      "gen_median_tps": 130.2,
+      "prefill_median_tps": 2965.7,
+      "draft_pct_aggregate": 77.3,
+      "draft_accepted": 12121,
+      "draft_n": 15680,
+      "prompt_tokens_min": 180040,
+      "prompt_tokens_max": 180680,
+      "tasks": 20
+    }
+  },
+  "fable": {
+    "run_dir": "C:\\StrataData\\benchmarks\\QWEN4_IQ4XS_FOUR_ARM_20261210T012639Z\\r6_selection_20261210\\runs\\MTP8_poly_B1_FULL_UNGATED_20261216T151705Z",
+    "coding_raw": "14/15",
+    "coding_assisted": "15/15",
+    "coding_failed_raw": [
+      "RQ05"
+    ],
+    "self_repair": {
+      "task": "RQ05",
+      "raw_strict": false,
+      "assisted_strict": true,
+      "genwin": 123.7,
+      "elapsed_s": 54.59,
+      "detail": "isolated=PASS policy=accepted static policy v4 detail=PASS"
+    },
+    "frontend_raw": "4/5",
+    "frontend_diagnostic": "5/5",
+    "frontend_pass_by_task": {
+      "RF01": true,
+      "RF02": true,
+      "RF03": true,
+      "RF04": false,
+      "RF05": true
+    },
+    "rf04_v2_pass": true,
+    "rf04_v2_checks": {
+      "h1": true,
+      "rows": true,
+      "search_no_match_empty": true,
+      "search_restore": true,
+      "price_filter_excludes": true,
+      "price_filter": true,
+      "_prices": [
+        12.25
+      ],
+      "_cheapest": 12.25,
+      "_baseline": 8,
+      "price_filter_narrows": true,
+      "price_restore": true
+    },
+    "rf04_strict_failed_checks": [],
+    "matched20_raw_strict": "18/20",
+    "matched20_assisted_strict": "19/20",
+    "matched20_raw_diagnostic": "19/20",
+    "matched20_assisted_diagnostic": "20/20",
+    "fresh_validation": {
+      "COD2": true,
+      "SQL2": true,
+      "RET2": true,
+      "FE2": true
+    },
+    "hard": {
+      "H1": true,
+      "H2": true
+    },
+    "retrieval": {
+      "raw_runner": false,
+      "diagnostic": true,
+      "detail": {
+        "returned_early": "EARLY_CODE=EMBER-7Q4M-91XK",
+        "returned_late": "LATE_CODE=COBALT-3N8P-62VF"
+      }
+    },
+    "ram_min_available_gib": 6.703,
+    "speed": {
+      "gen_median_tps": 118.5,
+      "prefill_median_tps": 3378.3,
+      "draft_pct_aggregate": 86.9,
+      "draft_accepted": 10051,
+      "draft_n": 11565,
+      "prompt_tokens_min": 180040,
+      "prompt_tokens_max": 180680,
+      "tasks": 20
+    }
+  },
+  "comparison": {
+    "raw_strict_delta_gsq_minus_fable": 1,
+    "assisted_strict_delta": 1,
+    "raw_diagnostic_delta": 0,
+    "assisted_diagnostic_delta": 0,
+    "gen_delta_tps": 11.7,
+    "gen_delta_pct": 9.9,
+    "prefill_delta_tps": -412.6,
+    "prefill_delta_pct": -12.2,
+    "draft_delta_pp": -9.6,
+    "ram_delta_gib": -5.417
+  },
+  "assessment": {
+    "accuracy": "Corrected matched-20 is a 19/20 raw, 20/20 assisted tie. The strict +1 for GSQ is the RF04 price-filter validator artifact, not an accuracy advantage.",
+    "fresh": "Fable 4/4 vs GSQ 3/4. GSQ FE2 is a genuine failure (wrong application).",
+    "retrieval": "Both pass after the documented harness corrections (Fable label prefix; GSQ runner NameError).",
+    "speed": "As-deployed, GSQ generation is ~10% faster; Fable prefill is ~12% faster and draft acceptance is ~9.6 pp higher.",
+    "memory": "As-deployed, Fable leaves 6.703 GiB available vs GSQ 1.286 GiB. This is configuration-driven, not a normalized engine comparison. The 7.605 GiB winner figure is from a different qualification-era run.",
+    "recommendation": "Fable is the recommended Zotac configuration for controlled local use because it ties corrected accuracy while retaining more system-RAM headroom. It is not universally more accurate."
+  },
+  "qualification_gaps": [
+    "B1 did not complete the winner's 900-second retained-history test or a long-duration soak.",
+    "B1's 6.703 GiB minimum is above the 6.0 GiB campaign floor but below the runner's 7.0 GiB preferred gate and 8.0 GiB target; the B1 summary records gate_pass=false.",
+    "No GSQ PolyStrata run was completed; the fresh GSQ retest used the sealed Strata runtime.",
+    "Fable is the saved v1.8.0 run and GSQ is a fresh retest. Prompts, sampling and ~180K workload match; engines, KV modes, context configuration and run dates differ."
+  ],
+  "sources": {
+    "gsq_retest_summary": "results/retest_20261217/summary_gsq_retest.json",
+    "gsq_retest_scores": "results/retest_20261217/scores_gsq_retest.csv",
+    "fable_b1_summary": "results/final5_summaries/summary_fable_iq4xs_full_ungated.json",
+    "fable_b1_scores": "results/final5_summaries/scores_fable_iq4xs_full_ungated.csv",
+    "fable_rf04_corrected": "results/final5_summaries/frontend_validation_fable_iq4xs_ungated.json"
+  }
+}
