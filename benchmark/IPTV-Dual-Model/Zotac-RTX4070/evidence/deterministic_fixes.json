@@ -1,0 +1,109 @@
+[
+  {
+    "fixture": "tv_normal",
+    "v62": {
+      "fps": 25.0,
+      "layer2_status": "ok",
+      "issues": [],
+      "freeze_coverage": 0.0,
+      "av_drift_ms": null,
+      "audio_silence_coverage": null
+    },
+    "v63": {
+      "fps": 25.0,
+      "layer2_status": "ok",
+      "issues": [],
+      "freeze_coverage": 0.0,
+      "av_drift_ms": null,
+      "audio_silence_coverage": 0.0
+    }
+  },
+  {
+    "fixture": "tv_silent",
+    "v62": {
+      "fps": 25.0,
+      "layer2_status": "ok",
+      "issues": [],
+      "freeze_coverage": 0.0,
+      "av_drift_ms": null,
+      "audio_silence_coverage": null
+    },
+    "v63": {
+      "fps": 25.0,
+      "layer2_status": "no_audio",
+      "issues": [
+        "NO_AUDIO"
+      ],
+      "freeze_coverage": 0.0,
+      "av_drift_ms": null,
+      "audio_silence_coverage": 1.0
+    }
+  },
+  {
+    "fixture": "late_audio",
+    "v62": {
+      "fps": 25.0,
+      "layer2_status": "av_desync",
+      "issues": [
+        "AV_DESYNC"
+      ],
+      "freeze_coverage": 0.0,
+      "av_drift_ms": 2178.7,
+      "audio_silence_coverage": null
+    },
+    "v63": {
+      "fps": 25.0,
+      "layer2_status": "ok",
+      "issues": [],
+      "freeze_coverage": 0.0,
+      "av_drift_ms": null,
+      "audio_silence_coverage": 0.0
+    }
+  },
+  {
+    "fixture": "freeze_50",
+    "v62": {
+      "fps": 50.0,
+      "layer2_status": "frozen",
+      "issues": [
+        "FROZEN"
+      ],
+      "freeze_coverage": 1.0,
+      "av_drift_ms": null,
+      "audio_silence_coverage": null
+    },
+    "v63": {
+      "fps": 50.0,
+      "layer2_status": "frozen",
+      "issues": [
+        "FROZEN"
+      ],
+      "freeze_coverage": 0.508,
+      "av_drift_ms": null,
+      "audio_silence_coverage": 0.0
+    }
+  },
+  {
+    "fixture": "freeze_12_5",
+    "v62": {
+      "fps": 12.5,
+      "layer2_status": "frozen",
+      "issues": [
+        "FROZEN"
+      ],
+      "freeze_coverage": 0.531,
+      "av_drift_ms": null,
+      "audio_silence_coverage": null
+    },
+    "v63": {
+      "fps": 12.5,
+      "layer2_status": "frozen",
+      "issues": [
+        "FROZEN"
+      ],
+      "freeze_coverage": 0.531,
+      "av_drift_ms": null,
+      "audio_silence_coverage": 0.0
+    }
+  }
+]

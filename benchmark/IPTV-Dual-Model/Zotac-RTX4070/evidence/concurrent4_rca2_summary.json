@@ -1,0 +1,34 @@
+{
+  "cases": 2,
+  "errors": 0,
+  "vision_abstain": 0,
+  "vision_invalid": 0,
+  "rca_cases": 2,
+  "rca_violations": 0,
+  "latency_e2e_ms": {
+    "p50": 37752.8,
+    "p90": 62077.8,
+    "p95": 62077.8,
+    "max": 62077.8
+  },
+  "latency_vision_ms": {
+    "p50": 5472.7,
+    "p90": 8135.9,
+    "p95": 8135.9,
+    "max": 8135.9
+  },
+  "latency_rca_ms": {
+    "p50": 32277.4,
+    "p90": 53939.6,
+    "p95": 53939.6,
+    "max": 53939.6
+  },
+  "started_utc": "2026-12-17T19:02:20Z",
+  "seconds": 99.8,
+  "split": "all",
+  "rca": true,
+  "vision_model": "qwen3-vl-2b",
+  "rca_model": "nanbeige4.3-3b",
+  "frames_limit": 1,
+  "cases_csv": "..\\dataset\\RCA2.csv"
+}

@@ -1,0 +1,167 @@
+{
+  "note": "Sanitized resource evidence. Free RAM is Windows Available MBytes. The four-player run used four real-time 1080p decodes in addition to the 16-case vision screen, two RCA cases and four Qwen4 requests.",
+  "gate_mib": 8192,
+  "four_player_run": {
+    "gate": "FAIL",
+    "samples": 73,
+    "players": 4,
+    "playback_seconds": 150,
+    "ffmpeg_peak": 4,
+    "free_ram_mib_min": 1497,
+    "free_ram_mib_p50": 3737,
+    "committed_mib_max": 48061,
+    "commit_limit_mib": 59204,
+    "pages_per_sec_max": 37775.61,
+    "pages_per_sec_p50": 34.65,
+    "cpu_pct_max": 87.63,
+    "cpu_pct_p50": 18.84,
+    "gpu_used_mib_max": 11800,
+    "gpu_util_pct_max": 100,
+    "gpu_temp_c_max": 65,
+    "llama_ws_mib_max": 7074,
+    "qwen_ws_mib_max": 9659,
+    "qwen4": {
+      "requests": 4,
+      "ok": 4,
+      "seconds": 22.9,
+      "wall_ms_p50": 18126.2,
+      "wall_ms_max": 22884.9,
+      "tokens_per_s_p50": 50.0
+    },
+    "vision_16": {
+      "cases": 16,
+      "errors": 0,
+      "vision_abstain": 0,
+      "vision_invalid": 0,
+      "rca_cases": 0,
+      "rca_violations": 0,
+      "latency_e2e_ms": {
+        "p50": 3930.5,
+        "p90": 10627.0,
+        "p95": 10627.0,
+        "max": 13026.0
+      },
+      "latency_vision_ms": {
+        "p50": 3928.4,
+        "p90": 10625.3,
+        "p95": 10625.3,
+        "max": 13024.7
+      },
+      "latency_rca_ms": {
+        "p50": null,
+        "p90": null,
+        "p95": null,
+        "max": null
+      },
+      "seconds": 79.4
+    },
+    "rca_2": {
+      "cases": 2,
+      "errors": 0,
+      "vision_abstain": 0,
+      "vision_invalid": 0,
+      "rca_cases": 2,
+      "rca_violations": 0,
+      "latency_e2e_ms": {
+        "p50": 37752.8,
+        "p90": 62077.8,
+        "p95": 62077.8,
+        "max": 62077.8
+      },
+      "latency_vision_ms": {
+        "p50": 5472.7,
+        "p90": 8135.9,
+        "p95": 8135.9,
+        "max": 8135.9
+      },
+      "latency_rca_ms": {
+        "p50": 32277.4,
+        "p90": 53939.6,
+        "p95": 53939.6,
+        "max": 53939.6
+      },
+      "seconds": 99.8
+    }
+  },
+  "lighter_run": {
+    "gate": "FAIL",
+    "free_ram_mib_min": 5782,
+    "free_ram_mib_p50": 5986,
+    "committed_mib_max": 49059,
+    "commit_limit_mib": 59204,
+    "pages_per_sec_max": 1893.53,
+    "cpu_pct_max": 91.34,
+    "gpu_used_mib_max": 11868,
+    "gpu_util_pct_max": 100,
+    "gpu_temp_c_max": 54,
+    "llama_ws_mib_max": 5702,
+    "qwen4": {
+      "requests": 4,
+      "ok": 4,
+      "seconds": 13.5,
+      "wall_ms_p50": 9482.0,
+      "wall_ms_max": 13495.3,
+      "tokens_per_s_p50": 64.15
+    },
+    "vision_16": {
+      "cases": 16,
+      "errors": 0,
+      "vision_abstain": 0,
+      "vision_invalid": 0,
+      "rca_cases": 0,
+      "rca_violations": 0,
+      "latency_e2e_ms": {
+        "p50": 4076.8,
+        "p90": 6115.2,
+        "p95": 6115.2,
+        "max": 13360.7
+      },
+      "latency_vision_ms": {
+        "p50": 4075.5,
+        "p90": 6114.2,
+        "p95": 6114.2,
+        "max": 13359.9
+      },
+      "latency_rca_ms": {
+        "p50": null,
+        "p90": null,
+        "p95": null,
+        "max": null
+      },
+      "seconds": 70.1
+    },
+    "rca_2": {
+      "cases": 2,
+      "errors": 0,
+      "vision_abstain": 0,
+      "vision_invalid": 0,
+      "rca_cases": 2,
+      "rca_violations": 0,
+      "latency_e2e_ms": {
+        "p50": 32060.7,
+        "p90": 58194.2,
+        "p95": 58194.2,
+        "max": 58194.2
+      },
+      "latency_vision_ms": {
+        "p50": 3270.0,
+        "p90": 5532.6,
+        "p95": 5532.6,
+        "max": 5532.6
+      },
+      "latency_rca_ms": {
+        "p50": 28788.1,
+        "p90": 52658.5,
+        "p95": 52658.5,
+        "max": 52658.5
+      },
+      "seconds": 90.3
+    }
+  },
+  "qwen4_identity": {
+    "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+    "pid": 40792,
+    "restarted": false,
+    "health": "same model id before and after"
+  }
+}

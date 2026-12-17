@@ -1,0 +1,59 @@
+{
+  "cases": 7,
+  "cases_without_freeze": 6,
+  "det_exact": 2,
+  "ai_exact_on_static": 3,
+  "fused_exact": 3,
+  "ai_errors_on_static": [
+    {
+      "case_id": "t02_slate_discontinued",
+      "expected": "SLATE_DISCONTINUED",
+      "ai": "BLACK_SCREEN",
+      "confidence": 0.99
+    },
+    {
+      "case_id": "t04_night_detail",
+      "expected": "OK",
+      "ai": "BLACK_SCREEN",
+      "confidence": 0.99
+    },
+    {
+      "case_id": "t05_black_with_logo",
+      "expected": "OK",
+      "ai": "BLACK_SCREEN",
+      "confidence": 0.99
+    }
+  ],
+  "det_errors": [
+    {
+      "case_id": "t01_slate_unavailable",
+      "expected": "SLATE",
+      "det": "FROZEN"
+    },
+    {
+      "case_id": "t02_slate_discontinued",
+      "expected": "SLATE",
+      "det": "FROZEN"
+    },
+    {
+      "case_id": "t04_night_detail",
+      "expected": "OK",
+      "det": "BLACK_SCREEN"
+    },
+    {
+      "case_id": "t05_black_with_logo",
+      "expected": "OK",
+      "det": "BLACK_SCREEN"
+    },
+    {
+      "case_id": "t06_macroblock",
+      "expected": "DISTORTION",
+      "det": "OK"
+    }
+  ],
+  "ai_ms": {
+    "p50": 1656.4,
+    "max": 2449.7
+  },
+  "note": "The AI is scored only on the six static cases; the 2 s partial freeze cannot be proven from one still and is scored on the four-frame probe separately."
+}

@@ -1,0 +1,20 @@
+{
+  "vision": {
+    "base_url": "http://127.0.0.1:18081",
+    "model": "qwen3-vl-2b",
+    "timeout_s": 180,
+    "max_tokens": 320
+  },
+  "rca": {
+    "base_url": "http://127.0.0.1:18082",
+    "model": "nanbeige4.3-3b",
+    "timeout_s": 240,
+    "max_tokens": 640
+  },
+  "context": {
+    "vision_ctx": 4096,
+    "rca_ctx": 4096,
+    "parallel_vision": 1,
+    "parallel_rca": 1
+  }
+}

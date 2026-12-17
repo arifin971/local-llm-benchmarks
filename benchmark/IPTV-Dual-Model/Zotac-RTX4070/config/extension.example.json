@@ -1,0 +1,18 @@
+{
+  "vision": {
+    "base_url": "http://127.0.0.1:18081",
+    "model": "qwen3-vl-2b",
+    "max_tokens": 320,
+    "timeout_s": 180
+  },
+  "rca": {
+    "base_url": "http://127.0.0.1:18082",
+    "model": "nanbeige4.3-3b",
+    "max_tokens": 640,
+    "timeout_s": 240
+  },
+  "frames": {"count": 1, "width": 768, "quality": 4, "fps": 1.0},
+  "ffmpeg": "..\\app\\ffmpeg\\bin\\ffmpeg.exe",
+  "cache_dir": "runtime\\extension_cache",
+  "policy": {"escalate_conf": 0.80, "slate_conf": 0.70, "dispute_conf": 0.75}
+}

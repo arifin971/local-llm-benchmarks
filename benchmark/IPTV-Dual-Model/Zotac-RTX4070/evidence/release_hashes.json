@@ -1,0 +1,54 @@
+{
+  "tag": "v1.10.0",
+  "benchmark": "IPTV-Dual-Model",
+  "host": "DESKTOP-9LQHMSJ",
+  "measured_utc_date": "2026-12-17",
+  "package": {
+    "name": "IPTV_Monitor_Vision_2B_v64_20261217.zip",
+    "bytes": 6352714818,
+    "sha256": "5dd3e452fa45e080eaaeeb276338f5a2993a369f7d37a837b2f169b9393414ab",
+    "sealed_files": 201,
+    "product_files": 66,
+    "model_files": 3,
+    "verifier": "PACKAGE OK files=201 product=66 models=3",
+    "published_as_github_asset": false,
+    "note": "Local sealed artifact. It contains the real channel inventory and model weights and is not uploaded to GitHub."
+  },
+  "monitor": {
+    "release": "v6.4",
+    "path": "app/monitor.py",
+    "sha256": "BE781ED134F3446692F7AF51354687E34BFFC37D9277FFAA73CC38933EACE487",
+    "previous_v63_sha256": "81BBD870D2B45A320F21756520350F76359CF76CBCE2388B170BE6F042E6BB4A"
+  },
+  "models": [
+    {
+      "role": "vision candidate A",
+      "file": "Qwen3-VL-2B-Instruct-UD-Q4_K_XL.gguf",
+      "bytes": 1129709248,
+      "sha256": "e5a6163efa0760ccf173d10d933d8ddc73f4c892f3b39ec5f281c999a1c9c8be"
+    },
+    {
+      "role": "vision candidate B (shipped)",
+      "file": "Qwen3-VL-2B-Instruct-UD-Q3_K_XL.gguf",
+      "bytes": 968900288,
+      "sha256": "2403e3d47221789de5da907485db04b6076aaabbd55ce690e79bf1d0772532b0"
+    },
+    {
+      "role": "vision projector",
+      "file": "mmproj-F16.gguf",
+      "bytes": 819395232,
+      "sha256": "cd5a851d3928697fa1bd76d459d2cc409b6cf40c9d9682b2f5c8e7c6a9f9630f"
+    },
+    {
+      "role": "RCA",
+      "file": "Nanbeige4.3-3B-Q4_K_M.gguf",
+      "bytes": 2793675360,
+      "sha256": "13e6af49c47760a4f05cb438ca6d0828ff351f937e9f3fd78ae87a54b23c67d8"
+    }
+  ],
+  "previous_release": {
+    "tag": "v1.9.0",
+    "commit": "d2410f675b86e3ea3f477e83099b77583ef39136",
+    "preserved": true
+  }
+}

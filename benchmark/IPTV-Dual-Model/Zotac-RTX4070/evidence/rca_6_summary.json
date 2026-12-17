@@ -1,0 +1,29 @@
+{
+  "cases": 2,
+  "schema_valid": 2,
+  "policy_violations": 0,
+  "invalid": 0,
+  "abstain": 0,
+  "proven_findings": 12,
+  "suspected_causes": 12,
+  "rca_ms": {
+    "p50": 32277.4,
+    "p90": 53939.6,
+    "p95": 53939.6,
+    "max": 53939.6
+  },
+  "e2e_ms": {
+    "p50": 37752.8,
+    "p90": 62077.8,
+    "p95": 62077.8,
+    "max": 62077.8
+  },
+  "vision_ms": {
+    "p50": 5472.7,
+    "p90": 8135.9,
+    "p95": 8135.9,
+    "max": 8135.9
+  },
+  "claim": "Schema validity and policy compliance only. No root-cause accuracy ground truth exists in this benchmark.",
+  "policy": "No fabricated addresses, no unmeasured telemetry claims, no restart/failover actions marked safe."
+}

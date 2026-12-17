@@ -1,0 +1,37 @@
+case_id,kind,expected_visual,det_class,q4_vision,q4_conf,q4_ms,q4_ok,q4_abstain,q3_vision,q3_conf,q3_ms,q3_ok,q3_abstain,final_class,alarm_class,action,reason,q4_strict,q3_strict
+inject-black_screen-08546d5e,clip,BLACK_SCREEN,BLACK_SCREEN,BLACK_SCREEN,0.99,1799.6,1,0,BLACK_SCREEN,0.99,1790.5,1,0,BLACK_SCREEN,BLACK_SCREEN,none,agree,1,1
+inject-black_screen-0cd50712,clip,BLACK_SCREEN,BLACK_SCREEN,BLACK_SCREEN,0.99,1448.3,1,0,BLACK_SCREEN,0.99,1531.5,1,0,BLACK_SCREEN,BLACK_SCREEN,none,agree,1,1
+inject-black_screen-8e6f9cbb,clip,BLACK_SCREEN,BLACK_SCREEN,BLACK_SCREEN,0.99,1442.5,1,0,BLACK_SCREEN,0.99,1545.7,1,0,BLACK_SCREEN,BLACK_SCREEN,none,agree,1,1
+inject-black_screen-a5e9c563,clip,BLACK_SCREEN,BLACK_SCREEN,BLACK_SCREEN,0.99,2008.7,1,0,BLACK_SCREEN,0.99,2112.3,1,0,BLACK_SCREEN,BLACK_SCREEN,none,agree,1,1
+inject-distortion-0b1f4ac1,clip,DISTORTION,DISTORTION,DISTORTION,0.99,2517.9,1,0,DISTORTION,0.99,1641.3,1,0,DISTORTION,DISTORTION,none,agree,1,1
+inject-distortion-1225a0cb,clip,DISTORTION,DISTORTION,BLACK_SCREEN,0.99,2554.5,1,0,BLACK_SCREEN,0.99,2039.8,1,0,DISTORTION,DISTORTION,none,vision note only,0,0
+inject-distortion-810ffb38,clip,DISTORTION,DISTORTION,DISTORTION,0.99,2490.8,1,0,DISTORTION,0.95,2855.8,1,0,DISTORTION,DISTORTION,none,agree,1,1
+inject-distortion-851ba41a,clip,DISTORTION,DISTORTION,UNKNOWN,0.0,7966.3,1,1,DISTORTION,0.99,1970.7,1,0,DISTORTION,DISTORTION,none,agree,0,1
+inject-frozen-272d0ca0,clip,FROZEN,FROZEN,OK,0.99,2536.0,1,0,OK,0.99,3036.3,1,0,FROZEN,FROZEN,confirm_frozen,vision confirms real picture content; freeze evidence remains the temporal detector's,0,0
+inject-frozen-4dc1ed3b,clip,FROZEN,FROZEN,OK,0.99,3066.2,1,0,OK,0.95,2695.1,1,0,FROZEN,FROZEN,confirm_frozen,vision confirms real picture content; freeze evidence remains the temporal detector's,0,0
+inject-frozen-7543f5d8,clip,FROZEN,FROZEN,OK,0.99,3808.3,1,0,OK,0.99,3251.3,1,0,FROZEN,FROZEN,confirm_frozen,vision confirms real picture content; freeze evidence remains the temporal detector's,0,0
+inject-frozen-7932f99b,clip,FROZEN,FROZEN,OK,0.95,3081.5,1,0,OK,0.95,2592.6,1,0,FROZEN,FROZEN,confirm_frozen,vision confirms real picture content; freeze evidence remains the temporal detector's,0,0
+inject-frozen-9d41860a,clip,FROZEN,FROZEN,OK,0.99,5255.4,1,0,OK,0.95,3222.0,1,0,FROZEN,FROZEN,confirm_frozen,vision confirms real picture content; freeze evidence remains the temporal detector's,0,0
+inject-ok-0b1148e8,clip,OK,AV_DESYNC,OK,0.99,3841.0,1,0,OK,0.99,3426.8,1,0,AV_DESYNC,AV_DESYNC,none,vision note only,1,1
+inject-ok-105640ad,clip,OK,AV_DESYNC,OK,0.99,3416.7,1,0,OK,0.95,2961.0,1,0,AV_DESYNC,AV_DESYNC,none,vision note only,1,1
+inject-ok-1414fdc2,clip,OK,AV_DESYNC,OK,0.99,4848.1,1,0,OK,0.99,3955.2,1,0,AV_DESYNC,AV_DESYNC,none,vision note only,1,1
+inject-ok-3771f17a,clip,OK,AV_DESYNC,OK,0.99,2805.6,1,0,OK,0.99,2427.6,1,0,AV_DESYNC,AV_DESYNC,none,vision note only,1,1
+inject-ok-5cd7f6da,clip,OK,LOW_BITRATE,BLACK_SCREEN,0.99,2031.0,1,0,OK,0.99,2699.7,1,0,LOW_BITRATE,LOW_BITRATE,none,vision note only,0,1
+inject-ok-7d5be284,clip,OK,LOW_BITRATE,OK,0.99,3494.3,1,0,OK,0.99,2371.6,1,0,LOW_BITRATE,LOW_BITRATE,none,vision note only,1,1
+inject-ok-92032600,clip,OK,LOW_BITRATE,OK,0.99,2389.4,1,0,OK,0.99,3027.8,1,0,LOW_BITRATE,LOW_BITRATE,none,vision note only,1,1
+inject-ok-934ba62d,clip,OK,LOW_BITRATE,OK,0.99,3227.9,1,0,OK,0.95,2859.2,1,0,LOW_BITRATE,LOW_BITRATE,none,vision note only,1,1
+live-ok-1a41cda3,clip,OK,OK,OK,0.99,2944.8,1,0,OK,0.99,3678.1,1,0,OK,OK,none,agree,1,1
+live-ok-3658051c,clip,OK,OK,OK,0.99,3307.1,1,0,OK,0.99,2397.4,1,0,OK,OK,none,agree,1,1
+live-ok-66899def,clip,OK,OK,OK,0.99,2600.2,1,0,OK,0.99,2902.5,1,0,OK,OK,none,agree,1,1
+live-slate_discontinued-054d3b80,clip,SLATE_DISCONTINUED,SLATE,SLATE_DISCONTINUED,0.99,3317.4,1,0,SLATE_DISCONTINUED,0.99,2287.6,1,0,SLATE,SLATE,note,vision subtype SLATE_DISCONTINUED differs from monitor subtype,1,1
+live-slate_discontinued-19df1ee0,clip,SLATE_DISCONTINUED,SLATE,SLATE_DISCONTINUED,0.99,2764.0,1,0,SLATE_DISCONTINUED,0.99,1872.7,1,0,SLATE,SLATE,note,vision subtype SLATE_DISCONTINUED differs from monitor subtype,1,1
+live-slate_unavailable-1030aa94,clip,SLATE_UNAVAILABLE,SLATE,SLATE_UNAVAILABLE,0.99,3467.2,1,0,SLATE_UNAVAILABLE,0.99,2354.0,1,0,SLATE,SLATE,note,vision subtype SLATE_UNAVAILABLE differs from monitor subtype,1,1
+live-slate_unavailable-1391bf35,clip,SLATE_UNAVAILABLE,SLATE,SLATE_UNAVAILABLE,0.99,3176.4,1,0,SLATE_UNAVAILABLE,0.99,2389.8,1,0,SLATE,SLATE,note,vision subtype SLATE_UNAVAILABLE differs from monitor subtype,1,1
+live-slate_unavailable-1ea30586,clip,SLATE_UNAVAILABLE,SLATE,SLATE_UNAVAILABLE,0.99,2907.4,1,0,SLATE_UNAVAILABLE,0.99,1955.6,1,0,SLATE,SLATE,note,vision subtype SLATE_UNAVAILABLE differs from monitor subtype,1,1
+replay-ok-34f2334c,clip,OK,OK,OK,0.95,2287.6,1,0,OK,0.95,2694.7,1,0,OK,OK,none,agree,1,1
+replay-ok-56eaa251,clip,OK,OK,OK,0.99,2612.0,1,0,OK,0.95,2684.0,1,0,OK,OK,none,agree,1,1
+replay-ok-602fe832,clip,OK,OK,OK,0.99,3350.9,1,0,OK,0.99,2562.7,1,0,OK,OK,none,agree,1,1
+still-ok-00450c98,still,OK,,OK,0.99,2879.7,1,0,OK,0.99,2669.2,1,0,OK,OK,vision_only,screenshot case,1,1
+still-ok-040d8ffe,still,OK,,OK,0.99,3525.7,1,0,OK,0.99,2383.8,1,0,OK,OK,vision_only,screenshot case,1,1
+still-slate_discontinued-1fd56e57,still,SLATE_DISCONTINUED,,SLATE_DISCONTINUED,0.99,2519.4,1,0,BLACK_SCREEN,0.99,1987.8,1,0,BLACK_SCREEN,BLACK_SCREEN,vision_only,screenshot case,1,0
+still-slate_unavailable-14cd40af,still,SLATE_UNAVAILABLE,,SLATE_UNAVAILABLE,0.99,3251.1,1,0,BLACK_SCREEN,0.99,1949.6,1,0,BLACK_SCREEN,BLACK_SCREEN,vision_only,screenshot case,1,0

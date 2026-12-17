@@ -1,0 +1,34 @@
+{
+  "cases": 16,
+  "errors": 0,
+  "vision_abstain": 0,
+  "vision_invalid": 0,
+  "rca_cases": 0,
+  "rca_violations": 0,
+  "latency_e2e_ms": {
+    "p50": 3930.5,
+    "p90": 10627.0,
+    "p95": 10627.0,
+    "max": 13026.0
+  },
+  "latency_vision_ms": {
+    "p50": 3928.4,
+    "p90": 10625.3,
+    "p95": 10625.3,
+    "max": 13024.7
+  },
+  "latency_rca_ms": {
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+  },
+  "started_utc": "2026-12-17T19:01:53Z",
+  "seconds": 79.4,
+  "split": "all",
+  "rca": false,
+  "vision_model": "qwen3-vl-2b",
+  "rca_model": "",
+  "frames_limit": 1,
+  "cases_csv": "..\\dataset\\CONCURRENT16.csv"
+}

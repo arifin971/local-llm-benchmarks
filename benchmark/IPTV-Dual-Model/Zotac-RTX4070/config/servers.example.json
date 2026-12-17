@@ -1,0 +1,32 @@
+{
+  "server": {
+    "exe": "bin/llama/llama-server.exe",
+    "host": "127.0.0.1",
+    "ready_timeout_s": 240
+  },
+  "profiles": {
+    "vision": {
+      "port": 18081,
+      "model": "models/vision/Qwen3-VL-2B-Instruct-UD-Q3_K_XL.gguf",
+      "mmproj": "models/vision/mmproj-F16.gguf",
+      "alias": "qwen3-vl-2b",
+      "ctx": 4096,
+      "parallel": 1,
+      "gpu_layers": 0,
+      "threads": 8,
+      "mmproj_offload": false,
+      "extra": ["-fa", "on", "-ctk", "f16", "-ctv", "f16", "-lm", "mmap"]
+    },
+    "rca": {
+      "port": 18082,
+      "model": "models/rca/Nanbeige4.3-3B-Q4_K_M.gguf",
+      "alias": "nanbeige4.3-3b",
+      "ctx": 4096,
+      "parallel": 1,
+      "gpu_layers": 0,
+      "threads": 6,
+      "extra": ["-fa", "on", "-ctk", "f16", "-ctv", "f16",
+                "-lm", "mmap", "--reasoning-budget", "0"]
+    }
+  }
+}

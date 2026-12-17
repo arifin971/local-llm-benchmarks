@@ -1,0 +1,40 @@
+{
+  "cases": 36,
+  "strict_expected_match": 28,
+  "strict_expected_accuracy": 0.7778,
+  "frame_derived_match": 33,
+  "frame_derived_accuracy": 0.9167,
+  "frame_errors": [
+    {
+      "case_id": "inject-distortion-851ba41a",
+      "truth": "BLACK_SCREEN",
+      "model": "DISTORTION",
+      "mean": 2.78,
+      "dark_frac": 0.9996,
+      "border_std": 1.35
+    },
+    {
+      "case_id": "still-slate_discontinued-1fd56e57",
+      "truth": "SLATE_DISCONTINUED",
+      "model": "BLACK_SCREEN",
+      "mean": 20.86,
+      "dark_frac": 0.0,
+      "border_std": 0.42
+    },
+    {
+      "case_id": "still-slate_unavailable-14cd40af",
+      "truth": "SLATE_UNAVAILABLE",
+      "model": "BLACK_SCREEN",
+      "mean": 134.31,
+      "dark_frac": 0.0,
+      "border_std": 0.39
+    }
+  ],
+  "temporal_counts": {
+    "STATIC": 13,
+    "MIXED": 5,
+    "MOTION": 14,
+    "UNKNOWN": 4
+  },
+  "note": "frame_truth is derived from luma, dark fraction, border uniformity, blockiness and inter-frame difference; FROZEN is a temporal state and is never assigned to a single frame."
+}

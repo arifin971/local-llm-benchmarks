@@ -1,0 +1,182 @@
+{
+  "tag": "v1.10.0",
+  "benchmark": "IPTV-Dual-Model/Zotac-RTX4070",
+  "generated_date": "2026-12-17",
+  "files": [
+    {
+      "path": "config/extension.example.json",
+      "bytes": 505,
+      "sha256": "f091149492ad4b88cdc73a6433f9354a8e05a745ba3112640dbab0ced06011e8"
+    },
+    {
+      "path": "config/pipeline.example.json",
+      "bytes": 382,
+      "sha256": "dcc9dc8ab525c1a773f1cdc78131e97e56ad2b9ad024c39162bb6085fae22463"
+    },
+    {
+      "path": "config/servers.example.json",
+      "bytes": 845,
+      "sha256": "92dedf793965f6b6d7f93ebeec5624753894c4c31e00d4c981429029d40cf25f"
+    },
+    {
+      "path": "docs/ACCURACY.md",
+      "bytes": 3249,
+      "sha256": "d42802f06b38a6b4d48fead9043097e90a7c830ced3b9e3ce1ab8e7b93adc4a2"
+    },
+    {
+      "path": "docs/CONCURRENCY_AND_RAM.md",
+      "bytes": 4425,
+      "sha256": "452abea95c0f4f8515fec901541f3793a7fd2e817c7f559f6a9a3012cf4fc9eb"
+    },
+    {
+      "path": "docs/DETERMINISTIC_AND_FUSION.md",
+      "bytes": 4017,
+      "sha256": "36b7af2f553a4643f8ffa351bf23971b76f9f51f232c105b9fedced18a005545"
+    },
+    {
+      "path": "docs/METHOD.md",
+      "bytes": 4942,
+      "sha256": "546d8f31497695083c7ab555f816300e77069b3870c558bf3d1292bd79463bbe"
+    },
+    {
+      "path": "docs/RCA_NANBEIGE.md",
+      "bytes": 3143,
+      "sha256": "02864502860bd0fe9371d18ae8f65cda00df32282790b441abb20ea1fc9b6f6e"
+    },
+    {
+      "path": "docs/RELEASE_NOTES_v1.10.0.md",
+      "bytes": 3792,
+      "sha256": "9a60bf0d559314018998332960871a21a8fc5fba54db5eec7d45e223a916258c"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "bytes": 2872,
+      "sha256": "49ab16a116d49a112f94d4aae2e0b344f96937a503fce66aa08f4f09a2140e6a"
+    },
+    {
+      "path": "docs/VALIDATION_AND_ROLLBACK.md",
+      "bytes": 3697,
+      "sha256": "d521f18c1ceab07dbc00bc9fc887810d4103a9fe4f21e292003734daf6692be4"
+    },
+    {
+      "path": "evidence/accuracy_36.csv",
+      "bytes": 5607,
+      "sha256": "f45fd043568d4a9c8ce8d8749bcc8bf7d9e832debe34ccf28468711a00c12751"
+    },
+    {
+      "path": "evidence/audit_36_metrics.csv",
+      "bytes": 5030,
+      "sha256": "873e659447ab7c3f77584069353e853e0884eeda68f7714b7521134687f3fc6c"
+    },
+    {
+      "path": "evidence/audit_36_summary.json",
+      "bytes": 1100,
+      "sha256": "5d983e5898648f7734e00c8ca28f50e9920dfadf424a852f38f408d7de681d0b"
+    },
+    {
+      "path": "evidence/concurrent4_16_summary.json",
+      "bytes": 674,
+      "sha256": "08df5483bfd5305a16d3652c9daf022b01ac76949b5e5185ebe01282b16d1e1e"
+    },
+    {
+      "path": "evidence/concurrent4_rca2_summary.json",
+      "bytes": 688,
+      "sha256": "5cbe277af13863e73e3d79fe1d9779f25c5ddd4eb573fcc62cb00a37855c7a2e"
+    },
+    {
+      "path": "evidence/concurrent4_summary.json",
+      "bytes": 1446,
+      "sha256": "153c6252da81ef3c5aa0e5996198ef4f98e58f10e015ff29e7b983357944d323"
+    },
+    {
+      "path": "evidence/concurrent_four_player.json",
+      "bytes": 4051,
+      "sha256": "4dda09e8f509e75500c13ad29aba74bc80f1dcd4dbffb0236cd29e8ef5987406"
+    },
+    {
+      "path": "evidence/deterministic_fixes.json",
+      "bytes": 2294,
+      "sha256": "e3840302f22710df62566eb86245a31a216e07b81ca7ee6487a35e01c54687bd"
+    },
+    {
+      "path": "evidence/latency_memory.csv",
+      "bytes": 367,
+      "sha256": "029edbe2f5ebf1dfc55e052ba75d2fec073c9cb4cac1513d38e15523815119c7"
+    },
+    {
+      "path": "evidence/qwen4_under_load.json",
+      "bytes": 1106,
+      "sha256": "131c3e21bcf3c2d6e9217fb53ab146a2561057527ec117ceb7389024ce459f06"
+    },
+    {
+      "path": "evidence/rca_6_summary.json",
+      "bytes": 700,
+      "sha256": "eb91723a839a9c51fef52503634ad351fe21e03cd6e40aea1cfa9f0f42f7ed53"
+    },
+    {
+      "path": "evidence/README.md",
+      "bytes": 1840,
+      "sha256": "45314418121edf57d05d6194ed83177625085e353d5ae0f72357a0c4896b12f4"
+    },
+    {
+      "path": "evidence/release_hashes.json",
+      "bytes": 1811,
+      "sha256": "418d624e8b98a1713fac7d3b2d2c91ec1ee5c693bdf178a31986f53efef86000"
+    },
+    {
+      "path": "evidence/targeted_7.csv",
+      "bytes": 2518,
+      "sha256": "2d78a68e048c034b676ee1464e297cdf71edbae05c768d99edaccf5878e7c1a8"
+    },
+    {
+      "path": "evidence/targeted_summary.json",
+      "bytes": 1361,
+      "sha256": "45c657c586076c3228620eec7087a29bae9bd6f5ff9b445a9319e719e04df637"
+    },
+    {
+      "path": "fixtures/README.md",
+      "bytes": 1198,
+      "sha256": "0d6b4eda10c0f03054f76276a0deb1bd87010c398bf52047639c8d9b0370353a"
+    },
+    {
+      "path": "LICENSE_AND_ATTRIBUTION.md",
+      "bytes": 1551,
+      "sha256": "a54ece6d13f5b58f70ec614344b2e62c3493a3e84102579eb3553ececcca16c4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11230,
+      "sha256": "e4a2b6540cf0a9e11089f37ffcd742c13d692d03a8dfd52a02feb5c013584527"
+    },
+    {
+      "path": "scripts/audit_frames.py",
+      "bytes": 5848,
+      "sha256": "5f14ad755e1314b16ff196ed73e3b96b3b27dd08754f0ee9950ad60fba1043e3"
+    },
+    {
+      "path": "scripts/four_player_concurrency.ps1",
+      "bytes": 5678,
+      "sha256": "e2e3bcb5b4f15b2f1a1886686f23ff218e36528f8903065e36698b74eaba3ec3"
+    },
+    {
+      "path": "scripts/make_targeted_cases.py",
+      "bytes": 3839,
+      "sha256": "3b5e8316a28f425048709e956286804483a31001c164907a43699ccd4c87d1ff"
+    },
+    {
+      "path": "scripts/measure_qwen4.py",
+      "bytes": 4336,
+      "sha256": "35fa42c7f70e2d805f3da6e03aec4f53fa7f930bc706e9d61e58449fdd84b29e"
+    },
+    {
+      "path": "scripts/README.md",
+      "bytes": 2328,
+      "sha256": "9440c4096ecceea0cb29f5e135737c8ed5ba24204f1c39325ca8df6d5b58a4ac"
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "bytes": 2680,
+      "sha256": "202623541866e3e997a068408fa7888940bb6e997179d0912f20e3be83d487b5"
+    }
+  ]
+}
