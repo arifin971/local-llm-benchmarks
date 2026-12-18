@@ -3,7 +3,7 @@
  "date": "2026-12-19",
  "hardware": "Dell Precision 7770, RTX A5500 Laptop 16 GB (sm86), 64 GB RAM, Windows x64",
  "conditions": {
-  "pack": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\models\\A_IQ3S\\Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+  "pack": "<R7>\\models\\A_IQ3S\\Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
   "pack_sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
   "pack_bytes": 12838863837,
   "pack_reused_as_is": true,
@@ -25,7 +25,7 @@
    "repo": "https://github.com/dunkman/Basalt-Ampere",
    "latest_release": "v0.7.2-ampere.1 (published 2026-12-11; no newer release at check time)",
    "engine_version": "0.7.2",
-   "bin": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r6\\basalt\\basalt-v0.7.2-ampere.1-windows-x64\\bin\\basalt.exe",
+   "bin": "<R7>\\work\\r6\\basalt\\basalt-v0.7.2-ampere.1-windows-x64\\bin\\basalt.exe",
    "bin_sha256": "2609A64D8B6042887488F6A7E3E1602391EE5265408748C7CC9CE622F7F62296",
    "status": "benchmarked (see r7_benchmark_A.json)"
   },
@@ -40,7 +40,7 @@
    "release_archive_bytes": 78086850,
    "release_archive_sha256": "6c57cc5be859fcb6802bda466659e731ea62ad567500d878c60ac0677f86267e",
    "engine_version": "v0.8.0 (Basalt-Ada 0.8.0 line, main 985cb8031)",
-   "bin": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r7\\basaltere\\basaltere-v2.1-win64-sm86\\bin\\basalt.exe",
+   "bin": "<R7>\\work\\r7\\basaltere\\basaltere-v2.1-win64-sm86\\bin\\basalt.exe",
    "bin_sha256": "31617811210C21123F2F7510A75102853A59A986E98CDA7C5E3DCDFDA77171B8",
    "bin_sha_matches_release_notes": true,
    "cubin_check": "cuobjdump --list-elf: 127/127 ELF cubins are sm_86 (0 non-sm_86)",

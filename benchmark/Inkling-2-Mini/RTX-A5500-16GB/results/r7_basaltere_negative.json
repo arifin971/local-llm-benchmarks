@@ -20,7 +20,7 @@
  },
  "attempt_2_load_refused": {
   "result": "engine booted Python server, passed dependency checks, then refused the sealed Inkling pack",
-  "error": "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe\n[server] ready    http://127.0.0.1:18093/v1  openai+anthropic  stats http://127.0.0.1:18093/\n[server] error: model 'inkling-2-mini-iq3s-200k': D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\models\\A_IQ3S\\Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt: --model: architecture is 'inkling2', a Basalt model this build left out (built with BASALT_MODELS=qwen4exp); rebuild with cmake -DBASALT_MODELS=\"qwen4exp;inkling2\" to load it\n[server] error: no model passed its checks\n[server] stopped",
+  "error": "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe\n[server] ready    http://127.0.0.1:18093/v1  openai+anthropic  stats http://127.0.0.1:18093/\n[server] error: model 'inkling-2-mini-iq3s-200k': <R7>\\models\\A_IQ3S\\Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt: --model: architecture is 'inkling2', a Basalt model this build left out (built with BASALT_MODELS=qwen4exp); rebuild with cmake -DBASALT_MODELS=\"qwen4exp;inkling2\" to load it\n[server] error: no model passed its checks\n[server] stopped",
   "root_cause": "The v2.1 win64 release binary was compiled with BASALT_MODELS=qwen4exp only; the inkling2 architecture is omitted from this build despite the release notes announcing Inkling 2 Mini and despite inkling2 sources being in the repository.",
   "remediation_required_by_tool": "rebuild with cmake -DBASALT_MODELS=\"qwen4exp;inkling2\""
  },
