@@ -1,0 +1,73 @@
+{
+ "dell_client": {
+  "endpoint": "http://127.0.0.1:8080",
+  "model": "inkling-2-mini-iq3s-200k",
+  "verified": "production verify 10/10 (r61_prod_final): health, identity, ctx 237568, alias, /props, plain chat, SSE, tool call, tool result continuation, legacy alias"
+ },
+ "razer_bridge": {
+  "transport": "existing hardened SSH bridge (qwenbridge@192.168.1.241:22222 PRIMARY_LAN / qwenbridge-ts@100.90.176.31:22224 SECONDARY_TAILNET), -L 127.0.0.1:18180 -> Dell 127.0.0.1:8080, -R Dell 127.0.0.1:18000 -> Razer 127.0.0.1:8711; supervisor v2 (BOOTSTRAP running, GUARDIAN/SUPERVISOR tasks ready), heartbeat/auto-failover unchanged",
+  "config_update": "BRIDGE-CONFIG-V2.ps1 ExpectedQwenModel changed qwen3.8... -> inkling-2-mini-iq3s-200k (backup .bak_r61_20261218); BRIDGE-CONFIG.ps1 unchanged",
+  "heartbeat_after": "PRIMARY_HEALTHY, mode PRIMARY_LAN, Qwen_health=True, qwen_via_bridge=ACTIVE, bridge_state=ACTIVE",
+  "models_via_18180": [
+   "inkling-2-mini-iq3s-200k"
+  ],
+  "health_via_18180": {
+   "status": "ok",
+   "loaded": true,
+   "max_context": 237568,
+   "model": "inkling-2-mini-iq3s-200k",
+   "identity_verified": true
+  },
+  "chat": {
+   "model": "inkling-2-mini-iq3s-200k",
+   "content": "RAZER_INKLING_OK",
+   "finish_reason": "stop",
+   "prompt_tokens": 27,
+   "completion_tokens": 100,
+   "reasoning_tokens": 86
+  },
+  "streaming": {
+   "sse_data_lines": 92,
+   "result": "PASS"
+  },
+  "tool_call": {
+   "name": "u71_service_restart",
+   "arguments": "{\"service\": \"ingest-api\"}",
+   "result": "PASS"
+  },
+  "verdict": "PASS"
+ },
+ "zotac_bridge": {
+  "device": "Zotac2 DESKTOP-3V7J43S, Tailscale 100.79.227.2 (old Zotac DESKTOP-9LQHMSJ 100.104.71.112 verified separately, not used for the inference test)",
+  "path": "verified existing path Razer -> Zotac2 SSH on 100.79.227.2:22227 (razerbridge account, ed25519 key, pinned known_hosts, tailnet-only firewall)",
+  "inkling_exposure": "Razer-initiated SSH reverse forward -R 127.0.0.1:18180:127.0.0.1:18180 to Zotac2 (loopback-only listener on Zotac2; no new LAN/public listener; no change to firewall or transport)",
+  "supervision": "Razer scheduled task U71_Zotac2_InklingBridge (every 1 min, runs as SYSTEM, task state Running) -> hidden wrapper C:\\AI-MESH\\hidden_wrappers\\U71_Zotac2_InklingBridge_20261218T085042Z.cmd -> ssh -N -R ... with ExitOnForwardFailure=yes, ServerAliveInterval=30, ServerAliveCountMax=3; SYSTEM-owned key copy at C:\\Windows\\System32\\config\\systemprofile\\.ssh\\zotac2_ed25519 with SYSTEM-only ACL; wrapper backup at C:\\Users\\meshadmin\\U71_Zotac2_InklingBridge.cmd.bak; reconnect = ssh exit -> next 1-min task trigger",
+  "identity_via_zotac": {
+   "host": "DESKTOP-3V7J43S",
+   "models": [
+    "inkling-2-mini-iq3s-200k"
+   ],
+   "health": {
+    "status": "ok",
+    "loaded": true,
+    "max_context": 237568,
+    "model": "inkling-2-mini-iq3s-200k",
+    "identity_verified": true
+   }
+  },
+  "chat": {
+   "model": "inkling-2-mini-iq3s-200k",
+   "content": "ZOTAC_INKLING_OK",
+   "prompt_tokens": 28,
+   "completion_tokens": 123,
+   "reasoning_tokens": 108
+  },
+  "tool_call": {
+   "name": "u71_service_restart",
+   "arguments": "{\"service\": \"ingest-api\"}",
+   "result": "PASS"
+  },
+  "verdict": "PASS"
+ },
+ "note": "Clients were run serially (single GPU inference slot). Razer tunnel is auto-recovered by its existing supervisor v2; its heartbeat returned to PRIMARY_HEALTHY after the GPU optimization window without manual intervention."
+}

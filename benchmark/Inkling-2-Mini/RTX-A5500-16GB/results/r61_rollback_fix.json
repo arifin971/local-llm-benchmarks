@@ -1,0 +1,19 @@
+{
+ "file": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\prod\\Rollback-To-Qwen.ps1",
+ "sha256": "2a4b9f4c5d6394c5876281af9f8a48b7a197d8b2b1b0894dc2ecdedec6baa679",
+ "backup": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r61\\backup_20261218_1200\\Rollback-To-Qwen.ps1",
+ "changes": [
+  "disables \\U71\\U71_Inkling_Owner before stopping backends",
+  "stops the ACTUAL active Basalt backend via inkling_ctl_basalt.py stop AND the legacy llamAmpere backend via inkling_ctl.py stop",
+  "verifies termination and port release (listeners on 8080 and 18090, and any inkling/basalt/shim processes) for up to 90 s BEFORE renaming MAINTENANCE.lock; on failure it exits 1 without releasing the lock or starting Qwen",
+  "only then starts \\U71\\U71_Qwen_Owner_System and verifies the Qwen identity on 8080",
+  "JSON evidence now records ports_before_lock_release and failure"
+ ],
+ "syntax_check": "PowerShell parser errors: 0",
+ "preserved_rollbacks": {
+  "llamampere": "prod\\inkling_ctl.py unchanged (SHA-256 90A5040D...CDB51D), GGUF+LoRA present, R5 lifecycle 14/14 evidence preserved (prod\\evidence\\lifecycle_r5_activation.json), original task XML and U71_Inkling_Owner.cmd preserved",
+  "qwen": "prior execution verified 27 s (prod\\evidence\\rollback_to_qwen.json); Qwen config/launcher SHA-256 match owner pins; MAINTENANCE.lock intact (113 bytes); Rollback-To-Qwen.ps1 now stops Basalt before lock release"
+ },
+ "live_note": "Full Qwen rollback was not re-executed during R6.1 because Inkling must remain live; the fix was syntax-checked and its stop/verification logic was exercised during the R6.1 GPU window (controller stop released 8080/18090, verified by the qualification harness).",
+ "verdict": "PASS (fix verified statically + stop path exercised; prior Qwen rollback evidence preserved)"
+}

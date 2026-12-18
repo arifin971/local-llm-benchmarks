@@ -1,0 +1,32 @@
+{
+ "production_config": {
+  "version": 2,
+  "models": [
+   {
+    "model": "D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/models/A_IQ3S/Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+    "alias": "inkling-2-mini-iq3s-200k",
+    "kv": "nvfp4",
+    "reasoning-effort": "max"
+   }
+  ],
+  "engine": {
+   "max-context": 237568,
+   "spec": 8,
+   "vram-reserve-mib": 1536
+  },
+  "server": {
+   "port": 18090
+  }
+ },
+ "config_sha256": "50af00ed82baa665356c566d8432693860a72ac137fb4757fef396045fd52b98",
+ "pack_sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+ "production_verify": {
+  "label": "r61_prod_final",
+  "passed": 10,
+  "total": 10,
+  "overall": "PASS"
+ },
+ "lifecycle": "R6 final controller unchanged since r6_basalt_final 14/14; only config engine.vram-reserve-mib changed (1024 default -> explicit 1536) and Rollback-To-Qwen.ps1 fixed",
+ "live_state": "guard 43076, engine 4760, shim 15140, 127.0.0.1:8080 ready; reserve=1536MiB in engine log; soak samples 12:28:28 healthy and 12:49:02 healthy",
+ "soak_gap_disclosure": "GPU optimization window 12:09:20-12:27:24 (production stopped for config A/B qualification on 18093); soak sample 12:19:04 failed (health_code 0, GPU busy) - disclosed; production restored via scheduled task 12:27:24, ready in 14.2 s; 12:28:28 and 12:49:02 healthy."
+}

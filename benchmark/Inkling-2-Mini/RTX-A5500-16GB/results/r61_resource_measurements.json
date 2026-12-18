@@ -1,0 +1,51 @@
+{
+ "selected_config": "vram-reserve-mib=1536, spec=8, kv=nvfp4, max-context=237568, reasoning-effort=max",
+ "sampling": "nvidia-smi + psutil every 1.0 s throughout each qualification run (439 samples config B)",
+ "config_B": {
+  "samples": 439,
+  "min_free_vram_mib": 1250,
+  "median_free_vram_mib": 1294,
+  "max_used_vram_mib": 14924,
+  "max_temp_c": 84,
+  "p95_temp_c": 84,
+  "mean_temp_c": 80.1,
+  "min_avail_ram_gib": 37.89,
+  "max_sm_mhz": 1912,
+  "max_mem_mhz": 7801,
+  "peak_power_w": 234.5,
+  "throttle_non_idle_bits_seen": [
+   0,
+   4
+  ],
+  "preferred_free_1024_met": true,
+  "min_free_768_met": true,
+  "ram_12gib_met": true,
+  "temp_p95_85_met": true
+ },
+ "config_A": {
+  "samples": 434,
+  "min_free_vram_mib": 772,
+  "median_free_vram_mib": 816,
+  "max_used_vram_mib": 15402,
+  "max_temp_c": 83,
+  "p95_temp_c": 83,
+  "mean_temp_c": 76.9,
+  "min_avail_ram_gib": 38.29,
+  "max_sm_mhz": 1927,
+  "max_mem_mhz": 8001,
+  "peak_power_w": 145.8,
+  "throttle_non_idle_bits_seen": [
+   0,
+   4
+  ],
+  "preferred_free_1024_met": false,
+  "min_free_768_met": true,
+  "ram_12gib_met": true,
+  "temp_p95_85_met": true
+ },
+ "gpu_total_mib": 16384,
+ "headroom_at_min_free_mib": 1250,
+ "headroom_pct": 7.63,
+ "throttle_interpretation": "throttle non-idle bits seen: 0 or 4 (0x4 = SW power cap, expected laptop power limit); no hw thermal slowdown, sw thermal slowdown or hw slowdown bits observed. Max SM clock 1912 MHz, max mem clock 7801 MHz, peak power 234.5 W.",
+ "raw_samples": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\evidence\\r61\\cfgB_reserve1536\\gpu_samples.json (439 samples); cfgA 434 samples"
+}

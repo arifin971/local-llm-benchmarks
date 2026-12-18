@@ -1,0 +1,279 @@
+{
+ "context": "R6.1 GPU optimization: 2 new configurations tested (max 2 allowed); existing R6 winner pack (SHA-256 DB26E45E...), kv nvfp4, spec 8, ctx 237568, max thinking retained in both",
+ "config_A": {
+  "label": "cfgA_reserve1024",
+  "config_engine": {
+   "max-context": 237568,
+   "spec": 8,
+   "vram-reserve-mib": 1024
+  },
+  "config_models": [
+   {
+    "model": "D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/models/A_IQ3S/Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+    "alias": "inkling-2-mini-iq3s-200k",
+    "kv": "nvfp4",
+    "reasoning-effort": "max"
+   }
+  ],
+  "boot_s": 11.1,
+  "all_http200": true,
+  "median_request_tok_s_substantial": 80.29,
+  "requests": [
+   {
+    "name": "R1_C8_coding",
+    "http": 200,
+    "prompt_tokens": 200000,
+    "completion_tokens": 3543,
+    "finish_reason": "stop",
+    "ttft_s": 113.3,
+    "request_tok_s": 71.03,
+    "engine_decode_tok_s": 75.1,
+    "prefill_tok_s": 1766,
+    "draft_acc_pct": 69,
+    "expert_hit_pct": 100.0,
+    "expert_pcie_pct": 0.0,
+    "reasoning_chars": 10165,
+    "answer_chars": 1405,
+    "reasoning_dup_line_share": 0.0339,
+    "answer_dup_line_share": 0.0,
+    "correct": true,
+    "tool_continuation_coherent": null
+   },
+   {
+    "name": "R2_SY8_synthesis",
+    "http": 200,
+    "prompt_tokens": 200000,
+    "completion_tokens": 1708,
+    "finish_reason": "stop",
+    "ttft_s": 122.2,
+    "request_tok_s": 80.29,
+    "engine_decode_tok_s": 80.7,
+    "prefill_tok_s": 1637,
+    "draft_acc_pct": 74,
+    "expert_hit_pct": 100.0,
+    "expert_pcie_pct": 0.0,
+    "reasoning_chars": 5754,
+    "answer_chars": 25,
+    "reasoning_dup_line_share": 0.0,
+    "answer_dup_line_share": 0.0,
+    "correct": true,
+    "tool_continuation_coherent": null
+   },
+   {
+    "name": "R3_tool_result_continuation",
+    "http": 200,
+    "prompt_tokens": 200190,
+    "completion_tokens": 1948,
+    "finish_reason": "stop",
+    "ttft_s": 123.1,
+    "request_tok_s": 68.09,
+    "engine_decode_tok_s": 68.4,
+    "prefill_tok_s": 1626,
+    "draft_acc_pct": 65,
+    "expert_hit_pct": 100.0,
+    "expert_pcie_pct": 0.0,
+    "reasoning_chars": 6493,
+    "answer_chars": 497,
+    "reasoning_dup_line_share": 0.0,
+    "answer_dup_line_share": 0.0,
+    "correct": null,
+    "tool_continuation_coherent": true
+   },
+   {
+    "name": "R4_warm_continuation",
+    "http": 200,
+    "prompt_tokens": 154,
+    "completion_tokens": 216,
+    "finish_reason": "stop",
+    "ttft_s": 0.3,
+    "request_tok_s": 49.0,
+    "engine_decode_tok_s": null,
+    "prefill_tok_s": null,
+    "draft_acc_pct": null,
+    "expert_hit_pct": null,
+    "expert_pcie_pct": null,
+    "reasoning_chars": 811,
+    "answer_chars": 129,
+    "reasoning_dup_line_share": 0.0,
+    "answer_dup_line_share": 0.0,
+    "correct": null,
+    "tool_continuation_coherent": null
+   }
+  ],
+  "gpu_summary": {
+   "samples": 434,
+   "min_free_vram_mib": 772,
+   "median_free_vram_mib": 816,
+   "max_used_vram_mib": 15402,
+   "max_temp_c": 83,
+   "p95_temp_c": 83,
+   "mean_temp_c": 76.9,
+   "min_avail_ram_gib": 38.29,
+   "max_sm_mhz": 1927,
+   "max_mem_mhz": 8001,
+   "peak_power_w": 145.8,
+   "throttle_non_idle_bits_seen": [
+    0,
+    4
+   ],
+   "preferred_free_1024_met": false,
+   "min_free_768_met": true,
+   "ram_12gib_met": true,
+   "temp_p95_85_met": true
+  },
+  "failures": [],
+  "server_done_lines": [
+   "[server] s1 done  pp=200000/0c 113.3s 1766t/s  tg=3543 75.1t/s acc=69% dl=3.6  ttft=113.9s  end=stop  hit=100.0%  pcie=0.0%",
+   "[server] s1 done  pp=200000/0c 122.2s 1637t/s  tg=1708 80.7t/s acc=74% dl=4.1  ttft=122.3s  end=stop  hit=100.0%  pcie=0.0%",
+   "[server] s1 done  pp=200190/0c 123.1s 1626t/s  tg=1948 68.4t/s acc=65% dl=3.2  ttft=123.2s  end=stop  hit=100.0%  pcie=0.0%",
+   "[server] s1 done  pp=200343/200189c 0.3s  tg=216 50.5t/s acc=66% dl=2.5  ttft=0.4s  end=stop  hit=100.0%  pcie=0.0%"
+  ],
+  "prefix_cache": {
+   "first_cold": "pp=200000/0c",
+   "warm": "[server] s1 done  pp=200343/200189c 0.3s  tg=216 50.5t/s acc=66% dl=2.5  ttft=0.4s  end=stop  hit=100.0%  pcie=0.0%",
+   "note": "R4 warm continuation re-sent the R3 conversation in the same session; engine reports pp=new/cached tokens (e.g. 200299/200189c) and TTFT 0.0-0.3 s vs 123 s cold. Conversation checkpoints (prompt-cache, default 6) are enabled by default; no config change needed."
+  }
+ },
+ "config_B": {
+  "label": "cfgB_reserve1536",
+  "config_engine": {
+   "max-context": 237568,
+   "spec": 8,
+   "vram-reserve-mib": 1536
+  },
+  "config_models": [
+   {
+    "model": "D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/models/A_IQ3S/Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+    "alias": "inkling-2-mini-iq3s-200k",
+    "kv": "nvfp4",
+    "reasoning-effort": "max"
+   }
+  ],
+  "boot_s": 9.6,
+  "all_http200": true,
+  "median_request_tok_s_substantial": 82.37,
+  "requests": [
+   {
+    "name": "R1_C8_coding",
+    "http": 200,
+    "prompt_tokens": 200000,
+    "completion_tokens": 4688,
+    "finish_reason": "stop",
+    "ttft_s": 117.7,
+    "request_tok_s": 72.59,
+    "engine_decode_tok_s": 76.5,
+    "prefill_tok_s": 1699,
+    "draft_acc_pct": 71,
+    "expert_hit_pct": 100.0,
+    "expert_pcie_pct": 0.0,
+    "reasoning_chars": 13063,
+    "answer_chars": 1457,
+    "reasoning_dup_line_share": 0.0779,
+    "answer_dup_line_share": 0.0,
+    "correct": true,
+    "tool_continuation_coherent": null
+   },
+   {
+    "name": "R2_SY8_synthesis",
+    "http": 200,
+    "prompt_tokens": 200000,
+    "completion_tokens": 1529,
+    "finish_reason": "stop",
+    "ttft_s": 123.1,
+    "request_tok_s": 82.37,
+    "engine_decode_tok_s": 82.9,
+    "prefill_tok_s": 1625,
+    "draft_acc_pct": 76,
+    "expert_hit_pct": 100.0,
+    "expert_pcie_pct": 0.0,
+    "reasoning_chars": 5107,
+    "answer_chars": 25,
+    "reasoning_dup_line_share": 0.0769,
+    "answer_dup_line_share": 0.0,
+    "correct": true,
+    "tool_continuation_coherent": null
+   },
+   {
+    "name": "R3_tool_result_continuation",
+    "http": 200,
+    "prompt_tokens": 200190,
+    "completion_tokens": 1347,
+    "finish_reason": "stop",
+    "ttft_s": 123.8,
+    "request_tok_s": 72.35,
+    "engine_decode_tok_s": 72.8,
+    "prefill_tok_s": 1617,
+    "draft_acc_pct": 70,
+    "expert_hit_pct": 100.0,
+    "expert_pcie_pct": 0.0,
+    "reasoning_chars": 4284,
+    "answer_chars": 318,
+    "reasoning_dup_line_share": 0.0,
+    "answer_dup_line_share": 0.0,
+    "correct": null,
+    "tool_continuation_coherent": true
+   },
+   {
+    "name": "R4_warm_continuation",
+    "http": 200,
+    "prompt_tokens": 110,
+    "completion_tokens": 188,
+    "finish_reason": "stop",
+    "ttft_s": 0.0,
+    "request_tok_s": 40.97,
+    "engine_decode_tok_s": null,
+    "prefill_tok_s": null,
+    "draft_acc_pct": null,
+    "expert_hit_pct": null,
+    "expert_pcie_pct": null,
+    "reasoning_chars": 646,
+    "answer_chars": 135,
+    "reasoning_dup_line_share": 0.0,
+    "answer_dup_line_share": 0.0,
+    "correct": null,
+    "tool_continuation_coherent": null
+   }
+  ],
+  "gpu_summary": {
+   "samples": 439,
+   "min_free_vram_mib": 1250,
+   "median_free_vram_mib": 1294,
+   "max_used_vram_mib": 14924,
+   "max_temp_c": 84,
+   "p95_temp_c": 84,
+   "mean_temp_c": 80.1,
+   "min_avail_ram_gib": 37.89,
+   "max_sm_mhz": 1912,
+   "max_mem_mhz": 7801,
+   "peak_power_w": 234.5,
+   "throttle_non_idle_bits_seen": [
+    0,
+    4
+   ],
+   "preferred_free_1024_met": true,
+   "min_free_768_met": true,
+   "ram_12gib_met": true,
+   "temp_p95_85_met": true
+  },
+  "failures": [],
+  "server_done_lines": [
+   "[server] s1 done  pp=200000/0c 117.7s 1699t/s  tg=4688 76.5t/s acc=71% dl=3.8  ttft=118.7s  end=stop  hit=100.0%  pcie=0.0%",
+   "[server] s1 done  pp=200000/0c 123.1s 1625t/s  tg=1529 82.9t/s acc=76% dl=4.6  ttft=123.2s  end=stop  hit=100.0%  pcie=0.0%",
+   "[server] s1 done  pp=200190/0c 123.8s 1617t/s  tg=1347 72.8t/s acc=70% dl=3.7  ttft=123.9s  end=stop  hit=100.0%  pcie=0.0%",
+   "[server] s1 done  pp=200299/200189c 0.0s  tg=188 41.8t/s acc=62% dl=2.6  ttft=0.9s  end=stop  hit=100.0%  pcie=0.0%"
+  ],
+  "prefix_cache": {
+   "first_cold": "pp=200000/0c",
+   "warm": "[server] s1 done  pp=200299/200189c 0.0s  tg=188 41.8t/s acc=62% dl=2.6  ttft=0.9s  end=stop  hit=100.0%  pcie=0.0%",
+   "note": "R4 warm continuation re-sent the R3 conversation in the same session; engine reports pp=new/cached tokens (e.g. 200299/200189c) and TTFT 0.0-0.3 s vs 123 s cold. Conversation checkpoints (prompt-cache, default 6) are enabled by default; no config change needed."
+  }
+ },
+ "selection": {
+  "chosen": "config_B",
+  "reason": "Config A (explicit vram-reserve-mib=1024) met the 768 MiB minimum but missed the 1024 MiB preferred free-VRAM target (min free 772 MiB). Config B (vram-reserve-mib=1536, spec 8 retained) was the one additional source-verified configuration; it met the full envelope: min free VRAM 1250 MiB, median request-level 82.37 tok/s (>70), temp p95 84 C (<=85), RAM min 37.89 GiB (>=12), no failures, both graded tasks PASS, tool continuation coherent; all runs hit=100% pcie=0.0%.",
+  "faster_config_satisfying_envelope": "config_B (median substantial request-level 82.37 vs A 80.29)",
+  "admission_note": "vram-reserve-mib is a load-time promise; actual free VRAM was sampled continuously (1 s) rather than assumed from the configured reserve."
+ },
+ "output_capacity": "max_tokens=32768 in every qualification request; capabilities preserved (ctx 237568 = 200K input + 32,768 output + headroom)",
+ "bounded_qualification_note": "Corrective R6.1 run is shorter than the original R6 >=1500 s sustained qualification (R6 sustained 1,624.6 s / 9 requests / median 73.6 engine, 73.51 request remains the sustained evidence; R6.1 adds 4 requests per config with continuous resource sampling)."
+}

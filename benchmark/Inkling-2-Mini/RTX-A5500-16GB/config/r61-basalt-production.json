@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "<MODELS>/Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+      "alias": "inkling-2-mini-iq3s-200k",
+      "kv": "nvfp4",
+      "reasoning-effort": "max"
+    }
+  ],
+  "engine": {
+    "max-context": 237568,
+    "spec": 8,
+    "vram-reserve-mib": 1536
+  },
+  "server": {
+    "port": 18090
+  }
+}

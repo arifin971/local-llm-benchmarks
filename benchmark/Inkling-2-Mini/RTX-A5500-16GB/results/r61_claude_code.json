@@ -1,0 +1,309 @@
+{
+ "claude_gateway": {
+  "arch": "existing U71 Fusion Anthropic-compatible router extended with local-only /inkling route (no OpenRouter / subscription fallback; failure returns overloaded_error)",
+  "router_path": "D:\\AI_MODEL_LAB\\U71_FUSION_V10\\fusion_router.py",
+  "version": "fusion-v10.2-inkling",
+  "listen": "http://127.0.0.1:18790/inkling",
+  "upstream": "http://127.0.0.1:8080/v1/messages (Dell health shim -> Basalt engine 18090)",
+  "model_alias": "inkling-2-mini-iq3s-200k",
+  "thinking": "server reasoning-effort=max (client thinking field dropped so the server default applies)",
+  "fallback": "none for /inkling (no paid Anthropic, no OpenRouter)",
+  "router_health": {
+   "status": "ok",
+   "inkling_ready": true
+  }
+ },
+ "launcher": {
+  "cmd": "D:\\AI_MODEL_LAB\\U71_FUSION_V10\\Start-Inkling-Claude.cmd",
+  "python": "D:\\AI_MODEL_LAB\\U71_FUSION_V10\\inkling_claude_launcher.py",
+  "profile": "D:\\AI_MODEL_LAB\\U71_FUSION_V10\\profile_inkling",
+  "flags": [
+   "--dangerously-skip-permissions",
+   "--model inkling-2-mini-iq3s-200k",
+   "--mcp-config empty_mcp.json",
+   "--strict-mcp-config"
+  ],
+  "env": {
+   "ANTHROPIC_BASE_URL": "http://127.0.0.1:18790/inkling",
+   "ANTHROPIC_MODEL": "inkling-2-mini-iq3s-200k",
+   "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "32768",
+   "API_TIMEOUT_MS": "1800000",
+   "CLAUDE_CONFIG_DIR": "profile_inkling"
+  },
+  "original_qwen_launcher_preserved": [
+   "D:\\AI_MODEL_LAB\\U71_FUSION_V10\\Start-Fusion.cmd",
+   "D:\\AI_MODEL_LAB\\U71_FUSION_V10\\fusion_launcher.py",
+   "D:\\AI_MODEL_LAB\\U71_FUSION_V10\\backup\\Claude Code App.Qwen.lnk"
+  ]
+ },
+ "shortcuts": {
+  "C:\\Users\\DELL\\OneDrive\\Desktop\\Claude Code App.lnk": {
+   "target": "C:\\Windows\\System32\\cmd.exe",
+   "arguments": "/d /c \"D:\\AI_MODEL_LAB\\U71_FUSION_V10\\Start-Inkling-Claude.cmd\"",
+   "cwd": "D:\\AI_MODEL_LAB\\U71_FUSION_V10"
+  },
+  "C:\\Users\\DELL\\OneDrive\\Desktop\\Inkling 2 Mini - Claude Code.lnk": {
+   "target": "C:\\Windows\\System32\\cmd.exe",
+   "arguments": "/d /c \"D:\\AI_MODEL_LAB\\U71_FUSION_V10\\Start-Inkling-Claude.cmd\"",
+   "cwd": "D:\\AI_MODEL_LAB\\U71_FUSION_V10"
+  },
+  "backup_original": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r61\\backup_20261218_1200\\desktop\\Claude Code App.lnk"
+ },
+ "permission_mode": "bypassPermissions (verified in stream-json init event on both smoke tests; --dangerously-skip-permissions flag; global settings untouched)",
+ "frontend_smoke": {
+  "workspace": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r61\\smoke\\fe",
+  "final_run": {
+   "init": {
+    "permissionMode": "bypassPermissions",
+    "model": "inkling-2-mini-iq3s-200k",
+    "cwd": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r61\\smoke\\fe",
+    "tools_count": 24
+   },
+   "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 11,
+    "duration_ms": 27435,
+    "api_error_status": null
+   },
+   "result_text_head": "Done. The build and browser probe both ran cleanly:\n\n**Build** (`node build.mjs`): wrote `dist/index.html`, `dist/app.js`, `dist/style.css` \u2014 no errors.\n\n**Browser probe** (`node browser_probe.mjs --dir dist --entry index.html --act-file act.js --out screenshot.png --console console.log`): **passed** \u2014 exit code 0, `act_exception: null`, and the in-page interaction ran to completion:\n- `act.ok: true`\n- Remaining items: `[\"Walk the dog\"]` (not done), count text `Total: 1 | Done: 0` \u2014 all assertio",
+   "tool_calls": [
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'ls -la', 'description': 'List files in current working directory'}"
+    },
+    {
+     "name": "Read",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\build.mjs'}"
+    },
+    {
+     "name": "Read",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\act.js'}"
+    },
+    {
+     "name": "Read",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\browser_probe.mjs'}"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'ls -la src dist && cat console.log', 'description': 'List src/dist contents and show console.log'}"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'node build.mjs', 'description': 'Run build script to produce dist/'}"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'node browser_probe.mjs --dir dist --entry index.html --act-file act.js --out screenshot.png --console console.log', 'description': 'Run browser pro"
+    },
+    {
+     "name": "Grep",
+     "input_head": "{'output_mode': 'content', 'path': 'src/index.html', 'pattern': 'favicon|<link'}"
+    },
+    {
+     "name": "Read",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\src\\\\index.html'}"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'cat console.log', 'description': 'Show console output from probe'}"
+    }
+   ],
+   "tool_call_count": 10,
+   "assistant_events": 11
+  },
+  "first_full_run": {
+   "init": {
+    "permissionMode": "bypassPermissions",
+    "model": "inkling-2-mini-iq3s-200k",
+    "cwd": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r61\\smoke\\fe",
+    "tools_count": 24
+   },
+   "result": {
+    "subtype": "success",
+    "is_error": true,
+    "num_turns": 14,
+    "duration_ms": 167085,
+    "api_error_status": 529
+   },
+   "result_text_head": "API Error: 529 U71 Fusion: local Inkling upstream failed (no external fallback). Retry shortly. This is a server-side issue, usually temporary \u2014 try again in a moment. If it persists, check your inference gateway (127.0.0.1:18790).",
+   "tool_calls": [
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'ls -la; echo ---; cat browser_probe.mjs 2>/dev/null | head -100', 'description': 'List workspace files and view browser_probe.mjs header'}"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'sed -n 100,200p browser_probe.mjs; echo ===; cat prompt.txt', 'description': 'View rest of browser_probe.mjs and prompt.txt'}"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'mkdir -p src', 'description': 'Create src directory'}"
+    },
+    {
+     "name": "Write",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\src\\\\index.html', 'content': '<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n  "
+    },
+    {
+     "name": "Write",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\src\\\\app.js', 'content': '/* Task Board \u2014 interactive task list */\\n(functi"
+    },
+    {
+     "name": "Write",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\src\\\\style.css', 'content': '* {\\n  box-sizing: border-box;\\n}\\n\\nbody {\\n "
+    },
+    {
+     "name": "Write",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\build.mjs', 'content': '#!/usr/bin/env node\\n// Build script: validates src"
+    },
+    {
+     "name": "Write",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\act.js', 'content': '// Ran inside the page by browser_probe.mjs as the bod"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'node build.mjs && ls -la dist dist 2>/dev/null; ls -la dist', 'description': 'Run build and list dist output'}"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'cat dist/index.html; echo ===; cat dist/app.js; echo ===; cat dist/style.css', 'description': 'Show minified dist files'}"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'node browser_probe.mjs --dir dist --entry index.html --act-file act.js --out screenshot.png --console console.log', 'description': 'Run real-browse"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'ls -la screenshot.png console.log && cat console.log', 'description': 'Verify screenshot and console.log exist'}"
+    },
+    {
+     "name": "Read",
+     "input_head": "{'file_path': 'D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r61\\\\smoke\\\\fe\\\\screenshot.png'}"
+    }
+   ],
+   "tool_call_count": 13,
+   "assistant_events": 17
+  },
+  "artifacts": {
+   "src/index.html": {
+    "bytes": 698,
+    "sha256": "c9068d471be55a7fc4d5f8197df8516e540a50e9d0521bbab9360e2c8509e773"
+   },
+   "src/app.js": {
+    "bytes": 1385,
+    "sha256": "87172b4dcba8abd64f7f4f63105fac858a48354a74d2156bf3a2ffa8145b8567"
+   },
+   "src/style.css": {
+    "bytes": 1607,
+    "sha256": "1fa3695cf86b2c561efe5e581d45b582c57992eee75b340443e261cc1d973989"
+   },
+   "build.mjs": {
+    "bytes": 1772,
+    "sha256": "890720ed9ee688e19ca11c0d605d75c0df5eb2abf1f92f71509152f6225458e1"
+   },
+   "act.js": {
+    "bytes": 1955,
+    "sha256": "8d60b308fc9da06e1938bcdbf7b6f458967283c9093c94130fec580dff39960f"
+   },
+   "dist/index.html": {
+    "bytes": 647,
+    "sha256": "fab24c9ac55c8673fc63d3166a9dee3eda87a1fe4af6d1e51af5a3bcfbc4db38"
+   },
+   "dist/app.js": {
+    "bytes": 1186,
+    "sha256": "bcb412825a84f00d3ecb809194aa5b0167675189c1f869e5ce76e4e8b66aba0e"
+   },
+   "dist/style.css": {
+    "bytes": 1294,
+    "sha256": "4d0b4503eee28ff9f6476f73cf837412824aa9082887435b284595a5c7545133"
+   },
+   "screenshot.png": {
+    "bytes": 16746,
+    "sha256": "55f8531fb347cfb96cc5274bec182d578c5798933787285ba05da2c6862b8e21"
+   },
+   "console.log": {
+    "bytes": 125,
+    "sha256": "7eeb733605529fba4e8822b596f8e83817333cf7f6c27ef9ba8f60bb52512064"
+   }
+  },
+  "console_log": "[log.error] Failed to load resource: the server responded with a status of 404 (Not Found)\n[console.log] FE_INTERACTION_PASS",
+  "browser": "real Chrome headless via CDP (browser_probe.mjs): build -> browser page load -> click/input interactions via act.js -> screenshot.png + console.log",
+  "first_run_note": "First full build run completed all artifacts and the browser probe (FE_INTERACTION_PASS) in 2m50s with 13 tool calls; the CLI then attempted to view screenshot.png (Read image) on a non-vision Basalt server and ended in API 529. A short finalize pass (exit 0, is_error=false) re-ran build + browser probe without the image read.",
+  "verdict": "PASS"
+ },
+ "backend_smoke": {
+  "workspace": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r61\\smoke\\be",
+  "run": {
+   "init": {
+    "permissionMode": "bypassPermissions",
+    "model": "inkling-2-mini-iq3s-200k",
+    "cwd": "D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r61\\smoke\\be",
+    "tools_count": 24
+   },
+   "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 10,
+    "duration_ms": 363027,
+    "api_error_status": null
+   },
+   "result_text_head": "The app serves correctly on the required port. Done.\n\n## Summary\n\nCreated 3 files inside `D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\work\\r61\\smoke\\be\\`:\n\n- **`app.py`** \u2014 stdlib-only threaded HTTP JSON API. Thread-safe persistent in-memory item list, with endpoints: `GET /health` (\u2192 200 `{\"status\": \"ok\"}`), `GET /items` (\u2192 200 list), `POST /items` (\u2192 201 `{id, name, done}`, 400 for missing/empty/non-string name), `PATCH /items/<id>` (\u2192 200 `{id, name, done}`, 404 unknown id, 400 non-boolean d",
+   "tool_calls": [
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'ls -la \"D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/work/r61/smoke/be\" && python --version', 'description': 'List workspace contents and check Pyt"
+    },
+    {
+     "name": "Read",
+     "input_head": "{'file_path': 'D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/work/r61/smoke/be/prompt.txt'}"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'cd \"D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/work/r61/smoke/be\" && python -c \"from http.server import ThreadingHTTPServer, BaseHTTPRequestHandl"
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'cd \"D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/work/r61/smoke/be\" && head -c 2000 be_stream.jsonl && echo --- && cat be_stderr.log', 'description"
+    },
+    {
+     "name": "Write",
+     "input_head": "{'file_path': 'D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/work/r61/smoke/be/app.py', 'content': '#!/usr/bin/env python\\n\"\"\"Small in-memory HTTP JSON API using"
+    },
+    {
+     "name": "Write",
+     "input_head": "{'file_path': 'D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/work/r61/smoke/be/test_api.py', 'content': '#!/usr/bin/env python\\n\"\"\"Functional and negative tests "
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'cd \"D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/work/r61/smoke/be\" && python -m unittest -v test_api.py', 'description': 'Run the unittest suite'}"
+    },
+    {
+     "name": "Write",
+     "input_head": "{'file_path': 'D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/work/r61/smoke/be/REPORT.md', 'content': '# Report: In-memory HTTP JSON API\\n\\n## Files\\n\\n| File | "
+    },
+    {
+     "name": "Bash",
+     "input_head": "{'command': 'cd \"D:/AI_MODEL_LAB/DELL_NEXTGEN_SLM_R4_20261217/work/r61/smoke/be\" && python -c \"\\nimport subprocess, time, urllib.request, urllib.error, json\\npr"
+    }
+   ],
+   "tool_call_count": 9,
+   "assistant_events": 15
+  },
+  "artifacts": {
+   "app.py": {
+    "bytes": 6823,
+    "sha256": "ed3bd0afa27d2ebaaf499657c68ea949113666d10e98b56b38ebf8c2caeb0d41"
+   },
+   "test_api.py": {
+    "bytes": 7112,
+    "sha256": "b9e549f18540d050b459abc83efc43d798cf6f0e7944318d6d9dd84c40457661"
+   },
+   "REPORT.md": {
+    "bytes": 2657,
+    "sha256": "6a0ef4d29655b2a592821d533b214f12acdb5b08c86c9a493bb47e03b2147471"
+   }
+  },
+  "independent_test_run": "python -m unittest -v test_api.py -> Ran 8 tests in 4.272s, OK (re-run by engineer after the smoke test)",
+  "verdict": "PASS"
+ }
+}
