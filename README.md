@@ -4,7 +4,7 @@ Local LLM benchmark evidence, sealed configurations and reproducible deployment 
 
 ## Qwen4-35B-A3B on RTX 4070 (Zotac)
 
-See benchmark/Qwen4-35B-A3B/Zotac-RTX4070/ for the sealed GSQ-RCO IQ3_XXS MTP2 release (v1.0.0): configuration, installation, benchmark methodology and results, experimental optimization notes, troubleshooting/rollback, and RAM-first Q3-vs-Q4 finalization. No model weights or engine binaries are redistributed; see LICENSE_AND_ATTRIBUTION.md in that folder.
+See benchmark/Qwen4-35B-A3B/Zotac-RTX4070/ for the Qwen4-35B-A3B documentation. v1.11.0 publishes the live Fable IQ4_XS PolyStrata MTP8 192K configuration and 2026-12-18 closeout evidence: matched-carrier median 109.69 tok/s vs GSQ 34.18 tok/s, corrected historical 19/20 raw and 20/20 assisted with fresh v2 4/4, NInfer rejection (17.5-18.9 tok/s), three-model resource consumption (8 GiB gate FAIL; 1,497 MiB four-player / 5,782 MiB lighter), and retained-history qualification **HOLD** (900 s >=180K gate incomplete). Claude Code local connectivity verified. Qualification is HOLD, not PASS. The earlier v1.9.0 Fable recommendation, v1.10.0 IPTV release and v1.0.0-v1.8.0 GSQ releases are preserved unchanged.
 
 ## IPTV dual-model on RTX 4070 (Zotac)
 
