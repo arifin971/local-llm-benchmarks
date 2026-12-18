@@ -1,0 +1,125 @@
+{
+ "campaign": "R7",
+ "date": "2026-12-19",
+ "restore_path": "scheduled task \\U71\\U71_Inkling_Owner -> hidden wrapper -> inkling_ctl_basalt.py ensure",
+ "verify": {
+  "label": "r7_restore2",
+  "port": 8080,
+  "passed": 10,
+  "total": 10,
+  "overall": "PASS",
+  "results": [
+   {
+    "name": "health_loaded",
+    "ok": true,
+    "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+   },
+   {
+    "name": "health_identity",
+    "ok": true,
+    "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+   },
+   {
+    "name": "health_context",
+    "ok": true,
+    "detail": "237568"
+   },
+   {
+    "name": "models_alias",
+    "ok": true,
+    "detail": "['inkling-2-mini-iq3s-200k']"
+   },
+   {
+    "name": "props_n_ctx",
+    "ok": true,
+    "detail": "237568"
+   },
+   {
+    "name": "chat_plain",
+    "ok": true,
+    "detail": "READY"
+   },
+   {
+    "name": "sse_incremental",
+    "ok": true,
+    "detail": "deltas=44 first=[0.739] last=[0.952]"
+   },
+   {
+    "name": "tool_call",
+    "ok": true,
+    "detail": "[{'id': 'call_1be096fb01bd471eab51e259', 'type': 'function', 'function': {'name': 'u71_service_restart', 'arguments': '{\"service\": \"ingest-api\"}'}}]"
+   },
+   {
+    "name": "tool_result_continuation",
+    "ok": true,
+    "detail": "code=200 'The ingest-api service has been restarted successfully.'"
+   },
+   {
+    "name": "legacy_name_accepted",
+    "ok": true,
+    "detail": "code=200 served='inkling-2-mini-iq3s-200k'"
+   }
+  ]
+ },
+ "pack_sha256_after": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+ "pack_unchanged": true,
+ "soak_2026_12_19": [
+  {
+   "at": "2026-12-19T02:04:22+0400",
+   "healthy": true,
+   "health_code": 200,
+   "model": "inkling-2-mini-iq3s-200k",
+   "max_context": 237568,
+   "chat_ok": true,
+   "chat_code": 200,
+   "avail_gib": 41.55,
+   "vram_mib": 12945,
+   "temp_c": 45,
+   "util_pct": 0
+  }
+ ],
+ "live_snapshot": {
+  "at": "2026-12-19T02:08:34",
+  "health_http": 200,
+  "health": {
+   "status": "ok",
+   "loaded": true,
+   "model": "inkling-2-mini-iq3s-200k",
+   "max_context": 237568,
+   "identity_verified": true
+  },
+  "router_http": 200,
+  "router": "{'status': 'ok', 'version': 'fusion-v10.3-inkling-tokenrouter', 'keys': 10, 'qwen_ready': False, 'inkling_ready': True, 'tokenrouter_keys': 4, 'tokenrouter_chain': ['z-ai/glm-5.3-flash-free', 'deepseek/deepseek-v4.1-flash-1214-free', 'deeps",
+  "scheduled_tasks": {
+   "U71_Inkling_Owner": "Ready (enabled)",
+   "U71_Inkling_Soak": "Ready (enabled)",
+   "U71_Qwen_Owner_System": "Ready",
+   "U71_Qwen_Stop_System": "Ready",
+   "U71_Bridge_Listener_Watchdog": "Disabled"
+  },
+  "desktop_shortcuts": [
+   "Claude Code App.lnk",
+   "Claude Code.lnk",
+   "DELL-RAZER CONTROL CENTER.lnk",
+   "Dell Bridge Guide.lnk",
+   "Inkling 2 Mini - Claude Code.lnk",
+   "Install Servarica Keys.lnk",
+   "Laya Factory.lnk",
+   "Obsidian.lnk",
+   "OpenCode.lnk",
+   "Quasar_domain.lnk",
+   "Qwen4 Fable.lnk"
+  ],
+  "preserved_files_sha256_prefix16": {
+   "DELL_NEXTGEN_SLM_R4_20261217/prod/basalt_config_prod.json": "50AF00ED82BAA665",
+   "U71_FUSION_V10/fusion_launcher.py": "AB7B5AE3D8744CF7",
+   "U71_FUSION_V10/fusion_config.json": "01F0D1BCF578D869",
+   "DELL_NEXTGEN_SLM_R4_20261217/prod/Rollback-To-Qwen.ps1": "2A4B9F4C5D6394C5",
+   "U71_FUSION_V10/inkling_claude_launcher.py": "544D5828D67876CA"
+  },
+  "zotac_task_query": ""
+ },
+ "production_config_unchanged": true,
+ "automatic_promotion": false,
+ "winner": "A: Basalt-Ampere v0.7.2-ampere.1 remains production (no change)"
+}

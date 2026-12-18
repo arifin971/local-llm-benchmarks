@@ -1,0 +1,38 @@
+{
+ "campaign": "R7",
+ "candidate": "B: Basaltere v2.1 win64 sm86 release",
+ "release_tag": "v2.1",
+ "source_commit": "86e7ee176a1ccf9a8fe51672e0d0de02b057b33b",
+ "archive": "basaltere-v2.1-win64-sm86.zip",
+ "archive_bytes": 78086850,
+ "archive_sha256": "6c57cc5be859fcb6802bda466659e731ea62ad567500d878c60ac0677f86267e",
+ "binary": "bin/basalt.exe",
+ "binary_sha256": "31617811210c21123f2f7510a75102853a59a986e98cda7c5e3dcdfda77171b8",
+ "binary_reports": "v0.8.0 (Basalt-Ada 0.8.0 line, main 985cb8031)",
+ "cubin_audit": "cuobjdump --list-elf: 127/127 ELF cubins are sm_86, 0 non-sm_86",
+ "release_assets": [
+  "basaltere-v2.1-win64-sm86.zip (only asset, 78,086,850 bytes, queried 2026-12-19)"
+ ],
+ "attempt_1_packaging_defect": {
+  "result": "serve refused to start",
+  "error": "basalt serve: error: ...\\uv.lock cannot be read ([Errno 2] No such file or directory ...): download Basalt again",
+  "mitigation": "Copied uv.lock and pyproject.toml from v2.1 source clone commit 86e7ee17 into the extracted release directory (files missing from archive). Python 3.12.10 environment already matched all 9 uv.lock pins exactly: numpy 2.5.3, jinja2 3.1.6, markupsafe 3.0.3, regex 2026.9.10, pyyaml 6.0.3, tqdm 4.70.1, pillow 12.3.0, pypdf 7.0.1, psutil 7.2.2."
+ },
+ "attempt_2_load_refused": {
+  "result": "engine booted Python server, passed dependency checks, then refused the sealed Inkling pack",
+  "error": "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe\n[server] ready    http://127.0.0.1:18093/v1  openai+anthropic  stats http://127.0.0.1:18093/\n[server] error: model 'inkling-2-mini-iq3s-200k': D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_R4_20261217\\models\\A_IQ3S\\Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt: --model: architecture is 'inkling2', a Basalt model this build left out (built with BASALT_MODELS=qwen4exp); rebuild with cmake -DBASALT_MODELS=\"qwen4exp;inkling2\" to load it\n[server] error: no model passed its checks\n[server] stopped",
+  "root_cause": "The v2.1 win64 release binary was compiled with BASALT_MODELS=qwen4exp only; the inkling2 architecture is omitted from this build despite the release notes announcing Inkling 2 Mini and despite inkling2 sources being in the repository.",
+  "remediation_required_by_tool": "rebuild with cmake -DBASALT_MODELS=\"qwen4exp;inkling2\""
+ },
+ "source_build_feasibility_in_window": {
+  "cmake": "MISSING",
+  "ninja": "MISSING",
+  "cl.exe": "MISSING",
+  "visual_studio": "Only VS Installer/Shared under Program Files (x86)\\Microsoft Visual Studio; no VC C++ build tools / vcvars64.bat found",
+  "nvcc": "CUDA 13.2 nvcc.exe present",
+  "conclusion": "No host C++/CMake toolchain installed; source rebuild not possible within the maintenance window without installing toolchain software (out of scope)."
+ },
+ "pack_sha256_before_after": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+ "pack_unchanged": true,
+ "verdict": "NOT BENCHMARKED - negative result. No B throughput/correctness numbers exist; none are inferred. A remains production."
+}
