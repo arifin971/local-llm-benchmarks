@@ -1,0 +1,8 @@
+{
+ "reviewer": "tokenrouter/xiaomi/mimo-v2.6-pro",
+ "status": "UNAVAILABLE",
+ "pass_claimed": false,
+ "error": "Insufficient balance. (request id: 2026121807214999116463A2MMeaKv)",
+ "attempt_utc": "2026-12-18T07:21:49Z",
+ "note": "Independent reviewer refused by provider before starting; no audit performed. R6 is engineering-verified only. Recorded locally in work\\AUDIT_MIMO_R6_UNAVAILABLE.md."
+}

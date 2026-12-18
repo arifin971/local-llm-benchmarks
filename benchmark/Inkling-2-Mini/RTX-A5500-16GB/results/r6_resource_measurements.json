@@ -1,0 +1,90 @@
+{
+ "gpu": "NVIDIA RTX A5500 Laptop GPU, 16,384 MiB total, sm86 (Ampere), driver 596.71",
+ "idle_with_stack_vram_mib": 12835,
+ "exact_200k_live_gpu": [
+  {
+   "task": {
+    "samples": 97,
+    "total_mib": 16384,
+    "min_used_mib": 12835,
+    "peak_used_mib": 15653,
+    "min_free_mib": 521,
+    "headroom_at_peak_mib": 731,
+    "peak_temp_c": 82,
+    "peak_power_w": 135.8,
+    "peak_util_pct": 100
+   },
+   "gpu": {
+    "samples": 97,
+    "total_mib": 16384,
+    "min_used_mib": 12835,
+    "peak_used_mib": 15653,
+    "min_free_mib": 521,
+    "headroom_at_peak_mib": 731,
+    "peak_temp_c": 82,
+    "peak_power_w": 135.8,
+    "peak_util_pct": 100
+   }
+  },
+  {
+   "task": {
+    "samples": 87,
+    "total_mib": 16384,
+    "min_used_mib": 14687,
+    "peak_used_mib": 15653,
+    "min_free_mib": 521,
+    "headroom_at_peak_mib": 731,
+    "peak_temp_c": 83,
+    "peak_power_w": 135.86,
+    "peak_util_pct": 100
+   },
+   "gpu": {
+    "samples": 87,
+    "total_mib": 16384,
+    "min_used_mib": 14687,
+    "peak_used_mib": 15653,
+    "min_free_mib": 521,
+    "headroom_at_peak_mib": 731,
+    "peak_temp_c": 83,
+    "peak_power_w": 135.86,
+    "peak_util_pct": 100
+   }
+  }
+ ],
+ "exact_200k_headroom_mib_at_peak": 731,
+ "exact_200k_headroom_pct_at_peak": 4.46,
+ "exact_200k_peak_used_mib": 15653,
+ "exact_200k_min_free_mib": 521,
+ "exact_200k_peak_temp_c": 83,
+ "exact_200k_peak_power_w": 135.86,
+ "finals_8task_vram_mib_range": [
+  15641,
+  16030
+ ],
+ "finals_8task_temp_c_range": [
+  81,
+  88
+ ],
+ "finals_8task_prefill_tok_s_range": [
+  1629,
+  1716
+ ],
+ "finals_8task_ttft_s_range": [
+  117.0,
+  123.2
+ ],
+ "sustained_gpu": {
+  "first": {
+   "vram_mib": 12561,
+   "temp_c": 49
+  },
+  "last": {
+   "vram_mib": 15577,
+   "temp_c": 84
+  },
+  "peak_vram_mib": 15621,
+  "peak_temp_c": 84
+ },
+ "residency": "hit=100.0% pcie=0.0% on every 200K final and exact-200K run (all routed experts resident; startup placement may replay fixed experts when short, residency holds)",
+ "note": "VRAM is GPU-wide nvidia-smi memory.used; per-process compute-apps list is empty under this Windows WDDM driver. Headroom at peak is 731 MiB (4.46% of 16,384 MiB); do not raise max-context on a 16 GB card."
+}

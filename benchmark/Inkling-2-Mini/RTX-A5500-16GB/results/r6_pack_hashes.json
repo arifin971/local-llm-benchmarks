@@ -1,0 +1,52 @@
+{
+ "files": {
+  "source_gguf": {
+   "path_basename": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+   "bytes": 11425259648,
+   "sha256": "8A3515374C3CD9B65A1677B17E805BB1E32DF8E98756E5F0D2FE1837D62AA4CB"
+  },
+  "deployed_pack": {
+   "path_basename": "Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+   "bytes": 12838863837,
+   "sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526"
+  },
+  "work_pack_copy": {
+   "path_basename": "Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+   "bytes": 12838863837,
+   "sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526"
+  },
+  "dspark_mtp_safetensors": {
+   "path_basename": "mtp.safetensors",
+   "bytes": 635801416,
+   "sha256": "7C3B651317F01F73BCF4E1DCEBA66EF8B7E1A1EAC6BC171E882E690A4B10A1D2"
+  },
+  "release_zip_windows": {
+   "path_basename": "basalt-windows.zip",
+   "bytes": 68524261,
+   "sha256": "7B952D7E88FDA81B3A2CC8FD3B6A21ADF3052F5D067D8B1F0D11F66CADF914C6"
+  },
+  "engine_exe": {
+   "path_basename": "basalt.exe",
+   "bytes": 154263040,
+   "sha256": "2609A64D8B6042887488F6A7E3E1602391EE5265408748C7CC9CE622F7F62296"
+  },
+  "basalt_bench_exe": {
+   "path_basename": "basalt-bench.exe",
+   "bytes": 525312,
+   "sha256": "F7C550EE06C8AF6AB3B267B969EA0CF87B09A00EB579C76AAA0F247AED1E71B7"
+  },
+  "basalt_probe_exe": {
+   "path_basename": "basalt-probe.exe",
+   "bytes": 268800,
+   "sha256": "474EE5112FA0CCE4363DA0611D36BCFB9BF1C2EFB92213516CD1294E6104F291"
+  },
+  "basalt_vision_exe": {
+   "path_basename": "basalt-vision.exe",
+   "bytes": 816640,
+   "sha256": "0B1373DC9FDCCAF6FACC0600D21E37849EF19596FEB4499C10D3552F8146C1DB"
+  }
+ },
+ "release_checksums_file": "c989145adca815ef335e10d0fd4f8f4d51c1ccdbe79199ac00032d23e052a88d  basalt-v0.7.2-ampere.1-linux-x64.tar.gz\n7b952d7e88fda81b3a2cc8fd3b6a21adf3052f5d067d8b1f0d11f66cadf914c6  basalt-v0.7.2-ampere.1-windows-x64.zip\n",
+ "deployed_pack_matches_work_copy": true,
+ "deployed_pack_matches_controller_seal": true
+}

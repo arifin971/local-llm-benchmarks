@@ -1,0 +1,69 @@
+{
+ "llamampere_rollback": {
+  "controller": {
+   "path": "prod\\\\inkling_ctl.py",
+   "sha256": "90A5040D84964DA134C48C47215BF1584742067CD151BC74F65CD15517CDB51D",
+   "mtime": 1797527426.534397
+  },
+  "wrapper_original": {
+   "path": "C:\\AI-MESH\\hidden_wrappers\\U71_Inkling_Owner.cmd",
+   "exists": true,
+   "sha256": "CC0496CEAE7C6FF08BDAF54B6C4F62B2F45EC77F3F3A12E34CC20925AF52F3CC"
+  },
+  "task_backup_xml": "prod\\\\backups\\\\r6_cutover_20261218\\\\task_U71_Inkling_Owner.xml (original action -> U71_Inkling_Owner.cmd)",
+  "controller_constants": {
+   "ALIAS": "\"inkling-2-mini-iq3s-200k\"",
+   "MODEL": "os.path.join(CAMP, \"models\", \"A_IQ3S\", \"Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\")",
+   "LORA": "r\"D:\\AI_MODEL_LAB\\DELL_NEXTGEN_SLM_20261216\\models\\Inkling-2-Mini-opencode-adapted-lora-F16.gguf\"",
+   "MODEL_SHA": "\"8A3515374C3CD9B65A1677B17E805BB1E32DF8E98756E5F0D2FE1837D62AA4CB\""
+  },
+  "lifecycle_evidence": "prod\\\\evidence\\\\lifecycle_r5_activation.json",
+  "lifecycle": {
+   "passed": 14,
+   "total": 14,
+   "overall": "PASS",
+   "label": "r5_activation"
+  },
+  "model_file": {
+   "exists": true,
+   "bytes": 11425259648
+  },
+  "note": "R5 llamAmpere stack lifecycle-qualified 14/14 on 2026-12-17 21:13 (lifecycle_r5_activation.json, ports 8081/18092); controller/wrapper/task backup unchanged since; restore = stop Basalt controller, set task action back to U71_Inkling_Owner.cmd, trigger task, verify 10/10."
+ },
+ "qwen_rollback": {
+  "script": {
+   "path": "prod\\\\Rollback-To-Qwen.ps1",
+   "sha256": "FE483EE61332798877C32B48F543B88FA620B6623784CC4A49CACE9E106AE125"
+  },
+  "script_unchanged_mtime": 1797526494.0319777,
+  "prior_verified": {
+   "started": "2026-12-17T21:26:50.7917395+04:00",
+   "inkling_task_disabled": true,
+   "inkling_stopped": true,
+   "lock_released": true,
+   "qwen_health": "loaded=True ctx=262144 model=u71-c3g-ud-iq1-m-ebin-0211",
+   "qwen_models": "u71-c3g-ud-iq1-m-ebin-0211,qwen3.8-flash-next-iq3_s-native256-strata0210-mtp-live",
+   "rollback_verified": true,
+   "elapsed_s": 27
+  },
+  "maintenance_lock": {
+   "path": "D:\\AI_MODEL_LAB\\QWEN_PRODUCTION_OWNER\\MAINTENANCE.lock",
+   "present": true,
+   "bytes": 113
+  },
+  "owner_script": "D:\\AI_MODEL_LAB\\QWEN_PRODUCTION_OWNER\\Qwen-Production-Owner.ps1",
+  "qwen_config": {
+   "path": "D:\\AI_MODEL_LAB\\U71_QWEN_NATIVE256_FINAL_20261029_105830\\release\\QWEN_NATIVE_256K_STRATA_0210_MTP\\strata-config.json",
+   "exists": true,
+   "sha256": "9B07397FD1464AEB3B17A4EE32BA6385AEF50D4AF2EF82CE3A76C00459CB595A",
+   "expected_sha_from_owner": "9B07397FD1464AEB3B17A4EE32BA6385AEF50D4AF2EF82CE3A76C00459CB595A"
+  },
+  "qwen_launcher": {
+   "path": "D:\\AI_MODEL_LAB\\U71_QWEN_NATIVE256_FINAL_20261029_105830\\release\\QWEN_NATIVE_256K_STRATA_0210_MTP\\Start-QWEN-NATIVE-256K-STRATA-0210-MTP.ps1",
+   "exists": true,
+   "sha256": "906230F1A2514D9D010709117F8817CB65DADE238CED31DA2027BA0A846A8AD2",
+   "expected_sha_from_owner": "906230F1A2514D9D010709117F8817CB65DADE238CED31DA2027BA0A846A8AD2"
+  },
+  "note": "Qwen rollback path was executed and verified on 2026-12-17T21:26:50 (+0400) in 27 s (rollback_to_qwen.json); artifacts unchanged since; lock preserved intact so Qwen owner stays parked while Basalt is live."
+ }
+}

@@ -1,0 +1,405 @@
+{
+ "winner": "Basalt-Ampere v0.7.2-ampere.1 (windows-x64, sm86)",
+ "endpoint": "127.0.0.1:8080 (health shim) -> 127.0.0.1:18090 (engine)",
+ "alias": "inkling-2-mini-iq3s-200k",
+ "compat_alias": "u71-c3g-ud-iq1-m-ebin-0211",
+ "pack_sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+ "config": {
+  "kv": "nvfp4",
+  "spec": 8,
+  "max_context": 237568,
+  "reasoning_effort": "max"
+ },
+ "owner_task": {
+  "state": "Ready",
+  "command": "wscript.exe",
+  "arguments": "\"C:\\AI-MESH\\run_hidden_rc.vbs\" \"C:\\AI-MESH\\hidden_wrappers\\U71_Inkling_Owner_Basalt.cmd\""
+ },
+ "owner_wrapper": "C:\\AI-MESH\\hidden_wrappers\\U71_Inkling_Owner_Basalt.cmd",
+ "soak_task": {
+  "summary": "Ready | 12/18/2026 11:19:01 AM | 0 | 12/18/2026 11:49:00 AM",
+  "arguments": "\"C:\\AI-MESH\\run_hidden_rc.vbs\" \"C:\\AI-MESH\\hidden_wrappers\\U71_Inkling_Soak.cmd\""
+ },
+ "controller_status_at_seal": {
+  "guard": {
+   "pid": 41116,
+   "alive": true
+  },
+  "engine": {
+   "pid": 21036,
+   "alive": true,
+   "ready": true,
+   "detail": {
+    "n_ctx": 237568,
+    "model_path": "Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+    "model_alias": "inkling-2-mini-iq3s-200k"
+   }
+  },
+  "shim": {
+   "pid": 37364,
+   "alive": true
+  },
+  "public": {
+   "port": 8080,
+   "ready": true,
+   "health": {
+    "status": "ok",
+    "loaded": true,
+    "max_context": 237568,
+    "model": "inkling-2-mini-iq3s-200k",
+    "identity_verified": true,
+    "upstream": {
+     "n_ctx": 237568,
+     "model_path": "Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+     "alias": "inkling-2-mini-iq3s-200k",
+     "ids": [
+      "inkling-2-mini-iq3s-200k"
+     ]
+    }
+   }
+  },
+  "model_sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+  "alias": "inkling-2-mini-iq3s-200k",
+  "compat_alias": "u71-c3g-ud-iq1-m-ebin-0211"
+ },
+ "production_verify": {
+  "label": "r6_basalt_live_final2",
+  "port": 8080,
+  "passed": 10,
+  "total": 10,
+  "overall": "PASS",
+  "results": [
+   {
+    "name": "health_loaded",
+    "ok": true,
+    "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+   },
+   {
+    "name": "health_identity",
+    "ok": true,
+    "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+   },
+   {
+    "name": "health_context",
+    "ok": true,
+    "detail": "237568"
+   },
+   {
+    "name": "models_alias",
+    "ok": true,
+    "detail": "['inkling-2-mini-iq3s-200k']"
+   },
+   {
+    "name": "props_n_ctx",
+    "ok": true,
+    "detail": "237568"
+   },
+   {
+    "name": "chat_plain",
+    "ok": true,
+    "detail": "READY"
+   },
+   {
+    "name": "sse_incremental",
+    "ok": true,
+    "detail": "deltas=44 first=[0.689] last=[0.897]"
+   },
+   {
+    "name": "tool_call",
+    "ok": true,
+    "detail": "[{'id': 'call_33f4486c32f04716a4258565', 'type': 'function', 'function': {'name': 'u71_service_restart', 'arguments': '{\"service\": \"ingest-api\"}'}}]"
+   },
+   {
+    "name": "tool_result_continuation",
+    "ok": true,
+    "detail": "code=200 'The ingest-api service has been restarted successfully.'"
+   },
+   {
+    "name": "legacy_name_accepted",
+    "ok": true,
+    "detail": "code=200 served='inkling-2-mini-iq3s-200k'"
+   }
+  ]
+ },
+ "lifecycle": {
+  "label": "r6_basalt_final",
+  "ports": [
+   8081,
+   18092
+  ],
+  "boot_seconds": 48.2,
+  "elapsed_seconds": 84.5,
+  "passed": 14,
+  "total": 14,
+  "overall": "PASS",
+  "results": [
+   {
+    "name": "port_collision_engine_not_started",
+    "ok": true,
+    "detail": "guard_start=24s before=[] after=[] failclosed=True"
+   },
+   {
+    "name": "cold_start",
+    "ok": true,
+    "detail": "rc=0 boot=48.2s {'ready': True, 'after_s': 10.0, 'health': {'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}}"
+   },
+   {
+    "name": "status_engine_and_shim_alive",
+    "ok": true,
+    "detail": "{'guard': {'pid': 30792, 'alive': True}, 'engine': {'pid': 41560, 'alive': True, 'ready': True, 'detail': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'model_alias': 'inkling-2-mini-iq3s-200k'}}, 'shim': {'pid': 9364, 'alive': True}, 'public': {'port': 8081, 'ready': True, 'health': {'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k"
+   },
+   {
+    "name": "health_contract",
+    "ok": true,
+    "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+   },
+   {
+    "name": "alias_is_actual_model_name",
+    "ok": true,
+    "detail": "['inkling-2-mini-iq3s-200k']"
+   },
+   {
+    "name": "legacy_model_name_accepted",
+    "ok": true,
+    "detail": "code=200 served='inkling-2-mini-iq3s-200k'"
+   },
+   {
+    "name": "context_capacity_200k_plus_32k",
+    "ok": true,
+    "detail": "237568"
+   },
+   {
+    "name": "sse_incremental",
+    "ok": true,
+    "detail": "deltas=44 first=0.73s last=0.94s spread=0.21s"
+   },
+   {
+    "name": "tool_call_emit",
+    "ok": true,
+    "detail": "[{'id': 'call_8d23213bd9504c148e7cfe86', 'type': 'function', 'function': {'name': 'u71_service_restart', 'arguments': '{\"service\": \"ingest-api\"}'}}]"
+   },
+   {
+    "name": "tool_result_continuation",
+    "ok": true,
+    "detail": "code=200 content='The ingest-api service has been restarted successfully.'"
+   },
+   {
+    "name": "engine_crash_recovery",
+    "ok": true,
+    "detail": "old=41560 new=19748 took=11s engines=[19748]"
+   },
+   {
+    "name": "shim_crash_recovery",
+    "ok": true,
+    "detail": "old=9364 new=37276 took=3s"
+   },
+   {
+    "name": "stale_pid_not_trusted",
+    "ok": true,
+    "detail": "before=[19748] after=[19748] adopted=19748"
+   },
+   {
+    "name": "stop_releases_ports",
+    "ok": true,
+    "detail": "ports_free=True engines=[] out={\"engine_port_busy\": false, \"public_port_busy\": false}\n"
+   }
+  ]
+ },
+ "supervisor_recovery": {
+  "started": "2026-12-18T11:06:58",
+  "controller": "inkling_ctl_basalt.py (with stale engine_state fix)",
+  "guard_pid": 11392,
+  "engine_pid_initial": 36652,
+  "shim_pid_initial": 42788,
+  "drills": [
+   {
+    "drill": "engine_crash",
+    "killed_pid": 36652,
+    "observed_down_after_s": 1.88,
+    "recovery_s": 12.7,
+    "new_pid": 13212,
+    "restarted_new_pid": true,
+    "engine_ready": true,
+    "engine_pid": 13212,
+    "shim_pid": 42788,
+    "public_ready": true,
+    "guard_same_pid": true
+   },
+   {
+    "drill": "shim_crash_actual_listener",
+    "killed_pid": 36904,
+    "observed_down_after_s": 0.01,
+    "recovery_s": 0.5,
+    "new_shim_pid": 12720,
+    "engine_pid": 13212,
+    "guard_pid": 11392,
+    "guard_same_pid": true,
+    "public_ready": true
+   }
+  ],
+  "final": {
+   "guard_pid": 11392,
+   "engine_pid": 13212,
+   "shim_pid": 12720,
+   "public_ready": true
+  },
+  "finished": "2026-12-18T11:08:48",
+  "overall": "PASS",
+  "incident_note": "Earlier drill (10:46-10:47) killed the engine twice in two minutes; the guard's crash-loop budget (3 engine starts/hour) correctly engaged, and a controller bug kept a stale engine_state.json readiness timestamp across the backoff so the next fresh start was misread as WEDGED after 3 s. Fixed: engine_state.json is cleared on every spawn and on budget backoff; production restarted via scheduled task at 11:05:52; this clean drill was then run once on the fixed controller."
+ },
+ "qwen_maintenance_lock_present": true,
+ "soak_history": {
+  "samples": 29,
+  "healthy_samples": 6,
+  "first": "2026-12-17T22:19:05+0400",
+  "last": "2026-12-18T11:19:01+0400",
+  "last_sample": {
+   "at": "2026-12-18T11:19:01+0400",
+   "healthy": true,
+   "health_code": 200,
+   "model": "inkling-2-mini-iq3s-200k",
+   "max_context": 237568,
+   "chat_ok": true,
+   "chat_code": 200,
+   "avail_gib": 41.89,
+   "vram_mib": 12835,
+   "temp_c": 46,
+   "util_pct": 99
+  },
+  "healthy_timestamps": [
+   "2026-12-17T22:19:05+0400",
+   "2026-12-17T22:49:01+0400",
+   "2026-12-17T23:19:01+0400",
+   "2026-12-18T10:34:17+0400",
+   "2026-12-18T11:09:09+0400",
+   "2026-12-18T11:19:01+0400"
+  ],
+  "failed_timestamps": [
+   {
+    "at": "2026-12-17T23:49:03+0400",
+    "health_code": 0,
+    "vram_mib": 180
+   },
+   {
+    "at": "2026-12-18T00:19:03+0400",
+    "health_code": 0,
+    "vram_mib": 15563
+   },
+   {
+    "at": "2026-12-18T00:49:03+0400",
+    "health_code": 0,
+    "vram_mib": 15564
+   },
+   {
+    "at": "2026-12-18T01:19:03+0400",
+    "health_code": 0,
+    "vram_mib": 15323
+   },
+   {
+    "at": "2026-12-18T01:49:03+0400",
+    "health_code": 0,
+    "vram_mib": 15159
+   },
+   {
+    "at": "2026-12-18T02:19:03+0400",
+    "health_code": 0,
+    "vram_mib": 15063
+   },
+   {
+    "at": "2026-12-18T02:49:04+0400",
+    "health_code": 0,
+    "vram_mib": 15531
+   },
+   {
+    "at": "2026-12-18T03:19:03+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T03:49:03+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T04:19:03+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T04:49:04+0400",
+    "health_code": 0,
+    "vram_mib": 12563
+   },
+   {
+    "at": "2026-12-18T05:19:04+0400",
+    "health_code": 0,
+    "vram_mib": 12563
+   },
+   {
+    "at": "2026-12-18T05:49:03+0400",
+    "health_code": 0,
+    "vram_mib": 12563
+   },
+   {
+    "at": "2026-12-18T06:19:04+0400",
+    "health_code": 0,
+    "vram_mib": 12563
+   },
+   {
+    "at": "2026-12-18T06:49:04+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T07:19:03+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T07:49:04+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T08:19:04+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T08:49:03+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T09:19:03+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T09:49:03+0400",
+    "health_code": 0,
+    "vram_mib": 12561
+   },
+   {
+    "at": "2026-12-18T10:19:03+0400",
+    "health_code": 0,
+    "vram_mib": 74
+   },
+   {
+    "at": "2026-12-18T10:49:01+0400",
+    "health_code": 503,
+    "vram_mib": 76
+   }
+  ],
+  "gap_disclosure": "22:19 soak task started (R5 llamAmpere live). Healthy: 22:49, 23:19. Then R6 GPU benchmark windows (llamAmpere/Basalt/NInfer finals, sustained run, cutover) kept production down from 23:49 through 10:19; 10:34 healthy on Basalt; 10:49 failed during the supervisor-recovery drill (crash-loop budget backoff, controller stale-state bug fixed 11:05); 11:09 healthy; 11:19 scheduled sample healthy after the final lifecycle window (11:09:47-11:11:28). Soak task stayed Enabled/Ready throughout."
+ },
+ "bridge_monitor": {
+  "timestamp_utc": "2026-12-18T07:20:58.4870713Z",
+  "path_active": "SECONDARY_LAN",
+  "tunnel_up": true,
+  "dell_8080": "inkling-2-mini-iq3s-200k",
+  "razer_18180": "200",
+  "alert": ""
+ },
+ "sealed_at": "2026-12-18T11:21:12"
+}

@@ -1,0 +1,84 @@
+{
+ "label": "r6_basalt_final",
+ "ports": [
+  8081,
+  18092
+ ],
+ "boot_seconds": 48.2,
+ "elapsed_seconds": 84.5,
+ "passed": 14,
+ "total": 14,
+ "overall": "PASS",
+ "results": [
+  {
+   "name": "port_collision_engine_not_started",
+   "ok": true,
+   "detail": "guard_start=24s before=[] after=[] failclosed=True"
+  },
+  {
+   "name": "cold_start",
+   "ok": true,
+   "detail": "rc=0 boot=48.2s {'ready': True, 'after_s': 10.0, 'health': {'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}}"
+  },
+  {
+   "name": "status_engine_and_shim_alive",
+   "ok": true,
+   "detail": "{'guard': {'pid': 30792, 'alive': True}, 'engine': {'pid': 41560, 'alive': True, 'ready': True, 'detail': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'model_alias': 'inkling-2-mini-iq3s-200k'}}, 'shim': {'pid': 9364, 'alive': True}, 'public': {'port': 8081, 'ready': True, 'health': {'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k"
+  },
+  {
+   "name": "health_contract",
+   "ok": true,
+   "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+  },
+  {
+   "name": "alias_is_actual_model_name",
+   "ok": true,
+   "detail": "['inkling-2-mini-iq3s-200k']"
+  },
+  {
+   "name": "legacy_model_name_accepted",
+   "ok": true,
+   "detail": "code=200 served='inkling-2-mini-iq3s-200k'"
+  },
+  {
+   "name": "context_capacity_200k_plus_32k",
+   "ok": true,
+   "detail": "237568"
+  },
+  {
+   "name": "sse_incremental",
+   "ok": true,
+   "detail": "deltas=44 first=0.73s last=0.94s spread=0.21s"
+  },
+  {
+   "name": "tool_call_emit",
+   "ok": true,
+   "detail": "[{'id': 'call_8d23213bd9504c148e7cfe86', 'type': 'function', 'function': {'name': 'u71_service_restart', 'arguments': '{\"service\": \"ingest-api\"}'}}]"
+  },
+  {
+   "name": "tool_result_continuation",
+   "ok": true,
+   "detail": "code=200 content='The ingest-api service has been restarted successfully.'"
+  },
+  {
+   "name": "engine_crash_recovery",
+   "ok": true,
+   "detail": "old=41560 new=19748 took=11s engines=[19748]"
+  },
+  {
+   "name": "shim_crash_recovery",
+   "ok": true,
+   "detail": "old=9364 new=37276 took=3s"
+  },
+  {
+   "name": "stale_pid_not_trusted",
+   "ok": true,
+   "detail": "before=[19748] after=[19748] adopted=19748"
+  },
+  {
+   "name": "stop_releases_ports",
+   "ok": true,
+   "detail": "ports_free=True engines=[] out={\"engine_port_busy\": false, \"public_port_busy\": false}\n"
+  }
+ ]
+}

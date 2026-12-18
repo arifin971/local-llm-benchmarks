@@ -1,0 +1,109 @@
+{
+ "run": "s_basalt_200k",
+ "http_success": "9/9",
+ "answered": "6/9",
+ "correct_of_answered": "5/6",
+ "correct_of_all": "5/9",
+ "note": "HTTP 200 and correctness are reported separately; length-capped requests with empty content count as not correct.",
+ "rows": [
+  {
+   "n": 1,
+   "task": "C8",
+   "http_code": 200,
+   "finish_reason": "stop",
+   "completion_tokens": 4081,
+   "answer_chars": 1505,
+   "answered": true,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "n": 2,
+   "task": "D8",
+   "http_code": 200,
+   "finish_reason": "length",
+   "completion_tokens": 8192,
+   "answer_chars": 0,
+   "answered": false,
+   "pass": false,
+   "detail": "no final answer: length at 8192 tokens (budget consumed by thinking)"
+  },
+  {
+   "n": 3,
+   "task": "AC8",
+   "http_code": 200,
+   "finish_reason": "length",
+   "completion_tokens": 8192,
+   "answer_chars": 0,
+   "answered": false,
+   "pass": false,
+   "detail": "no final answer: length at 8192 tokens (budget consumed by thinking)"
+  },
+  {
+   "n": 4,
+   "task": "SQ8",
+   "http_code": 200,
+   "finish_reason": "stop",
+   "completion_tokens": 1395,
+   "answer_chars": 219,
+   "answered": true,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "n": 5,
+   "task": "FF8",
+   "http_code": 200,
+   "finish_reason": "length",
+   "completion_tokens": 8192,
+   "answer_chars": 0,
+   "answered": false,
+   "pass": false,
+   "detail": "no final answer: length at 8192 tokens (budget consumed by thinking)"
+  },
+  {
+   "n": 6,
+   "task": "TA8",
+   "http_code": 200,
+   "finish_reason": "stop",
+   "completion_tokens": 6301,
+   "answer_chars": 279,
+   "answered": true,
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "n": 7,
+   "task": "SY8",
+   "http_code": 200,
+   "finish_reason": "stop",
+   "completion_tokens": 850,
+   "answer_chars": 25,
+   "answered": true,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "n": 8,
+   "task": "CE8",
+   "http_code": 200,
+   "finish_reason": "stop",
+   "completion_tokens": 1066,
+   "answer_chars": 25,
+   "answered": true,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "n": 9,
+   "task": "C8",
+   "http_code": 200,
+   "finish_reason": "stop",
+   "completion_tokens": 4081,
+   "answer_chars": 1505,
+   "answered": true,
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

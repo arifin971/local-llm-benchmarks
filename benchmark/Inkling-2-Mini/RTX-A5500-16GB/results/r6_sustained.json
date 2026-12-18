@@ -1,0 +1,376 @@
+{
+ "label": "s_basalt_200k",
+ "min_seconds": 1600,
+ "budget": 8192,
+ "model": "Inkling 2 Mini IQ3_S",
+ "task_ids": [
+  "C8",
+  "D8",
+  "AC8",
+  "SQ8",
+  "FF8",
+  "TA8",
+  "SY8",
+  "CE8"
+ ],
+ "started": "2026-12-18T02:31:55",
+ "finished": "2026-12-18T02:59:00",
+ "total_seconds": 1624.6,
+ "ok_requests": 9,
+ "median_decode_tok_s": 73.6,
+ "min_decode_tok_s": 64.3,
+ "max_decode_tok_s": 110.6,
+ "median_request_tok_s": 73.51,
+ "min_request_tok_s": 63.95,
+ "max_request_tok_s": 109.06,
+ "all_thinking": true,
+ "max_dup_line_share": 0,
+ "gpu_first": {
+  "vram_mib": 12561,
+  "temp_c": 49
+ },
+ "gpu_last": {
+  "vram_mib": 15577,
+  "temp_c": 84
+ },
+ "engine_decode": [
+  {
+   "tokens": 4081,
+   "tok_s": 73.6,
+   "acc": 68
+  },
+  {
+   "tokens": 8192,
+   "tok_s": 96.4,
+   "acc": 86
+  },
+  {
+   "tokens": 8192,
+   "tok_s": 110.6,
+   "acc": 88
+  },
+  {
+   "tokens": 1395,
+   "tok_s": 64.3,
+   "acc": 63
+  },
+  {
+   "tokens": 8192,
+   "tok_s": 70.5,
+   "acc": 71
+  },
+  {
+   "tokens": 6301,
+   "tok_s": 73.1,
+   "acc": 94
+  },
+  {
+   "tokens": 850,
+   "tok_s": 88.3,
+   "acc": 78
+  },
+  {
+   "tokens": 1066,
+   "tok_s": 85.5,
+   "acc": 75
+  },
+  {
+   "tokens": 4081,
+   "tok_s": 73.6,
+   "acc": 67
+  }
+ ],
+ "sustained_pass": true,
+ "requests": [
+  {
+   "n": 1,
+   "task": "C8",
+   "http_code": 200,
+   "wall_s": 174.1,
+   "elapsed_s": 174.1,
+   "prompt_tokens": 199976,
+   "completion_tokens": 4081,
+   "request_tok_s": 69.92,
+   "ttft_s": 115.7,
+   "finish_reason": "stop",
+   "reasoning_chars": 12024,
+   "answer_chars": 1505,
+   "dup_line_share": 0.0,
+   "answer_lines": 17,
+   "gpu": {
+    "vram_mib": 15571,
+    "temp_c": 83
+   }
+  },
+  {
+   "n": 2,
+   "task": "D8",
+   "http_code": 200,
+   "wall_s": 208.3,
+   "elapsed_s": 382.5,
+   "prompt_tokens": 199976,
+   "completion_tokens": 8192,
+   "request_tok_s": 95.25,
+   "ttft_s": 122.3,
+   "finish_reason": "length",
+   "reasoning_chars": 21349,
+   "answer_chars": 0,
+   "dup_line_share": 0.0,
+   "answer_lines": 0,
+   "gpu": {
+    "vram_mib": 15615,
+    "temp_c": 83
+   }
+  },
+  {
+   "n": 3,
+   "task": "AC8",
+   "http_code": 200,
+   "wall_s": 198.2,
+   "elapsed_s": 580.7,
+   "prompt_tokens": 199976,
+   "completion_tokens": 8192,
+   "request_tok_s": 109.06,
+   "ttft_s": 123.1,
+   "finish_reason": "length",
+   "reasoning_chars": 19546,
+   "answer_chars": 0,
+   "dup_line_share": 0.0,
+   "answer_lines": 0,
+   "gpu": {
+    "vram_mib": 15621,
+    "temp_c": 83
+   }
+  },
+  {
+   "n": 4,
+   "task": "SQ8",
+   "http_code": 200,
+   "wall_s": 145.3,
+   "elapsed_s": 726.2,
+   "prompt_tokens": 199976,
+   "completion_tokens": 1395,
+   "request_tok_s": 63.95,
+   "ttft_s": 123.5,
+   "finish_reason": "stop",
+   "reasoning_chars": 4817,
+   "answer_chars": 219,
+   "dup_line_share": 0.0,
+   "answer_lines": 5,
+   "gpu": {
+    "vram_mib": 15533,
+    "temp_c": 83
+   }
+  },
+  {
+   "n": 5,
+   "task": "FF8",
+   "http_code": 200,
+   "wall_s": 240.0,
+   "elapsed_s": 966.2,
+   "prompt_tokens": 199976,
+   "completion_tokens": 8192,
+   "request_tok_s": 69.9,
+   "ttft_s": 122.8,
+   "finish_reason": "length",
+   "reasoning_chars": 30237,
+   "answer_chars": 0,
+   "dup_line_share": 0.0,
+   "answer_lines": 0,
+   "gpu": {
+    "vram_mib": 15621,
+    "temp_c": 84
+   }
+  },
+  {
+   "n": 6,
+   "task": "TA8",
+   "http_code": 200,
+   "wall_s": 211.1,
+   "elapsed_s": 1177.4,
+   "prompt_tokens": 199976,
+   "completion_tokens": 6301,
+   "request_tok_s": 72.11,
+   "ttft_s": 123.7,
+   "finish_reason": "stop",
+   "reasoning_chars": 23381,
+   "answer_chars": 279,
+   "dup_line_share": 0.0,
+   "answer_lines": 1,
+   "gpu": {
+    "vram_mib": 15577,
+    "temp_c": 83
+   }
+  },
+  {
+   "n": 7,
+   "task": "SY8",
+   "http_code": 200,
+   "wall_s": 133.3,
+   "elapsed_s": 1310.8,
+   "prompt_tokens": 199976,
+   "completion_tokens": 850,
+   "request_tok_s": 87.43,
+   "ttft_s": 123.6,
+   "finish_reason": "stop",
+   "reasoning_chars": 2567,
+   "answer_chars": 25,
+   "dup_line_share": 0.0,
+   "answer_lines": 0,
+   "gpu": {
+    "vram_mib": 15533,
+    "temp_c": 82
+   }
+  },
+  {
+   "n": 8,
+   "task": "CE8",
+   "http_code": 200,
+   "wall_s": 135.4,
+   "elapsed_s": 1446.3,
+   "prompt_tokens": 199976,
+   "completion_tokens": 1066,
+   "request_tok_s": 84.76,
+   "ttft_s": 122.8,
+   "finish_reason": "stop",
+   "reasoning_chars": 3298,
+   "answer_chars": 25,
+   "dup_line_share": 0.0,
+   "answer_lines": 0,
+   "gpu": {
+    "vram_mib": 15533,
+    "temp_c": 82
+   }
+  },
+  {
+   "n": 9,
+   "task": "C8",
+   "http_code": 200,
+   "wall_s": 178.1,
+   "elapsed_s": 1624.5,
+   "prompt_tokens": 199976,
+   "completion_tokens": 4081,
+   "request_tok_s": 73.51,
+   "ttft_s": 122.6,
+   "finish_reason": "stop",
+   "reasoning_chars": 12024,
+   "answer_chars": 1505,
+   "dup_line_share": 0.0,
+   "answer_lines": 17,
+   "gpu": {
+    "vram_mib": 15577,
+    "temp_c": 84
+   }
+  }
+ ],
+ "request_level_note": "request_tok_s = completion_tokens / (wall - prompt_ms/1000); engine decode median from server done-lines",
+ "correctness": {
+  "http_success": "9/9",
+  "answered": "6/9",
+  "correct_of_answered": "5/6",
+  "correct_of_all": "5/9",
+  "note": "HTTP 200 and correctness are reported separately; length-capped requests with empty content count as not correct.",
+  "rows": [
+   {
+    "n": 1,
+    "task": "C8",
+    "http_code": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 4081,
+    "answer_chars": 1505,
+    "answered": true,
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "n": 2,
+    "task": "D8",
+    "http_code": 200,
+    "finish_reason": "length",
+    "completion_tokens": 8192,
+    "answer_chars": 0,
+    "answered": false,
+    "pass": false,
+    "detail": "no final answer: length at 8192 tokens (budget consumed by thinking)"
+   },
+   {
+    "n": 3,
+    "task": "AC8",
+    "http_code": 200,
+    "finish_reason": "length",
+    "completion_tokens": 8192,
+    "answer_chars": 0,
+    "answered": false,
+    "pass": false,
+    "detail": "no final answer: length at 8192 tokens (budget consumed by thinking)"
+   },
+   {
+    "n": 4,
+    "task": "SQ8",
+    "http_code": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 1395,
+    "answer_chars": 219,
+    "answered": true,
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "n": 5,
+    "task": "FF8",
+    "http_code": 200,
+    "finish_reason": "length",
+    "completion_tokens": 8192,
+    "answer_chars": 0,
+    "answered": false,
+    "pass": false,
+    "detail": "no final answer: length at 8192 tokens (budget consumed by thinking)"
+   },
+   {
+    "n": 6,
+    "task": "TA8",
+    "http_code": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 6301,
+    "answer_chars": 279,
+    "answered": true,
+    "pass": false,
+    "detail": ""
+   },
+   {
+    "n": 7,
+    "task": "SY8",
+    "http_code": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 850,
+    "answer_chars": 25,
+    "answered": true,
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "n": 8,
+    "task": "CE8",
+    "http_code": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 1066,
+    "answer_chars": 25,
+    "answered": true,
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "n": 9,
+    "task": "C8",
+    "http_code": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 4081,
+    "answer_chars": 1505,
+    "answered": true,
+    "pass": true,
+    "detail": ""
+   }
+  ]
+ },
+ "determinism": "C8 requested twice (req 1 and 9): both 4,081 completion tokens, both PASS, identical answers"
+}

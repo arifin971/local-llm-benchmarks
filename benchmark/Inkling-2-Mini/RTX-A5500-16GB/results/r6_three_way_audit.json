@@ -1,0 +1,866 @@
+{
+ "context": "200K real prompts (199,976 tokens), effort=max, thinking on, 32,768 capacity, temperature 0, RTX A5500 16GB sm86",
+ "engines": {
+  "llamampere_r5": {
+   "per_task": {
+    "C8": {
+     "decode_tok_s": 51.16,
+     "verdict": "PASS",
+     "completion_tokens": 5896,
+     "finish": "stop"
+    },
+    "D8": {
+     "decode_tok_s": 87.33,
+     "verdict": "FAIL",
+     "completion_tokens": 30741,
+     "finish": "stop"
+    },
+    "AC8": {
+     "decode_tok_s": 77.18,
+     "verdict": "FAIL",
+     "completion_tokens": 30732,
+     "finish": "stop"
+    },
+    "SQ8": {
+     "decode_tok_s": 50.38,
+     "verdict": "PASS",
+     "completion_tokens": 1261,
+     "finish": "stop"
+    },
+    "FF8": {
+     "decode_tok_s": 51.55,
+     "verdict": "PASS",
+     "completion_tokens": 9201,
+     "finish": "stop"
+    },
+    "TA8": {
+     "decode_tok_s": 48.4,
+     "verdict": "FAIL",
+     "completion_tokens": 5210,
+     "finish": "stop"
+    },
+    "SY8": {
+     "decode_tok_s": 48.11,
+     "verdict": "PASS",
+     "completion_tokens": 799,
+     "finish": "stop"
+    },
+    "CE8": {
+     "decode_tok_s": 48.62,
+     "verdict": "PASS",
+     "completion_tokens": 814,
+     "finish": "stop"
+    }
+   },
+   "median_decode_tok_s": 50.77,
+   "accuracy": "5/8",
+   "median_request_level_tok_s": 50.77,
+   "config": "llamAmpere 0.9.0.5 (llama.cpp CUDA 12), R5 production GGUF + OpenCode LoRA, ngram-mod, KV 4/4, max effort",
+   "pass_set": [
+    "C8",
+    "SQ8",
+    "FF8",
+    "SY8",
+    "CE8"
+   ]
+  },
+  "basalt_r6": {
+   "per_task": {
+    "C8": {
+     "prompt_tokens": 199976,
+     "completion_tokens": 4081,
+     "engine_decode_tok_s": 74.1,
+     "request_level_tok_s": 71.5,
+     "ttft_s": 117.1,
+     "prefill_tok_s": 1713,
+     "draft_acc_pct": 67,
+     "draft_dl": 3.5,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "finish_reason": "stop",
+     "wall_s": 174.2,
+     "reasoning_chars": 12024,
+     "vram_mib": 15685,
+     "temp_c": 82,
+     "answer_head": "```python\n\"\"\"Self-contained re-implementation of u71 routing (keys, layers, router).\"\"\"\n\nALLOWED = \"abcdefghijklmnopqrstuvwxyz0123456789-\"\nLAYER_ORDER = (\"defau"
+    },
+    "SQ8": {
+     "prompt_tokens": 199976,
+     "completion_tokens": 1395,
+     "engine_decode_tok_s": 62.4,
+     "request_level_tok_s": 57.2,
+     "ttft_s": 120.8,
+     "prefill_tok_s": 1661,
+     "draft_acc_pct": 60,
+     "draft_dl": 2.8,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "finish_reason": "stop",
+     "wall_s": 145.2,
+     "reasoning_chars": 4817,
+     "vram_mib": 15641,
+     "temp_c": 82,
+     "answer_head": "```sql\nSELECT s.name AS site_name,\n       ROUND(AVG(k.avail_bp), 1) AS \"mean\"\nFROM sites s\nJOIN cells c ON c.site_id = s.id\nJOIN kpi k ON k.cell_id = c.id\nGROUP"
+    },
+    "SY8": {
+     "prompt_tokens": 199976,
+     "completion_tokens": 850,
+     "engine_decode_tok_s": 86.1,
+     "request_level_tok_s": 70.8,
+     "ttft_s": 120.8,
+     "prefill_tok_s": 1661,
+     "draft_acc_pct": 76,
+     "draft_dl": 4.9,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "finish_reason": "stop",
+     "wall_s": 132.8,
+     "reasoning_chars": 2567,
+     "vram_mib": 15641,
+     "temp_c": 82,
+     "answer_head": "SUPERSEDED 6\nOWNER D-0017"
+    },
+    "FF8": {
+     "prompt_tokens": 199976,
+     "completion_tokens": 26754,
+     "engine_decode_tok_s": 86.5,
+     "request_level_tok_s": 85.7,
+     "ttft_s": 120.9,
+     "prefill_tok_s": 1659,
+     "draft_acc_pct": 98,
+     "draft_dl": 4.7,
+     "expert_hit_pct": 99.9,
+     "expert_pcie_pct": 0.0,
+     "finish_reason": "stop",
+     "wall_s": 433.2,
+     "reasoning_chars": 88881,
+     "vram_mib": 15962,
+     "temp_c": 85,
+     "answer_head": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Stations</tit"
+    },
+    "D8": {
+     "prompt_tokens": 199976,
+     "completion_tokens": 24597,
+     "engine_decode_tok_s": 102.9,
+     "request_level_tok_s": 101.5,
+     "ttft_s": 118.4,
+     "prefill_tok_s": 1693,
+     "draft_acc_pct": 46,
+     "draft_dl": 6.2,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "finish_reason": "stop",
+     "wall_s": 360.7,
+     "reasoning_chars": 73527,
+     "vram_mib": 15934,
+     "temp_c": 81,
+     "answer_head": "HERD 000421\nCAUSE RETRY_SEED_SCOPE"
+    },
+    "AC8": {
+     "prompt_tokens": 199976,
+     "completion_tokens": 32768,
+     "engine_decode_tok_s": 101.3,
+     "request_level_tok_s": 100.3,
+     "ttft_s": 121.5,
+     "prefill_tok_s": 1652,
+     "draft_acc_pct": 88,
+     "draft_dl": 6.2,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "finish_reason": "length",
+     "wall_s": 448.2,
+     "reasoning_chars": 77887,
+     "vram_mib": 16030,
+     "temp_c": 88,
+     "answer_head": "We need answer task. Need compute maximum total weight of compatible set of jobs on one capacity-1 lane, constraint J-0042 included. We have job table with 1200"
+    },
+    "TA8": {
+     "prompt_tokens": 199976,
+     "completion_tokens": 24733,
+     "engine_decode_tok_s": 99.2,
+     "request_level_tok_s": 97.8,
+     "ttft_s": 123.2,
+     "prefill_tok_s": 1629,
+     "draft_acc_pct": 94,
+     "draft_dl": 5.8,
+     "expert_hit_pct": 99.9,
+     "expert_pcie_pct": 0.0,
+     "finish_reason": "stop",
+     "wall_s": 376.2,
+     "reasoning_chars": 81683,
+     "vram_mib": 15942,
+     "temp_c": 83,
+     "answer_head": "[{\"tool\":\"u71_change_freeze_check\",\"args\":{\"service\":\"ingest-api\"}},{\"tool\":\"u71_incident_open\",\"args\":{\"service\":\"ingest-api\",\"severity\":\"SEV1\",\"change_id\":\"CH"
+    },
+    "CE8": {
+     "prompt_tokens": 199976,
+     "completion_tokens": 1066,
+     "engine_decode_tok_s": 83.0,
+     "request_level_tok_s": 71.5,
+     "ttft_s": 117.0,
+     "prefill_tok_s": 1716,
+     "draft_acc_pct": 74,
+     "draft_dl": 4.4,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "finish_reason": "stop",
+     "wall_s": 131.9,
+     "reasoning_chars": 3298,
+     "vram_mib": 15642,
+     "temp_c": 82,
+     "answer_head": "REPORT B\nMEDIAN -91.4 dBm"
+    }
+   },
+   "median_decode_tok_s": 86.3,
+   "median_request_level_tok_s": 78.6,
+   "accuracy": "5/8",
+   "accuracy_detail": {
+    "C8": {
+     "pass": true,
+     "detail": ""
+    },
+    "D8": {
+     "pass": false,
+     "detail": ""
+    },
+    "AC8": {
+     "pass": false,
+     "detail": ""
+    },
+    "SQ8": {
+     "pass": true,
+     "detail": ""
+    },
+    "FF8": {
+     "pass": true,
+     "detail": ""
+    },
+    "TA8": {
+     "pass": false,
+     "detail": ""
+    },
+    "SY8": {
+     "pass": true,
+     "detail": ""
+    },
+    "CE8": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "pass_set": [
+    "C8",
+    "SQ8",
+    "FF8",
+    "SY8",
+    "CE8"
+   ],
+   "config": "Basalt-Ampere v0.7.2-ampere.1 windows-x64 sm86; pack Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt (DSpark grafted); kv nvfp4; spec 8; max-context 237568; reasoning-effort max; no runtime LoRA (adaptation baked into source GSQ-RCO IQ3_S GGUF)"
+  },
+  "ninfer_r6": {
+   "per_task": {
+    "C8": {
+     "decode_tok_s": 44.4,
+     "completion_tokens": 4316,
+     "finish": "stop",
+     "prompt_tok_s": 1259.0,
+     "ttft_s": 158.8,
+     "reasoning_chars": 12585,
+     "vram_mib": 15097,
+     "temp_c": 81
+    },
+    "SQ8": {
+     "decode_tok_s": 39.0,
+     "completion_tokens": 1379,
+     "finish": "stop",
+     "prompt_tok_s": 1227.4,
+     "ttft_s": 162.9,
+     "reasoning_chars": 4473,
+     "vram_mib": 14906,
+     "temp_c": 82
+    },
+    "SY8": {
+     "decode_tok_s": 58.0,
+     "completion_tokens": 1078,
+     "finish": "stop",
+     "prompt_tok_s": 1241.3,
+     "ttft_s": 161.1,
+     "reasoning_chars": 3151,
+     "vram_mib": 14904,
+     "temp_c": 82
+    },
+    "FF8": {
+     "decode_tok_s": 48.1,
+     "completion_tokens": 12707,
+     "finish": "stop",
+     "prompt_tok_s": 1237.6,
+     "ttft_s": 161.6,
+     "reasoning_chars": 33047,
+     "vram_mib": 15023,
+     "temp_c": 84
+    },
+    "D8": {
+     "decode_tok_s": 60.6,
+     "completion_tokens": 32277,
+     "finish": "stop",
+     "prompt_tok_s": 1222.5,
+     "ttft_s": 163.6,
+     "reasoning_chars": 114427,
+     "vram_mib": 15097,
+     "temp_c": 85
+    },
+    "AC8": {
+     "decode_tok_s": 51.9,
+     "completion_tokens": 32265,
+     "finish": "stop",
+     "prompt_tok_s": 1170.9,
+     "ttft_s": 170.8,
+     "reasoning_chars": 64816,
+     "vram_mib": 15097,
+     "temp_c": 82
+    },
+    "TA8": {
+     "decode_tok_s": 48.7,
+     "completion_tokens": 4853,
+     "finish": "stop",
+     "prompt_tok_s": 1221.3,
+     "ttft_s": 163.7,
+     "reasoning_chars": 16600,
+     "vram_mib": 14999,
+     "temp_c": 84
+    },
+    "CE8": {
+     "decode_tok_s": 52.2,
+     "completion_tokens": 909,
+     "finish": "stop",
+     "prompt_tok_s": 1224.7,
+     "ttft_s": 163.3,
+     "reasoning_chars": 2747,
+     "vram_mib": 14903,
+     "temp_c": 84
+    }
+   },
+   "median_decode_tok_s": 50.3,
+   "accuracy": "5/8",
+   "accuracy_detail": {
+    "C8": {
+     "pass": true,
+     "detail": ""
+    },
+    "D8": {
+     "pass": false,
+     "detail": ""
+    },
+    "AC8": {
+     "pass": false,
+     "detail": ""
+    },
+    "SQ8": {
+     "pass": true,
+     "detail": ""
+    },
+    "FF8": {
+     "pass": true,
+     "detail": ""
+    },
+    "TA8": {
+     "pass": false,
+     "detail": ""
+    },
+    "SY8": {
+     "pass": true,
+     "detail": ""
+    },
+    "CE8": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "config": "kv rk4v4, expert-residency host, spec dspark, draft-tokens 7, cuda-graph",
+   "pass_set": [
+    "C8",
+    "SQ8",
+    "FF8",
+    "SY8",
+    "CE8"
+   ],
+   "disqualified": "speed at 200K: 50.3 median < 70 target; host-expert PCIe cost grows with depth (73.3 at 180K -> 50.3 at 200K); device-expert residency memory-infeasible at 200K on 16 GB"
+  }
+ },
+ "sustained": {
+  "label": "s_basalt_200k",
+  "min_seconds": 1600,
+  "budget": 8192,
+  "model": "Inkling 2 Mini IQ3_S",
+  "task_ids": [
+   "C8",
+   "D8",
+   "AC8",
+   "SQ8",
+   "FF8",
+   "TA8",
+   "SY8",
+   "CE8"
+  ],
+  "started": "2026-12-18T02:31:55",
+  "finished": "2026-12-18T02:59:00",
+  "total_seconds": 1624.6,
+  "ok_requests": 9,
+  "median_decode_tok_s": 73.6,
+  "min_decode_tok_s": 64.3,
+  "max_decode_tok_s": 110.6,
+  "median_request_tok_s": 73.51,
+  "min_request_tok_s": 63.95,
+  "max_request_tok_s": 109.06,
+  "all_thinking": true,
+  "max_dup_line_share": 0,
+  "gpu_first": {
+   "vram_mib": 12561,
+   "temp_c": 49
+  },
+  "gpu_last": {
+   "vram_mib": 15577,
+   "temp_c": 84
+  },
+  "engine_decode": [
+   {
+    "tokens": 4081,
+    "tok_s": 73.6,
+    "acc": 68
+   },
+   {
+    "tokens": 8192,
+    "tok_s": 96.4,
+    "acc": 86
+   },
+   {
+    "tokens": 8192,
+    "tok_s": 110.6,
+    "acc": 88
+   },
+   {
+    "tokens": 1395,
+    "tok_s": 64.3,
+    "acc": 63
+   },
+   {
+    "tokens": 8192,
+    "tok_s": 70.5,
+    "acc": 71
+   },
+   {
+    "tokens": 6301,
+    "tok_s": 73.1,
+    "acc": 94
+   },
+   {
+    "tokens": 850,
+    "tok_s": 88.3,
+    "acc": 78
+   },
+   {
+    "tokens": 1066,
+    "tok_s": 85.5,
+    "acc": 75
+   },
+   {
+    "tokens": 4081,
+    "tok_s": 73.6,
+    "acc": 67
+   }
+  ],
+  "sustained_pass": true,
+  "requests": [
+   {
+    "n": 1,
+    "task": "C8",
+    "http_code": 200,
+    "wall_s": 174.1,
+    "elapsed_s": 174.1,
+    "prompt_tokens": 199976,
+    "completion_tokens": 4081,
+    "request_tok_s": 69.92,
+    "ttft_s": 115.7,
+    "finish_reason": "stop",
+    "reasoning_chars": 12024,
+    "answer_chars": 1505,
+    "dup_line_share": 0.0,
+    "answer_lines": 17,
+    "gpu": {
+     "vram_mib": 15571,
+     "temp_c": 83
+    }
+   },
+   {
+    "n": 2,
+    "task": "D8",
+    "http_code": 200,
+    "wall_s": 208.3,
+    "elapsed_s": 382.5,
+    "prompt_tokens": 199976,
+    "completion_tokens": 8192,
+    "request_tok_s": 95.25,
+    "ttft_s": 122.3,
+    "finish_reason": "length",
+    "reasoning_chars": 21349,
+    "answer_chars": 0,
+    "dup_line_share": 0.0,
+    "answer_lines": 0,
+    "gpu": {
+     "vram_mib": 15615,
+     "temp_c": 83
+    }
+   },
+   {
+    "n": 3,
+    "task": "AC8",
+    "http_code": 200,
+    "wall_s": 198.2,
+    "elapsed_s": 580.7,
+    "prompt_tokens": 199976,
+    "completion_tokens": 8192,
+    "request_tok_s": 109.06,
+    "ttft_s": 123.1,
+    "finish_reason": "length",
+    "reasoning_chars": 19546,
+    "answer_chars": 0,
+    "dup_line_share": 0.0,
+    "answer_lines": 0,
+    "gpu": {
+     "vram_mib": 15621,
+     "temp_c": 83
+    }
+   },
+   {
+    "n": 4,
+    "task": "SQ8",
+    "http_code": 200,
+    "wall_s": 145.3,
+    "elapsed_s": 726.2,
+    "prompt_tokens": 199976,
+    "completion_tokens": 1395,
+    "request_tok_s": 63.95,
+    "ttft_s": 123.5,
+    "finish_reason": "stop",
+    "reasoning_chars": 4817,
+    "answer_chars": 219,
+    "dup_line_share": 0.0,
+    "answer_lines": 5,
+    "gpu": {
+     "vram_mib": 15533,
+     "temp_c": 83
+    }
+   },
+   {
+    "n": 5,
+    "task": "FF8",
+    "http_code": 200,
+    "wall_s": 240.0,
+    "elapsed_s": 966.2,
+    "prompt_tokens": 199976,
+    "completion_tokens": 8192,
+    "request_tok_s": 69.9,
+    "ttft_s": 122.8,
+    "finish_reason": "length",
+    "reasoning_chars": 30237,
+    "answer_chars": 0,
+    "dup_line_share": 0.0,
+    "answer_lines": 0,
+    "gpu": {
+     "vram_mib": 15621,
+     "temp_c": 84
+    }
+   },
+   {
+    "n": 6,
+    "task": "TA8",
+    "http_code": 200,
+    "wall_s": 211.1,
+    "elapsed_s": 1177.4,
+    "prompt_tokens": 199976,
+    "completion_tokens": 6301,
+    "request_tok_s": 72.11,
+    "ttft_s": 123.7,
+    "finish_reason": "stop",
+    "reasoning_chars": 23381,
+    "answer_chars": 279,
+    "dup_line_share": 0.0,
+    "answer_lines": 1,
+    "gpu": {
+     "vram_mib": 15577,
+     "temp_c": 83
+    }
+   },
+   {
+    "n": 7,
+    "task": "SY8",
+    "http_code": 200,
+    "wall_s": 133.3,
+    "elapsed_s": 1310.8,
+    "prompt_tokens": 199976,
+    "completion_tokens": 850,
+    "request_tok_s": 87.43,
+    "ttft_s": 123.6,
+    "finish_reason": "stop",
+    "reasoning_chars": 2567,
+    "answer_chars": 25,
+    "dup_line_share": 0.0,
+    "answer_lines": 0,
+    "gpu": {
+     "vram_mib": 15533,
+     "temp_c": 82
+    }
+   },
+   {
+    "n": 8,
+    "task": "CE8",
+    "http_code": 200,
+    "wall_s": 135.4,
+    "elapsed_s": 1446.3,
+    "prompt_tokens": 199976,
+    "completion_tokens": 1066,
+    "request_tok_s": 84.76,
+    "ttft_s": 122.8,
+    "finish_reason": "stop",
+    "reasoning_chars": 3298,
+    "answer_chars": 25,
+    "dup_line_share": 0.0,
+    "answer_lines": 0,
+    "gpu": {
+     "vram_mib": 15533,
+     "temp_c": 82
+    }
+   },
+   {
+    "n": 9,
+    "task": "C8",
+    "http_code": 200,
+    "wall_s": 178.1,
+    "elapsed_s": 1624.5,
+    "prompt_tokens": 199976,
+    "completion_tokens": 4081,
+    "request_tok_s": 73.51,
+    "ttft_s": 122.6,
+    "finish_reason": "stop",
+    "reasoning_chars": 12024,
+    "answer_chars": 1505,
+    "dup_line_share": 0.0,
+    "answer_lines": 17,
+    "gpu": {
+     "vram_mib": 15577,
+     "temp_c": 84
+    }
+   }
+  ],
+  "request_level_note": "request_tok_s = completion_tokens / (wall - prompt_ms/1000); engine decode median from server done-lines",
+  "correctness": {
+   "http_success": "9/9",
+   "answered": "6/9",
+   "correct_of_answered": "5/6",
+   "correct_of_all": "5/9",
+   "note": "HTTP 200 and correctness are reported separately; length-capped requests with empty content count as not correct.",
+   "rows": [
+    {
+     "n": 1,
+     "task": "C8",
+     "http_code": 200,
+     "finish_reason": "stop",
+     "completion_tokens": 4081,
+     "answer_chars": 1505,
+     "answered": true,
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "n": 2,
+     "task": "D8",
+     "http_code": 200,
+     "finish_reason": "length",
+     "completion_tokens": 8192,
+     "answer_chars": 0,
+     "answered": false,
+     "pass": false,
+     "detail": "no final answer: length at 8192 tokens (budget consumed by thinking)"
+    },
+    {
+     "n": 3,
+     "task": "AC8",
+     "http_code": 200,
+     "finish_reason": "length",
+     "completion_tokens": 8192,
+     "answer_chars": 0,
+     "answered": false,
+     "pass": false,
+     "detail": "no final answer: length at 8192 tokens (budget consumed by thinking)"
+    },
+    {
+     "n": 4,
+     "task": "SQ8",
+     "http_code": 200,
+     "finish_reason": "stop",
+     "completion_tokens": 1395,
+     "answer_chars": 219,
+     "answered": true,
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "n": 5,
+     "task": "FF8",
+     "http_code": 200,
+     "finish_reason": "length",
+     "completion_tokens": 8192,
+     "answer_chars": 0,
+     "answered": false,
+     "pass": false,
+     "detail": "no final answer: length at 8192 tokens (budget consumed by thinking)"
+    },
+    {
+     "n": 6,
+     "task": "TA8",
+     "http_code": 200,
+     "finish_reason": "stop",
+     "completion_tokens": 6301,
+     "answer_chars": 279,
+     "answered": true,
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "n": 7,
+     "task": "SY8",
+     "http_code": 200,
+     "finish_reason": "stop",
+     "completion_tokens": 850,
+     "answer_chars": 25,
+     "answered": true,
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "n": 8,
+     "task": "CE8",
+     "http_code": 200,
+     "finish_reason": "stop",
+     "completion_tokens": 1066,
+     "answer_chars": 25,
+     "answered": true,
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "n": 9,
+     "task": "C8",
+     "http_code": 200,
+     "finish_reason": "stop",
+     "completion_tokens": 4081,
+     "answer_chars": 1505,
+     "answered": true,
+     "pass": true,
+     "detail": ""
+    }
+   ]
+  },
+  "determinism": "C8 requested twice (req 1 and 9): both 4,081 completion tokens, both PASS, identical answers"
+ },
+ "exact_200k_targeted": {
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "model": "inkling-2-mini-iq3s-200k",
+  "budget": 8192,
+  "temperature": 0,
+  "reasoning_effort": "max",
+  "started": "2026-12-18T10:37:23",
+  "requests": [
+   {
+    "task": "C8",
+    "http": 200,
+    "prompt_tokens_reported": 200000,
+    "prompt_tokens_exact_200000": true,
+    "completion_tokens": 3274,
+    "finish_reason": "stop",
+    "wall_s": 155.0,
+    "ttft_s": 114.1,
+    "decode_tok_s": null,
+    "request_tok_s": 79.37,
+    "prompt_tok_s": 1758.3,
+    "reasoning_chars": 9220,
+    "answer_chars": 1457,
+    "answered": true,
+    "correct": true,
+    "validator_detail": "",
+    "gpu_summary": {
+     "samples": 97,
+     "total_mib": 16384,
+     "min_used_mib": 12835,
+     "peak_used_mib": 15653,
+     "min_free_mib": 521,
+     "headroom_at_peak_mib": 731,
+     "peak_temp_c": 82,
+     "peak_power_w": 135.8,
+     "peak_util_pct": 100
+    },
+    "gpu_procs_after": [],
+    "engine_decode_tok_s": 80.2,
+    "draft_acc_pct": 73,
+    "draft_dl": 3.8,
+    "expert_hit": "hit=100.0%",
+    "expert_pcie": "0.0%",
+    "engine_done_line": "[server] s1 done  pp=200000/0c 113.7s 1758t/s  tg=3274 80.2t/s acc=73% dl=3.8  ttft=114.1s  end=stop  hit=100.0%  pcie=0.0%"
+   },
+   {
+    "task": "SY8",
+    "http": 200,
+    "prompt_tokens_reported": 200000,
+    "prompt_tokens_exact_200000": true,
+    "completion_tokens": 1436,
+    "finish_reason": "stop",
+    "wall_s": 138.9,
+    "ttft_s": 123.0,
+    "decode_tok_s": null,
+    "request_tok_s": 90.02,
+    "prompt_tok_s": 1626.6,
+    "reasoning_chars": 4699,
+    "answer_chars": 25,
+    "answered": true,
+    "correct": true,
+    "validator_detail": "",
+    "gpu_summary": {
+     "samples": 87,
+     "total_mib": 16384,
+     "min_used_mib": 14687,
+     "peak_used_mib": 15653,
+     "min_free_mib": 521,
+     "headroom_at_peak_mib": 731,
+     "peak_temp_c": 83,
+     "peak_power_w": 135.86,
+     "peak_util_pct": 100
+    },
+    "gpu_procs_after": [],
+    "engine_decode_tok_s": 90.7,
+    "draft_acc_pct": 82,
+    "draft_dl": 4.7,
+    "expert_hit": "hit=100.0%",
+    "expert_pcie": "0.0%",
+    "engine_done_line": "[server] s1 done  pp=200000/0c 123.0s 1627t/s  tg=1436 90.7t/s acc=82% dl=4.7  ttft=123.0s  end=stop  hit=100.0%  pcie=0.0%"
+   }
+  ],
+  "finished": "2026-12-18T10:42:19"
+ },
+ "acceleration": {
+  "matched_8task_finals_engine_pct": 70.0,
+  "matched_8task_finals_request_pct": 54.8,
+  "sustained_request_pct_vs_r5_sustained": 40.3,
+  "sustained_engine_pct_vs_r5_sustained": 40.5,
+  "baselines": {
+   "matched_finals_llamampere_r5_median_decode_tok_s": 50.77,
+   "matched_finals_llamampere_r5_median_request_tok_s": 50.77,
+   "matched_finals_basalt_median_decode_tok_s": 86.3,
+   "matched_finals_basalt_median_request_tok_s": 78.6,
+   "r5_sustained_median_decode_tok_s": 52.4,
+   "r5_sustained_detail": "7 requests x 199,976 actual prompt tokens, one process, 1,569.6 s, 32,768 budget, raw correctness 4/7 (R5_RECONCILIATION.md section 4); R5 did not report request-level separately",
+   "basalt_sustained_median_decode_tok_s": 73.6,
+   "basalt_sustained_median_request_tok_s": 73.51
+  },
+  "note": "+40.3% is sustained request-level (73.51 vs R5 sustained 52.4) and is NOT the same basis as +54.8% matched request-level (78.6 vs 50.8 on the identical 8-task finals). +70.0% is matched engine-native decode (86.3 vs 50.8)."
+ }
+}
