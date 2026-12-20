@@ -1,0 +1,260 @@
+{
+ "task": "R8 SM86 DFlash2 vocabulary shortlist profiling gate (stopped before implementation)",
+ "created": "2026-12-21T02:04:23",
+ "verdict": "NEGATIVE / STOPPED BEFORE SHORTLIST IMPLEMENTATION: profiling at exact 200K context shows the full-vocabulary Q8 draft head is only ~2.9% (ceiling) of the decode window; realistic shortlist saving ~2.3%, far below the required gate (+8.4% over prior full-vocab DFlash2 to meet 1.05x archived DSpark8 baseline on C8; even reaching the ungated 80.5 tok/s baseline from 78.0 needs +3.2%, above the theoretical head-only ceiling).",
+ "source_audit": {
+  "dflash2.cpp_lines_224_278": "Under #if BASALT_CUDA_CC < 100 the SM86 path sets head_cols=head_rows=n_vocab (200,058) and loads full selector pred/succ BF16 tables to the GPU (2 x 200,058 x 256 x 2 = 204.86 MB); the #else SM100 path loads the 32,768-token draft vocabulary, builds head_fp4/head_map/col_of and shortlist selector rows with full selector tables in mapped host memory.",
+  "dflash2.cpp_lines_762_797": "SM86 head executes norm_draft_pack -> full-vocabulary Q8 wgemm (w.head, n_vocab=200,058 rows, K=2304) -> sel_h BF16 GEMM -> dflash2_top16 over all 200,058 columns (49 chunks of 4096) -> dflash2_select over full GPU pred/succ tables. SM100 uses an FP4 shortlist screen + Q8 top-64 rescore + mapped-host selector fallback.",
+  "architecture_guards": "Not removed and not faked; no SM100 compatibility spoofing; no shortlist code added because the profiling gate failed first."
+ },
+ "profile_run": {
+  "binary": "work/r8_shortlist/install/bin/basalt.exe (profiling-instrumented build of Basalt-Ampere tag v0.7.2-ampere.1 commit a9e0d930aff45fe4e0ab9fe926a65cf43d31ea84)",
+  "binary_sha256": "D49B0A5CE3724F0A44C609DD0DD6C4DE415D5D026343419398067318F2A45C5E",
+  "base_unmodified_build_sha256": "C278F0FD12E2279025423A5308D440ECD63EE09FF31A361B3C28EBF60F0FCA1E",
+  "source_change": "66-line profiling instrumentation only (cuda events under BASALT_DF2_PROFILE=1, graphs off only when profiling env set); see source_profile.patch",
+  "config": "work/r8_shortlist/configs/config_profile_full.json (DFlash2 pack, kv=nvfp4, max-context=237568, spec=8, vram-reserve=1536)",
+  "prompt": "exact-200K SY8 prompt (200,000 prompt tokens reported), reasoning_effort=max, max_tokens=1024",
+  "response": {
+   "prompt_tokens": 200000,
+   "completion_tokens": 531,
+   "finish_reason": "stop",
+   "prompt_ms": 113239.5,
+   "predicted_ms": 7022.4,
+   "predicted_tok_s": 75.3,
+   "decode_windows": 149
+  },
+  "profile_samples": [
+   {
+    "raw": "12-21 01:57:11 basalt inkling2: dflash2 profile: call=1 pos=200001 n=2 total_us=6532.3 head_stage_us=1327.1 norm=52.2 head_q8_gemm=1029.1 sel_h=11.3 top16=182.3 select=52.2 head_share=20.3%",
+    "call": 1,
+    "pos": 200001,
+    "n": 2,
+    "total_us": 6532.3,
+    "head_stage_us": 1327.1,
+    "norm_us": 52.2,
+    "head_q8_gemm_us": 1029.1,
+    "sel_h_us": 11.3,
+    "top16_us": 182.3,
+    "select_us": 52.2
+   },
+   {
+    "raw": "12-21 01:57:11 basalt inkling2: dflash2 profile: call=2 pos=200002 n=3 total_us=3106.0 head_stage_us=1128.4 norm=7.2 head_q8_gemm=1033.2 sel_h=12.3 top16=64.5 select=11.3 head_share=36.3%",
+    "call": 2,
+    "pos": 200002,
+    "n": 3,
+    "total_us": 3106.0,
+    "head_stage_us": 1128.4,
+    "norm_us": 7.2,
+    "head_q8_gemm_us": 1033.2,
+    "sel_h_us": 12.3,
+    "top16_us": 64.5,
+    "select_us": 11.3
+   },
+   {
+    "raw": "12-21 01:57:11 basalt inkling2: dflash2 profile: call=3 pos=200005 n=4 total_us=3389.5 head_stage_us=1166.3 norm=8.2 head_q8_gemm=1044.5 sel_h=13.3 top16=84.0 select=16.4 head_share=34.4%",
+    "call": 3,
+    "pos": 200005,
+    "n": 4,
+    "total_us": 3389.5,
+    "head_stage_us": 1166.3,
+    "norm_us": 8.2,
+    "head_q8_gemm_us": 1044.5,
+    "sel_h_us": 13.3,
+    "top16_us": 84.0,
+    "select_us": 16.4
+   },
+   {
+    "raw": "12-21 01:57:12 basalt inkling2: dflash2 profile: call=32 pos=200084 n=2 total_us=4319.8 head_stage_us=1430.5 norm=11.3 head_q8_gemm=1305.6 sel_h=15.4 top16=86.0 select=12.3 head_share=33.1%",
+    "call": 32,
+    "pos": 200084,
+    "n": 2,
+    "total_us": 4319.8,
+    "head_stage_us": 1430.5,
+    "norm_us": 11.3,
+    "head_q8_gemm_us": 1305.6,
+    "sel_h_us": 15.4,
+    "top16_us": 86.0,
+    "select_us": 12.3
+   },
+   {
+    "raw": "12-21 01:57:14 basalt inkling2: dflash2 profile: call=64 pos=200189 n=2 total_us=4472.2 head_stage_us=1490.9 norm=11.3 head_q8_gemm=1359.9 sel_h=16.4 top16=90.1 select=13.3 head_share=33.3%",
+    "call": 64,
+    "pos": 200189,
+    "n": 2,
+    "total_us": 4472.2,
+    "head_stage_us": 1490.9,
+    "norm_us": 11.3,
+    "head_q8_gemm_us": 1359.9,
+    "sel_h_us": 16.4,
+    "top16_us": 90.1,
+    "select_us": 13.3
+   },
+   {
+    "raw": "12-21 01:57:15 basalt inkling2: dflash2 profile: call=96 pos=200305 n=5 total_us=3647.6 head_stage_us=1237.0 norm=9.2 head_q8_gemm=1089.5 sel_h=14.3 top16=103.4 select=20.5 head_share=33.9%",
+    "call": 96,
+    "pos": 200305,
+    "n": 5,
+    "total_us": 3647.6,
+    "head_stage_us": 1237.0,
+    "norm_us": 9.2,
+    "head_q8_gemm_us": 1089.5,
+    "sel_h_us": 14.3,
+    "top16_us": 103.4,
+    "select_us": 20.5
+   },
+   {
+    "raw": "12-21 01:57:17 basalt inkling2: dflash2 profile: call=128 pos=200451 n=5 total_us=3819.4 head_stage_us=1263.6 norm=10.2 head_q8_gemm=1111.0 sel_h=15.4 top16=106.5 select=20.5 head_share=33.1%",
+    "call": 128,
+    "pos": 200451,
+    "n": 5,
+    "total_us": 3819.4,
+    "head_stage_us": 1263.6,
+    "norm_us": 10.2,
+    "head_q8_gemm_us": 1111.0,
+    "sel_h_us": 15.4,
+    "top16_us": 106.5,
+    "select_us": 20.5
+   }
+  ],
+  "steady_samples_calls_ge_32": [
+   {
+    "raw": "12-21 01:57:12 basalt inkling2: dflash2 profile: call=32 pos=200084 n=2 total_us=4319.8 head_stage_us=1430.5 norm=11.3 head_q8_gemm=1305.6 sel_h=15.4 top16=86.0 select=12.3 head_share=33.1%",
+    "call": 32,
+    "pos": 200084,
+    "n": 2,
+    "total_us": 4319.8,
+    "head_stage_us": 1430.5,
+    "norm_us": 11.3,
+    "head_q8_gemm_us": 1305.6,
+    "sel_h_us": 15.4,
+    "top16_us": 86.0,
+    "select_us": 12.3
+   },
+   {
+    "raw": "12-21 01:57:14 basalt inkling2: dflash2 profile: call=64 pos=200189 n=2 total_us=4472.2 head_stage_us=1490.9 norm=11.3 head_q8_gemm=1359.9 sel_h=16.4 top16=90.1 select=13.3 head_share=33.3%",
+    "call": 64,
+    "pos": 200189,
+    "n": 2,
+    "total_us": 4472.2,
+    "head_stage_us": 1490.9,
+    "norm_us": 11.3,
+    "head_q8_gemm_us": 1359.9,
+    "sel_h_us": 16.4,
+    "top16_us": 90.1,
+    "select_us": 13.3
+   },
+   {
+    "raw": "12-21 01:57:15 basalt inkling2: dflash2 profile: call=96 pos=200305 n=5 total_us=3647.6 head_stage_us=1237.0 norm=9.2 head_q8_gemm=1089.5 sel_h=14.3 top16=103.4 select=20.5 head_share=33.9%",
+    "call": 96,
+    "pos": 200305,
+    "n": 5,
+    "total_us": 3647.6,
+    "head_stage_us": 1237.0,
+    "norm_us": 9.2,
+    "head_q8_gemm_us": 1089.5,
+    "sel_h_us": 14.3,
+    "top16_us": 103.4,
+    "select_us": 20.5
+   },
+   {
+    "raw": "12-21 01:57:17 basalt inkling2: dflash2 profile: call=128 pos=200451 n=5 total_us=3819.4 head_stage_us=1263.6 norm=10.2 head_q8_gemm=1111.0 sel_h=15.4 top16=106.5 select=20.5 head_share=33.1%",
+    "call": 128,
+    "pos": 200451,
+    "n": 5,
+    "total_us": 3819.4,
+    "head_stage_us": 1263.6,
+    "norm_us": 10.2,
+    "head_q8_gemm_us": 1111.0,
+    "sel_h_us": 15.4,
+    "top16_us": 106.5,
+    "select_us": 20.5
+   }
+  ],
+  "averages_us": {
+   "norm_pack": 10.5,
+   "head_q8_gemm": 1216.5,
+   "sel_h_gemm": 15.375,
+   "top16": 96.5,
+   "select": 16.65,
+   "head_stage": 1355.5,
+   "draft_begin_total": 4064.75
+  },
+  "decode_window_us_from_predicted_ms_over_windows": 47130.2,
+  "head_stage_pct_of_decode_window_ceiling": 2.876,
+  "shortlist_projection": {
+   "shortlist_tokens": 32768,
+   "full_vocab": 200058,
+   "q8_gemm_row_ratio": 0.1638,
+   "top16_chunk_ratio": 0.1633,
+   "estimated_shortlist_q8_gemm_us": 199.25,
+   "estimated_shortlist_top16_us": 15.76,
+   "estimated_saving_us": 1097.99,
+   "estimated_overall_decode_speedup_pct": 2.33,
+   "theoretical_ceiling_if_entire_head_stage_free_pct": 2.876,
+   "note": "Even a zero-cost shortlist head could save at most the full 1.356 ms head stage per ~47.13 ms decode window (2.88%)."
+  }
+ },
+ "archived_baseline_and_gate": {
+  "archived_DSpark8_C8_engine_tok_s": 80.5,
+  "archived_DSpark8_C8_request_tok_s": 74.72,
+  "prior_full_vocab_DFlash2_C8_engine_tok_s": 78.0,
+  "prior_full_vocab_DFlash2_C8_request_tok_s": 74.77,
+  "pre_registered_per_task_engine_ratio_min": 1.05,
+  "required_gate_engine_tok_s": 84.53,
+  "required_speedup_over_prior_full_vocab_DFlash2_pct": 8.37,
+  "required_speedup_just_to_match_ungated_baseline_pct": 3.21,
+  "projected_engine_tok_s_at_estimated_saving": 79.82,
+  "projected_engine_tok_s_at_theoretical_ceiling": 80.24,
+  "gate_conclusion": "FAIL before implementation: estimated ~2.3% and ceiling ~2.9% overall decode speedup vs +8.4% needed for per-task gate (+3.2% needed merely to reach ungated baseline); per instruction do not implement shortlist or run matched screen."
+ },
+ "actions_taken": {
+  "shortlist_implemented": false,
+  "candidate_binary_built": false,
+  "candidate_200k_screen_run": false,
+  "deployment_performed": false,
+  "production_restored_verified": true,
+  "production_winner_retained": "DSpark8 Basalt-Ampere v0.7.2-ampere.1 on Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+  "production_verify": {
+   "overall": "PASS",
+   "passed": 10,
+   "soak_ok": [
+    true,
+    true
+   ],
+   "router_ready": true
+  },
+  "preserved_all": true,
+  "production_pack_unchanged": true
+ },
+ "telemetry_summary": {
+  "journal_file": "work/r8_shortlist/journal/telemetry.jsonl",
+  "interval_s": 20,
+  "samples": 63,
+  "first_ts": "2026-12-21T01:40:09",
+  "last_ts": "2026-12-21T02:04:15",
+  "production_healthy_samples": 46,
+  "planned_maintenance_unavailable_samples": 10,
+  "planned_maintenance_first_last": [
+   "2026-12-21T01:54:21",
+   "2026-12-21T01:58:16"
+  ],
+  "parallel_build_health_timeout_samples": 7,
+  "parallel_build_timeout_first_last": [
+   "2026-12-21T01:41:38",
+   "2026-12-21T01:44:18"
+  ],
+  "parallel_build_note": "8 telemetry samples during -j16 CMake build had 4 s health-check timeouts; production listener/process remained up (health with longer timeout returned 200) and was healthy again immediately after build; controller log shows one transient ENGINE_NOT_READY timeout, no production restart until the planned maintenance window.",
+  "gpu_used_mib_min_max": [
+   96,
+   14787
+  ],
+  "gpu_free_mib_min": 1387,
+  "gpu_temp_c_max": 77,
+  "avail_ram_gib_min": 39.89
+ },
+ "local_evidence": {
+  "profile_dir": "evidence/r8_shortlist/profile_full",
+  "production_restore": "evidence/r8_shortlist/production_restore.json",
+  "source_profile_patch": "work/r8_shortlist/source_profile.patch"
+ }
+}

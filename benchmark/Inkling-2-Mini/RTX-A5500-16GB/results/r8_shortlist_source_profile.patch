@@ -1,0 +1,129 @@
+diff --git a/src/models/inkling2/dflash2.cpp b/src/models/inkling2/dflash2.cpp
+index b0212f8..d2f1b10 100644
+--- a/src/models/inkling2/dflash2.cpp
++++ b/src/models/inkling2/dflash2.cpp
+@@ -24,6 +24,7 @@
+ #include <cctype>
+ #include <cmath>
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+ #include <stdexcept>
+ 
+@@ -42,6 +43,34 @@ constexpr int kSoloCommitMax = 16;
+ constexpr int kRingExtra = 64;
+ constexpr int kFp4Mats = 7;   // q, k, v, o, gate, up, down
+ 
++// Optional head/profile instrumentation (BASALT_DF2_PROFILE=1). Off by default: no extra work, no graph bypass.
++bool df2_profile_enabled() {
++    static const bool on = []() {
++        const char* e = std::getenv("BASALT_DF2_PROFILE");
++        return e && e[0] && e[0] != '0';
++    }();
++    return on;
++}
++struct Df2ProfileState {
++    bool on = false, events_ready = false;
++    cudaEvent_t ev[6]{};   // norm pack, head gemm, selector hidden gemm, top16, select
++    cudaEvent_t d0 = nullptr, d1 = nullptr;
++    double last_norm = 0, last_head = 0, last_sel_h = 0, last_top = 0, last_select = 0;
++    int calls = 0;
++};
++Df2ProfileState& df2_profile() {
++    static Df2ProfileState p;
++    p.on = df2_profile_enabled();
++    return p;
++}
++void df2_profile_ready(Df2ProfileState& p) {
++    if (!p.on || p.events_ready) return;
++    for (auto& e : p.ev) cudaEventCreate(&e);
++    cudaEventCreate(&p.d0);
++    cudaEventCreate(&p.d1);
++    p.events_ready = true;
++}
++
+ uint64_t q8_bytes(uint64_t rows, uint64_t n_in) { return rows * (n_in / 32) * 34; }
+ 
+ int64_t ring_cells(const Dflash2Geometry& d) { return (int64_t) d.window + kRingExtra; }
+@@ -513,6 +542,10 @@ bool Dflash2Hook::init(const Dflash2Weights* w, const Geometry& g, int64_t conte
+     const Dflash2Geometry& d = w->geo;
+     if (!w->ensure_shared_scratch(err)) return false;
+     bool ok = true;
++    if (df2_profile_enabled()) {
++        graphs_ = false;
++        df2_profile_ready(df2_profile());
++    }
+     tap_rows_ = std::max(tap_rows, kSlice);
+     context_ = context;
+     tap_ = tap;
+@@ -759,23 +792,31 @@ void Dflash2Hook::stage(int k, int n, void* stream) {
+     }
+ 
+ #if BASALT_CUDA_CC < 100
++    Df2ProfileState& prof = df2_profile();
++    const bool profiling = prof.on && prof.events_ready;
++    if (profiling) cudaEventRecord(prof.ev[0], (cudaStream_t) stream);
+     dflash2_norm_draft_pack(s.x, w.norm, d.rms_eps, kDf2Block, 1, n, s.act_a, s.hq, nullptr, stream);
++    if (profiling) cudaEventRecord(prof.ev[1], (cudaStream_t) stream);
+     wg::Call hc;
+     hc.fmt = wg::Format::Q8;
+     hc.K = kE;
+     hc.m[0] = mat(w.head, w.n_vocab, nullptr, s.logits, w.n_vocab);
+     wg::gemm(hc, s.act_a, n, s.ws, stream);
++    if (profiling) cudaEventRecord(prof.ev[2], (cudaStream_t) stream);
+ 
+     wg::Call sc_call;
+     sc_call.fmt = wg::Format::Bf16;
+     sc_call.K = kE;
+     sc_call.m[0] = mat(w.sel_h, kDf2Rank, nullptr, s.g, kDf2Rank);
+     wg::gemm(sc_call, s.act_a, n, s.ws, stream);
++    if (profiling) cudaEventRecord(prof.ev[3], (cudaStream_t) stream);
+ 
+     dflash2_top16(s.logits, w.head, true, s.hq, n, w.n_vocab, w.n_vocab, d.logit_softcap, s.top_scr, s.cand, s.tail_lse,
+                   stream);
++    if (profiling) cudaEventRecord(prof.ev[4], (cudaStream_t) stream);
+     dflash2_select(meta_d_, 2, s.cand, s.tail_lse, s.g, w.pred, w.succ, 1, n, d.logit_softcap, ids_d_, kDf2Block,
+                    conf_d_, kDf2Block, stream);
++    if (profiling) cudaEventRecord(prof.ev[5], (cudaStream_t) stream);
+ #else
+     // the head's rows (the draft vocabulary's, else every token's) screened on the FP4 tensor cores, as the batched
+     // drafter screens them; dflash2_top16 rescores the best on the Q8 head
+@@ -837,6 +878,9 @@ model::Result Dflash2Hook::draft_begin(int32_t anchor, int64_t pos, int n, void*
+     meta_h_[1] = (int32_t) pos;
+     cudaMemcpyAsync(meta_d_, meta_h_, 2 * sizeof(int32_t), cudaMemcpyHostToDevice, (cudaStream_t) stream);
+     if (!stream) graphs_ = false;
++    Df2ProfileState& prof = df2_profile();
++    const bool profiling = prof.on && prof.events_ready;
++    if (profiling) cudaEventRecord(prof.d0, (cudaStream_t) stream);
+     try {
+         for (int k = 0; k <= d.n_layers; ++k) {
+             if (k > 0) {
+@@ -854,6 +898,28 @@ model::Result Dflash2Hook::draft_begin(int32_t anchor, int64_t pos, int n, void*
+                 stage(k, n, stream);
+             }
+         }
++        if (profiling) {
++            cudaEventRecord(prof.d1, (cudaStream_t) stream);
++            cudaEventSynchronize(prof.d1);
++            float ms_total = 0.f, ms[5] = {};
++            cudaEventElapsedTime(&ms_total, prof.d0, prof.d1);
++            for (int i = 0; i < 5; ++i) cudaEventElapsedTime(&ms[i], prof.ev[i], prof.ev[i + 1]);
++            prof.last_norm = (double) ms[0] * 1000.0;
++            prof.last_head = (double) ms[1] * 1000.0;
++            prof.last_sel_h = (double) ms[2] * 1000.0;
++            prof.last_top = (double) ms[3] * 1000.0;
++            prof.last_select = (double) ms[4] * 1000.0;
++            const double total_us = (double) ms_total * 1000.0;
++            const double head_us = prof.last_norm + prof.last_head + prof.last_sel_h + prof.last_top + prof.last_select;
++            ++prof.calls;
++            if (prof.calls <= 3 || prof.calls % 32 == 0)
++                basalt::log::info("basalt inkling2",
++                                  "dflash2 profile: call=%d pos=%lld n=%d total_us=%.1f head_stage_us=%.1f norm=%.1f "
++                                  "head_q8_gemm=%.1f sel_h=%.1f top16=%.1f select=%.1f head_share=%.1f%%",
++                                  prof.calls, (long long) pos, n, total_us, head_us, prof.last_norm, prof.last_head,
++                                  prof.last_sel_h, prof.last_top, prof.last_select,
++                                  total_us > 0.0 ? 100.0 * head_us / total_us : 0.0);
++        }
+     } catch (const std::exception& e) {
+         return {model::Status::Error, std::string("inkling2: dflash2 drafter: ") + e.what()};
+     }

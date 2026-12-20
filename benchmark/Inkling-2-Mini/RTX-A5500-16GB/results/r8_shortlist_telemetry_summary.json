@@ -1,0 +1,26 @@
+{
+ "journal_file": "work/r8_shortlist/journal/telemetry.jsonl",
+ "interval_s": 20,
+ "samples": 63,
+ "first_ts": "2026-12-21T01:40:09",
+ "last_ts": "2026-12-21T02:04:15",
+ "production_healthy_samples": 46,
+ "planned_maintenance_unavailable_samples": 10,
+ "planned_maintenance_first_last": [
+  "2026-12-21T01:54:21",
+  "2026-12-21T01:58:16"
+ ],
+ "parallel_build_health_timeout_samples": 7,
+ "parallel_build_timeout_first_last": [
+  "2026-12-21T01:41:38",
+  "2026-12-21T01:44:18"
+ ],
+ "parallel_build_note": "8 telemetry samples during -j16 CMake build had 4 s health-check timeouts; production listener/process remained up (health with longer timeout returned 200) and was healthy again immediately after build; controller log shows one transient ENGINE_NOT_READY timeout, no production restart until the planned maintenance window.",
+ "gpu_used_mib_min_max": [
+  96,
+  14787
+ ],
+ "gpu_free_mib_min": 1387,
+ "gpu_temp_c_max": 77,
+ "avail_ram_gib_min": 39.89
+}
