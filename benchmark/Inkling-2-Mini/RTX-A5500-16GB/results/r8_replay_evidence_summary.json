@@ -1,0 +1,352 @@
+{
+ "description": "Recurrent-state replay defect reproduction and enforced safe fallback (R8 SM86 binary, Fable IQ4_XS + IQ4_NL PLE, single GPU engine port 18093)",
+ "raw_short_near_tie_flip": {
+  "config": "B_snap_test (BEL_RECR_SNAP_EVERY=8192, ubatch 256)",
+  "prompt_P1": " alpha * 120 (120 tokens)",
+  "prompt_P2": "P1 + \"\\nWhich letter comes next in this random choice, A or B?\\nAnswer:\"",
+  "fresh": {
+   "cache_n": 0,
+   "first_token": {
+    "id": 357,
+    "token": " A",
+    "bytes": [
+     32,
+     65
+    ],
+    "logprob": -0.8052318692207336
+   },
+   "second_token": {
+    "id": 417,
+    "token": " B",
+    "bytes": [
+     32,
+     66
+    ],
+    "logprob": -1.657603144645691
+   }
+  },
+  "cached_snapshot_restore": {
+   "cache_n": 120,
+   "prompt_n": 17,
+   "first_token": {
+    "id": 198,
+    "token": "\n",
+    "bytes": [
+     10
+    ],
+    "logprob": -1.085828185081482
+   },
+   "second_token": {
+    "id": 357,
+    "token": " A",
+    "bytes": [
+     32,
+     65
+    ],
+    "logprob": -1.0924370288848877
+   }
+  },
+  "greedy_flip": true,
+  "trials_total": 8,
+  "trials_with_same_top1": 7,
+  "all_trials_logprob_shifted": true
+ },
+ "chat_20k": {
+  "description": "Single-turn 20,053-token prompt then follow-up with modified assistant reasoning (+ \"X\", 20,094 prompt tokens)",
+  "fresh": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 20094,
+    "prompt_ms": 21408.328,
+    "prompt_per_token_ms": 1.0654089778043199,
+    "prompt_per_second": 938.6066954878494,
+    "predicted_n": 24,
+    "predicted_ms": 597.129,
+    "predicted_per_token_ms": 25.96213043478261,
+    "predicted_per_second": 38.517640241890774
+   },
+   "first_token": {
+    "id": 760,
+    "token": "The",
+    "bytes": [
+     84,
+     104,
+     101
+    ],
+    "logprob": -0.23149405419826508,
+    "top_logprobs": [
+     {
+      "id": 760,
+      "token": "The",
+      "bytes": [
+       84,
+       104,
+       101
+      ],
+      "logprob": -0.23149405419826508
+     },
+     {
+      "id": 248069,
+      "token": "",
+      "bytes": [],
+      "logprob": -1.7258597612380981
+     },
+     {
+      "id": 19,
+      "token": "4",
+      "bytes": [
+       52
+      ],
+      "logprob": -3.8356122970581055
+     },
+     {
+      "id": 40,
+      "token": "I",
+      "bytes": [
+       73
+      ],
+      "logprob": -6.403897285461426
+     },
+     {
+      "id": 90700,
+      "token": "Thinking",
+      "bytes": [
+       84,
+       104,
+       105,
+       110,
+       107,
+       105,
+       110,
+       103
+      ],
+      "logprob": -6.917098045349121
+     }
+    ]
+   }
+  },
+  "cached_snapshot_restore": {
+   "timings": {
+    "cache_n": 20053,
+    "prompt_n": 41,
+    "prompt_ms": 227.25,
+    "prompt_per_token_ms": 5.5426829268292686,
+    "prompt_per_second": 180.41804180418043,
+    "predicted_n": 24,
+    "predicted_ms": 588.903,
+    "predicted_per_token_ms": 25.604478260869566,
+    "predicted_per_second": 39.05566791135382
+   },
+   "first_token": {
+    "id": 760,
+    "token": "The",
+    "bytes": [
+     84,
+     104,
+     101
+    ],
+    "logprob": -0.354066401720047,
+    "top_logprobs": [
+     {
+      "id": 760,
+      "token": "The",
+      "bytes": [
+       84,
+       104,
+       101
+      ],
+      "logprob": -0.354066401720047
+     },
+     {
+      "id": 248069,
+      "token": "",
+      "bytes": [],
+      "logprob": -1.3306385278701782
+     },
+     {
+      "id": 19,
+      "token": "4",
+      "bytes": [
+       52
+      ],
+      "logprob": -3.696610927581787
+     },
+     {
+      "id": 332,
+      "token": "**",
+      "bytes": [
+       42,
+       42
+      ],
+      "logprob": -6.159295558929443
+     },
+     {
+      "id": 40,
+      "token": "I",
+      "bytes": [
+       73
+      ],
+      "logprob": -6.559686183929443
+     }
+    ]
+   }
+  },
+  "same_first_token": true,
+  "logprob_delta": -0.12257234752178192
+ },
+ "chat_20k_safe_fallback": {
+  "config": "B_ordinary_v4 (BEL_RECR_SNAP_EVERY=0)",
+  "fresh": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 20094,
+    "prompt_ms": 21744.321,
+    "prompt_per_token_ms": 1.0821300388175574,
+    "prompt_per_second": 924.1033555382115,
+    "predicted_n": 24,
+    "predicted_ms": 603.36,
+    "predicted_per_token_ms": 26.23304347826087,
+    "predicted_per_second": 38.119862105542296
+   },
+   "first_token": {
+    "id": 760,
+    "token": "The",
+    "bytes": [
+     84,
+     104,
+     101
+    ],
+    "logprob": -0.23149405419826508,
+    "top_logprobs": [
+     {
+      "id": 760,
+      "token": "The",
+      "bytes": [
+       84,
+       104,
+       101
+      ],
+      "logprob": -0.23149405419826508
+     },
+     {
+      "id": 248069,
+      "token": "",
+      "bytes": [],
+      "logprob": -1.7258597612380981
+     },
+     {
+      "id": 19,
+      "token": "4",
+      "bytes": [
+       52
+      ],
+      "logprob": -3.8356122970581055
+     },
+     {
+      "id": 40,
+      "token": "I",
+      "bytes": [
+       73
+      ],
+      "logprob": -6.403897285461426
+     },
+     {
+      "id": 90700,
+      "token": "Thinking",
+      "bytes": [
+       84,
+       104,
+       105,
+       110,
+       107,
+       105,
+       110,
+       103
+      ],
+      "logprob": -6.917098045349121
+     }
+    ]
+   }
+  },
+  "cached_fallback": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 20094,
+    "prompt_ms": 21441.007,
+    "prompt_per_token_ms": 1.0670352841644273,
+    "prompt_per_second": 937.1761316994113,
+    "predicted_n": 24,
+    "predicted_ms": 558.842,
+    "predicted_per_token_ms": 24.297478260869564,
+    "predicted_per_second": 41.15653440507335
+   },
+   "first_token": {
+    "id": 760,
+    "token": "The",
+    "bytes": [
+     84,
+     104,
+     101
+    ],
+    "logprob": -0.23149405419826508,
+    "top_logprobs": [
+     {
+      "id": 760,
+      "token": "The",
+      "bytes": [
+       84,
+       104,
+       101
+      ],
+      "logprob": -0.23149405419826508
+     },
+     {
+      "id": 248069,
+      "token": "",
+      "bytes": [],
+      "logprob": -1.7258597612380981
+     },
+     {
+      "id": 19,
+      "token": "4",
+      "bytes": [
+       52
+      ],
+      "logprob": -3.8356122970581055
+     },
+     {
+      "id": 40,
+      "token": "I",
+      "bytes": [
+       73
+      ],
+      "logprob": -6.403897285461426
+     },
+     {
+      "id": 90700,
+      "token": "Thinking",
+      "bytes": [
+       84,
+       104,
+       105,
+       110,
+       107,
+       105,
+       110,
+       103
+      ],
+      "logprob": -6.917098045349121
+     }
+    ]
+   }
+  },
+  "fallback_equals_fresh": true
+ },
+ "aligned_control_p1_p2": {
+  "description": "Original 20,053-token P1/P2 pair where restore snapshot at 16398 lies on fresh ubatch grid (14+256k): bit-identical logprobs fresh vs replay",
+  "source": "replay_logprobs_p1p2.json",
+  "fresh_first_logprob": -0.07643179595470428,
+  "replay_first_logprob": -0.07643179595470428,
+  "identical": true
+ }
+}

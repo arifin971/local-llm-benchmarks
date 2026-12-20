@@ -1,0 +1,25 @@
+{
+ "engine": "Betelgeuse 0.10.1-dev source build commit 14e996ab6dde304e9228ff833fc5872c849b9687",
+ "build": "MSVC 14.44 + CUDA 13.2 (sm_86), isolated source patches documented in R8 report",
+ "patches": [
+  "src/lightning-indexer.cu: #include <cstring>; CUB_VERSION gate == 300304 -> >= 200000",
+  "src/llama-moe-cache.cpp: POSIX BEL_EXPERT_FILE_PREAD block guarded with #ifndef _WIN32",
+  "tools/nvml/nvml.h: nvmlDevice_t pointer typedef shim",
+  "PR #31 SM89/CUDA12 device patches NOT applied"
+ ],
+ "binary_sha256": {
+  "model/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-IQ4_XS.gguf": "0B0380138AFC7B992D0B6B1BE3063D05E8F17A9A126689E6549C0F0D2A71816F",
+  "model/Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf": "419B93856E79A6F2338160D98D3B6B75042C57786AF92C3010405B7B808DC4B4",
+  "model/Qwen4-35B-A3B-DFlash2-MXFP4.gguf": "98F618F2A6A0483F091BF52C821AF20CECCA4F6077B85152C9FC5141F96DFF68",
+  "binary/bel-server.exe": "5F2067A97DFBD4FABD96B9A181D945EDDC34181F6D05AA248563166B2954F164",
+  "binary/llama-server-impl.dll": "967E022F8A1FE6C8439DA3529BC0105EDE1404551D0786D127DE3F83B345C145",
+  "binary/llama-common.dll": "3BC1D20AA35F8FE0811AC07F43907C8F9565AEEF97EECD289994866300BCD822",
+  "binary/llama.dll": "322F097E9C416F6E78B67CEEE36C82282B4B28D2E9A235B3B9D1FC869CF5555C",
+  "binary/ggml-cuda.dll": "2FC83E9627F97A0A8B1059387F00AACDC9CB591599E6C4F15AC3D46972024FE0",
+  "binary/ggml-cpu.dll": "DA6B25BCA4159C3BDFCBBA8FDFE2E4A75CA2867C248ED4869560FE969F75342B",
+  "binary/ggml.dll": "B071769F2989FCFEDD004F0EE0C964FFA98B173D003F2AE4281FA18FFBD305FC"
+ },
+ "qsa_selector_test": "PASS qsa_selector checked_rows=8680 mismatched_rows=0",
+ "moe_cache_floor_test": "PASS all invariants passed",
+ "vmm_bank_gate": "Fable IQ4_XS has 5 Q5_K ffn_down_exps layers [0..4] and 36 IQ4_XS layers; fixed 40-layer uniform IQ4_XS/IQ4_XS/Q4_K 4160 MiB bank layout rejected; standard MoE cache/H2D used"
+}

@@ -1,0 +1,391 @@
+{
+ "p1_tokens": 120,
+ "note": "fresh P2 vs cached replay from recurrent snapshot at 120 (prompt-end snapshot of P1, ubatch=256, misaligned grid)",
+ "results": [
+  {
+   "i": 0,
+   "tail": "\nChoose H or T. Answer with one letter:",
+   "fresh_top": {
+    "id": 198,
+    "token": "\n",
+    "bytes": [
+     10
+    ],
+    "logprob": -0.9440807700157166
+   },
+   "fresh_top2": {
+    "id": 462,
+    "token": " H",
+    "bytes": [
+     32,
+     72
+    ],
+    "logprob": -1.2624629735946655
+   },
+   "replay_top": {
+    "id": 198,
+    "token": "\n",
+    "bytes": [
+     10
+    ],
+    "logprob": -1.1079819202423096
+   },
+   "replay_top2": {
+    "id": 462,
+    "token": " H",
+    "bytes": [
+     32,
+     72
+    ],
+    "logprob": -1.1331360340118408
+   },
+   "gap": 0.3184,
+   "same": true,
+   "flip": false,
+   "fresh_cache_n": 0,
+   "replay_cache_n": 120,
+   "replay_prompt_n": 11
+  },
+  {
+   "i": 1,
+   "tail": "\nFlip a coin. The result is",
+   "fresh_top": {
+    "id": 14208,
+    "token": " heads",
+    "bytes": [
+     32,
+     104,
+     101,
+     97,
+     100,
+     115
+    ],
+    "logprob": -2.17602276802063
+   },
+   "fresh_top2": {
+    "id": 220,
+    "token": " ",
+    "bytes": [
+     32
+    ],
+    "logprob": -2.424954652786255
+   },
+   "replay_top": {
+    "id": 14208,
+    "token": " heads",
+    "bytes": [
+     32,
+     104,
+     101,
+     97,
+     100,
+     115
+    ],
+    "logprob": -1.6017696857452393
+   },
+   "replay_top2": {
+    "id": 220,
+    "token": " ",
+    "bytes": [
+     32
+    ],
+    "logprob": -2.672034740447998
+   },
+   "gap": 0.2489,
+   "same": true,
+   "flip": false,
+   "fresh_cache_n": 0,
+   "replay_cache_n": 120,
+   "replay_prompt_n": 8
+  },
+  {
+   "i": 2,
+   "tail": "\nA or B? Answer:",
+   "fresh_top": {
+    "id": 357,
+    "token": " A",
+    "bytes": [
+     32,
+     65
+    ],
+    "logprob": -1.2365789413452148
+   },
+   "fresh_top2": {
+    "id": 417,
+    "token": " B",
+    "bytes": [
+     32,
+     66
+    ],
+    "logprob": -1.5074185132980347
+   },
+   "replay_top": {
+    "id": 357,
+    "token": " A",
+    "bytes": [
+     32,
+     65
+    ],
+    "logprob": -0.9913316369056702
+   },
+   "replay_top2": {
+    "id": 417,
+    "token": " B",
+    "bytes": [
+     32,
+     66
+    ],
+    "logprob": -1.4610848426818848
+   },
+   "gap": 0.2708,
+   "same": true,
+   "flip": false,
+   "fresh_cache_n": 0,
+   "replay_cache_n": 120,
+   "replay_prompt_n": 7
+  },
+  {
+   "i": 3,
+   "tail": "\nPick one of the two options: X or Y. Output only the letter:",
+   "fresh_top": {
+    "id": 1543,
+    "token": " X",
+    "bytes": [
+     32,
+     88
+    ],
+    "logprob": -0.9441390037536621
+   },
+   "fresh_top2": {
+    "id": 198,
+    "token": "\n",
+    "bytes": [
+     10
+    ],
+    "logprob": -0.9998793005943298
+   },
+   "replay_top": {
+    "id": 1543,
+    "token": " X",
+    "bytes": [
+     32,
+     88
+    ],
+    "logprob": -0.6939056515693665
+   },
+   "replay_top2": {
+    "id": 198,
+    "token": "\n",
+    "bytes": [
+     10
+    ],
+    "logprob": -1.4273918867111206
+   },
+   "gap": 0.0557,
+   "same": true,
+   "flip": false,
+   "fresh_cache_n": 0,
+   "replay_cache_n": 120,
+   "replay_prompt_n": 17
+  },
+  {
+   "i": 4,
+   "tail": "\nOutput a random single digit from 0 to 9:",
+   "fresh_top": {
+    "id": 198,
+    "token": "\n",
+    "bytes": [
+     10
+    ],
+    "logprob": -0.5668805241584778
+   },
+   "fresh_top2": {
+    "id": 220,
+    "token": " ",
+    "bytes": [
+     32
+    ],
+    "logprob": -1.6482290029525757
+   },
+   "replay_top": {
+    "id": 198,
+    "token": "\n",
+    "bytes": [
+     10
+    ],
+    "logprob": -0.8989359140396118
+   },
+   "replay_top2": {
+    "id": 220,
+    "token": " ",
+    "bytes": [
+     32
+    ],
+    "logprob": -1.1372497081756592
+   },
+   "gap": 1.0813,
+   "same": true,
+   "flip": false,
+   "fresh_cache_n": 0,
+   "replay_cache_n": 120,
+   "replay_prompt_n": 13
+  },
+  {
+   "i": 5,
+   "tail": "\nThe coin landed on",
+   "fresh_top": {
+    "id": 14208,
+    "token": " heads",
+    "bytes": [
+     32,
+     104,
+     101,
+     97,
+     100,
+     115
+    ],
+    "logprob": -0.4680325984954834
+   },
+   "fresh_top2": {
+    "id": 61368,
+    "token": " tails",
+    "bytes": [
+     32,
+     116,
+     97,
+     105,
+     108,
+     115
+    ],
+    "logprob": -2.2942655086517334
+   },
+   "replay_top": {
+    "id": 14208,
+    "token": " heads",
+    "bytes": [
+     32,
+     104,
+     101,
+     97,
+     100,
+     115
+    ],
+    "logprob": -0.7766960263252258
+   },
+   "replay_top2": {
+    "id": 279,
+    "token": " the",
+    "bytes": [
+     32,
+     116,
+     104,
+     101
+    ],
+    "logprob": -2.1634223461151123
+   },
+   "gap": 1.8262,
+   "same": true,
+   "flip": false,
+   "fresh_cache_n": 0,
+   "replay_cache_n": 120,
+   "replay_prompt_n": 5
+  },
+  {
+   "i": 6,
+   "tail": "\nDecide randomly: yes or no? Answer:",
+   "fresh_top": {
+    "id": 9542,
+    "token": " yes",
+    "bytes": [
+     32,
+     121,
+     101,
+     115
+    ],
+    "logprob": -0.577553927898407
+   },
+   "fresh_top2": {
+    "id": 874,
+    "token": " no",
+    "bytes": [
+     32,
+     110,
+     111
+    ],
+    "logprob": -1.845570683479309
+   },
+   "replay_top": {
+    "id": 9542,
+    "token": " yes",
+    "bytes": [
+     32,
+     121,
+     101,
+     115
+    ],
+    "logprob": -0.4028935432434082
+   },
+   "replay_top2": {
+    "id": 874,
+    "token": " no",
+    "bytes": [
+     32,
+     110,
+     111
+    ],
+    "logprob": -1.574791431427002
+   },
+   "gap": 1.268,
+   "same": true,
+   "flip": false,
+   "fresh_cache_n": 0,
+   "replay_cache_n": 120,
+   "replay_prompt_n": 11
+  },
+  {
+   "i": 7,
+   "tail": "\nWhich letter comes next in this random choice, A or B?\nAnswer:",
+   "fresh_top": {
+    "id": 357,
+    "token": " A",
+    "bytes": [
+     32,
+     65
+    ],
+    "logprob": -0.8052318692207336
+   },
+   "fresh_top2": {
+    "id": 417,
+    "token": " B",
+    "bytes": [
+     32,
+     66
+    ],
+    "logprob": -1.657603144645691
+   },
+   "replay_top": {
+    "id": 198,
+    "token": "\n",
+    "bytes": [
+     10
+    ],
+    "logprob": -1.085828185081482
+   },
+   "replay_top2": {
+    "id": 357,
+    "token": " A",
+    "bytes": [
+     32,
+     65
+    ],
+    "logprob": -1.0924370288848877
+   },
+   "gap": 0.8524,
+   "same": false,
+   "flip": true,
+   "fresh_cache_n": 0,
+   "replay_cache_n": 120,
+   "replay_prompt_n": 17
+  }
+ ]
+}

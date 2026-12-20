@@ -1,0 +1,39 @@
+diff --git a/ggml/src/ggml-cuda/lightning-indexer.cu b/ggml/src/ggml-cuda/lightning-indexer.cu
+index 69a5166..c4d91f5 100644
+--- a/ggml/src/ggml-cuda/lightning-indexer.cu
++++ b/ggml/src/ggml-cuda/lightning-indexer.cu
+@@ -4,11 +4,13 @@
+ #include "convert.cuh"
+ #include "mma.cuh"
+ #include "top-k.cuh"
++#include <cstring>
+ 
+ #if defined(GGML_CUDA_USE_CUB) && !defined(GGML_USE_MUSA)
+ #include <cub/version.cuh>
+ // Retain the tested legacy threshold-tie contract; newer DeviceTopK dispatch is not qualified.
+-#if CUB_VERSION == 300304
++// R8 isolated SM86 fix: CUDA 13.2 ships CUB 3.2.0 (300200); allow the CUB 2.x/3.x BlockRadixSort path.
++#if CUB_VERSION >= 200000
+ #define GGML_CUDA_QSA_SELECTOR
+ #include <cub/block/block_radix_sort.cuh>
+ #endif
+diff --git a/src/llama-moe-cache.cpp b/src/llama-moe-cache.cpp
+index fa9bc74..80643d0 100644
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -1505,6 +1505,7 @@ struct llama_moe_cache::impl {
+                 sel_back.stage_ev[s] = ev;
+             }
+ #endif
++#ifndef _WIN32
+             if (const char * pe = std::getenv("BEL_EXPERT_FILE_PREAD"); pe && *pe && std::strcmp(pe, "0") != 0) {
+                 const char * gpath = std::getenv("BEL_EXPERT_GGUF_PATH");
+                 bool ok = false;
+@@ -1574,6 +1575,7 @@ struct llama_moe_cache::impl {
+                     sel_back.pread_close();
+                 }
+             }
++#endif // !_WIN32
+ 
+             if (backing_mode == cold_backing_mode::TIER1) {
+                 const size_t cap_slots = std::min<size_t>(total_cold, (size_t) ((backing_pin_mib*1048576ULL)/sel_back.expert_bytes));

@@ -1,0 +1,58 @@
+{
+ "file": "Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-IQ4_XS.gguf",
+ "layers_with_experts": 41,
+ "layouts": {
+  "('IQ4_XS', 'IQ4_XS', 'Q5_K')": {
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "count": 5
+  },
+  "('IQ4_XS', 'IQ4_XS', 'IQ4_XS')": {
+   "layers": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "count": 36
+  }
+ },
+ "gate": "Betelgeuse v0.10.1 fixed_layout requires 4 groups x 10 layers all IQ4_XS/IQ4_XS/Q4_K with host_bytes=4160 MiB per group; Fable mixed Q5_K layers violate this gate, so VMM unified expert addressing + permanent/dynamic banks cannot be enabled for Fable without modifying bank/layout sizing."
+}

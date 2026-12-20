@@ -1,0 +1,140 @@
+{
+ "description": "Fresh chat turn 2 vs cached recurrent snapshot restore at prompt-end snapshot 20053 (replay 15 tokens)",
+ "p1_prompt_tokens": 20053,
+ "fresh_turn2_timings": {
+  "cache_n": 0,
+  "prompt_n": 20094,
+  "prompt_ms": 21408.328,
+  "prompt_per_token_ms": 1.0654089778043199,
+  "prompt_per_second": 938.6066954878494,
+  "predicted_n": 24,
+  "predicted_ms": 597.129,
+  "predicted_per_token_ms": 25.96213043478261,
+  "predicted_per_second": 38.517640241890774
+ },
+ "cached_replay_timings": {
+  "cache_n": 20053,
+  "prompt_n": 41,
+  "prompt_ms": 227.25,
+  "prompt_per_token_ms": 5.5426829268292686,
+  "prompt_per_second": 180.41804180418043,
+  "predicted_n": 24,
+  "predicted_ms": 588.903,
+  "predicted_per_token_ms": 25.604478260869566,
+  "predicted_per_second": 39.05566791135382
+ },
+ "fresh_first_token": {
+  "id": 760,
+  "token": "The",
+  "bytes": [
+   84,
+   104,
+   101
+  ],
+  "logprob": -0.23149405419826508,
+  "top_logprobs": [
+   {
+    "id": 760,
+    "token": "The",
+    "bytes": [
+     84,
+     104,
+     101
+    ],
+    "logprob": -0.23149405419826508
+   },
+   {
+    "id": 248069,
+    "token": "",
+    "bytes": [],
+    "logprob": -1.7258597612380981
+   },
+   {
+    "id": 19,
+    "token": "4",
+    "bytes": [
+     52
+    ],
+    "logprob": -3.8356122970581055
+   },
+   {
+    "id": 40,
+    "token": "I",
+    "bytes": [
+     73
+    ],
+    "logprob": -6.403897285461426
+   },
+   {
+    "id": 90700,
+    "token": "Thinking",
+    "bytes": [
+     84,
+     104,
+     105,
+     110,
+     107,
+     105,
+     110,
+     103
+    ],
+    "logprob": -6.917098045349121
+   }
+  ]
+ },
+ "cached_replay_first_token": {
+  "id": 760,
+  "token": "The",
+  "bytes": [
+   84,
+   104,
+   101
+  ],
+  "logprob": -0.354066401720047,
+  "top_logprobs": [
+   {
+    "id": 760,
+    "token": "The",
+    "bytes": [
+     84,
+     104,
+     101
+    ],
+    "logprob": -0.354066401720047
+   },
+   {
+    "id": 248069,
+    "token": "",
+    "bytes": [],
+    "logprob": -1.3306385278701782
+   },
+   {
+    "id": 19,
+    "token": "4",
+    "bytes": [
+     52
+    ],
+    "logprob": -3.696610927581787
+   },
+   {
+    "id": 332,
+    "token": "**",
+    "bytes": [
+     42,
+     42
+    ],
+    "logprob": -6.159295558929443
+   },
+   {
+    "id": 40,
+    "token": "I",
+    "bytes": [
+     73
+    ],
+    "logprob": -6.559686183929443
+   }
+  ]
+ },
+ "fresh_reasoning_head": "The user is asking me to repeat the code, which is 4321.",
+ "cached_replay_reasoning_head": "The user is asking me to repeat the code, which is 4321."
+}

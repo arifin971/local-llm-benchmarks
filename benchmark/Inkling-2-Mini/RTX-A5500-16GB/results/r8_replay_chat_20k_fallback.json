@@ -1,0 +1,197 @@
+{
+ "description": "Same 20K chat pair with BEL_RECR_SNAP_EVERY=0 (B config): partial state rejected, full prompt reprocessed, logits identical to fresh",
+ "fresh_timings": {
+  "cache_n": 0,
+  "prompt_n": 20094,
+  "prompt_ms": 21744.321,
+  "prompt_per_token_ms": 1.0821300388175574,
+  "prompt_per_second": 924.1033555382115,
+  "predicted_n": 24,
+  "predicted_ms": 603.36,
+  "predicted_per_token_ms": 26.23304347826087,
+  "predicted_per_second": 38.119862105542296
+ },
+ "fallback_timings": {
+  "cache_n": 0,
+  "prompt_n": 20094,
+  "prompt_ms": 21441.007,
+  "prompt_per_token_ms": 1.0670352841644273,
+  "prompt_per_second": 937.1761316994113,
+  "predicted_n": 24,
+  "predicted_ms": 558.842,
+  "predicted_per_token_ms": 24.297478260869564,
+  "predicted_per_second": 41.15653440507335
+ },
+ "fresh_first_token": {
+  "id": 760,
+  "token": "The",
+  "bytes": [
+   84,
+   104,
+   101
+  ],
+  "logprob": -0.23149405419826508,
+  "top_logprobs": [
+   {
+    "id": 760,
+    "token": "The",
+    "bytes": [
+     84,
+     104,
+     101
+    ],
+    "logprob": -0.23149405419826508
+   },
+   {
+    "id": 248069,
+    "token": "",
+    "bytes": [],
+    "logprob": -1.7258597612380981
+   },
+   {
+    "id": 19,
+    "token": "4",
+    "bytes": [
+     52
+    ],
+    "logprob": -3.8356122970581055
+   },
+   {
+    "id": 40,
+    "token": "I",
+    "bytes": [
+     73
+    ],
+    "logprob": -6.403897285461426
+   },
+   {
+    "id": 90700,
+    "token": "Thinking",
+    "bytes": [
+     84,
+     104,
+     105,
+     110,
+     107,
+     105,
+     110,
+     103
+    ],
+    "logprob": -6.917098045349121
+   }
+  ]
+ },
+ "fallback_first_token": {
+  "id": 760,
+  "token": "The",
+  "bytes": [
+   84,
+   104,
+   101
+  ],
+  "logprob": -0.23149405419826508,
+  "top_logprobs": [
+   {
+    "id": 760,
+    "token": "The",
+    "bytes": [
+     84,
+     104,
+     101
+    ],
+    "logprob": -0.23149405419826508
+   },
+   {
+    "id": 248069,
+    "token": "",
+    "bytes": [],
+    "logprob": -1.7258597612380981
+   },
+   {
+    "id": 19,
+    "token": "4",
+    "bytes": [
+     52
+    ],
+    "logprob": -3.8356122970581055
+   },
+   {
+    "id": 40,
+    "token": "I",
+    "bytes": [
+     73
+    ],
+    "logprob": -6.403897285461426
+   },
+   {
+    "id": 90700,
+    "token": "Thinking",
+    "bytes": [
+     84,
+     104,
+     105,
+     110,
+     107,
+     105,
+     110,
+     103
+    ],
+    "logprob": -6.917098045349121
+   }
+  ]
+ },
+ "fallback_equals_fresh": true,
+ "snapshot_on_replay_first_token_for_comparison": {
+  "id": 760,
+  "token": "The",
+  "bytes": [
+   84,
+   104,
+   101
+  ],
+  "logprob": -0.354066401720047,
+  "top_logprobs": [
+   {
+    "id": 760,
+    "token": "The",
+    "bytes": [
+     84,
+     104,
+     101
+    ],
+    "logprob": -0.354066401720047
+   },
+   {
+    "id": 248069,
+    "token": "",
+    "bytes": [],
+    "logprob": -1.3306385278701782
+   },
+   {
+    "id": 19,
+    "token": "4",
+    "bytes": [
+     52
+    ],
+    "logprob": -3.696610927581787
+   },
+   {
+    "id": 332,
+    "token": "**",
+    "bytes": [
+     42,
+     42
+    ],
+    "logprob": -6.159295558929443
+   },
+   {
+    "id": 40,
+    "token": "I",
+    "bytes": [
+     73
+    ],
+    "logprob": -6.559686183929443
+   }
+  ]
+ }
+}

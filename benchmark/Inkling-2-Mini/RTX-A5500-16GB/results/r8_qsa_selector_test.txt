@@ -1,0 +1,3 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16383 MiB):
+  Device 0: NVIDIA RTX A5500 Laptop GPU, compute capability 8.6, VMM: yes, VRAM: 16383 MiB
+qsa_selector checked_rows=8680 mismatched_rows=0

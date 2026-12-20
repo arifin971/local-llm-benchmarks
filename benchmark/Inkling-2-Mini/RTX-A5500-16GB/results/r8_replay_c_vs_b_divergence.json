@@ -1,0 +1,35 @@
+{
+ "description": "Greedy outputs of C batched DFlash2 vs B ordinary decode on matched screen prompts (same template, temp 0, effort xhigh). Divergence indicates the verify/replay path does not reproduce ordinary greedy numerics token-for-token.",
+ "tasks": {
+  "C8": {
+   "reasoning_len_B": 6923,
+   "reasoning_len_C": 4852,
+   "reasoning_equal": false,
+   "reasoning_first_diff_char": 35,
+   "answer_len_B": 3194,
+   "answer_len_C": 1696,
+   "answer_equal": false,
+   "answer_first_diff_char": 13
+  },
+  "SY8": {
+   "reasoning_len_B": 610,
+   "reasoning_len_C": 822,
+   "reasoning_equal": false,
+   "reasoning_first_diff_char": 216,
+   "answer_len_B": 25,
+   "answer_len_C": 25,
+   "answer_equal": true,
+   "answer_first_diff_char": null
+  },
+  "SQ8": {
+   "reasoning_len_B": 1009,
+   "reasoning_len_C": 1751,
+   "reasoning_equal": false,
+   "reasoning_first_diff_char": 4,
+   "answer_len_B": 208,
+   "answer_len_C": 208,
+   "answer_equal": true,
+   "answer_first_diff_char": null
+  }
+ }
+}

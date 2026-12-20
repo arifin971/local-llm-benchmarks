@@ -1,0 +1,216 @@
+{
+ "collected_at": "2026-12-20T18:48:23",
+ "health": {
+  "http": 200,
+  "body": {
+   "status": "ok",
+   "loaded": true,
+   "max_context": 237568,
+   "model": "inkling-2-mini-iq3s-200k",
+   "identity_verified": true,
+   "upstream": {
+    "n_ctx": 237568,
+    "model_path": "Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+    "alias": "inkling-2-mini-iq3s-200k",
+    "ids": [
+     "inkling-2-mini-iq3s-200k"
+    ]
+   }
+  },
+  "wait_s": 0.1
+ },
+ "verify_stdout_tail": [
+  "PASS health_loaded  {'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', ",
+  "PASS health_identity  {'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', ",
+  "PASS health_context  237568",
+  "PASS models_alias  ['inkling-2-mini-iq3s-200k']",
+  "PASS props_n_ctx  237568",
+  "PASS chat_plain  READY",
+  "PASS sse_incremental  deltas=44 first=[0.697] last=[0.912]",
+  "PASS tool_call  [{'id': 'call_4b9ccd404bc54300876543c1', 'type': 'function', 'function': {'name': 'u71_service_restart', 'arguments': '{\"service\": \"ingest-api\"}'}}]",
+  "PASS tool_result_continuation  code=200 'The ingest-api service has been restarted successfully.'",
+  "PASS legacy_name_accepted  code=200 served='inkling-2-mini-iq3s-200k'",
+  "{\"passed\": 10, \"total\": 10, \"overall\": \"PASS\"}"
+ ],
+ "verify_rc": 0,
+ "verify": {
+  "label": "r8_restore",
+  "port": 8080,
+  "passed": 10,
+  "total": 10,
+  "overall": "PASS",
+  "results": [
+   {
+    "name": "health_loaded",
+    "ok": true,
+    "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+   },
+   {
+    "name": "health_identity",
+    "ok": true,
+    "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+   },
+   {
+    "name": "health_context",
+    "ok": true,
+    "detail": "237568"
+   },
+   {
+    "name": "models_alias",
+    "ok": true,
+    "detail": "['inkling-2-mini-iq3s-200k']"
+   },
+   {
+    "name": "props_n_ctx",
+    "ok": true,
+    "detail": "237568"
+   },
+   {
+    "name": "chat_plain",
+    "ok": true,
+    "detail": "READY"
+   },
+   {
+    "name": "sse_incremental",
+    "ok": true,
+    "detail": "deltas=44 first=[0.697] last=[0.912]"
+   },
+   {
+    "name": "tool_call",
+    "ok": true,
+    "detail": "[{'id': 'call_4b9ccd404bc54300876543c1', 'type': 'function', 'function': {'name': 'u71_service_restart', 'arguments': '{\"service\": \"ingest-api\"}'}}]"
+   },
+   {
+    "name": "tool_result_continuation",
+    "ok": true,
+    "detail": "code=200 'The ingest-api service has been restarted successfully.'"
+   },
+   {
+    "name": "legacy_name_accepted",
+    "ok": true,
+    "detail": "code=200 served='inkling-2-mini-iq3s-200k'"
+   }
+  ]
+ },
+ "soak_samples": [
+  {
+   "at": "2026-12-20T18:48:28+0400",
+   "healthy": true,
+   "health_code": 200,
+   "model": "inkling-2-mini-iq3s-200k",
+   "max_context": 237568,
+   "chat_ok": true,
+   "chat_code": 200,
+   "avail_gib": 41.7,
+   "vram_mib": 12931,
+   "temp_c": 67,
+   "util_pct": 99
+  },
+  {
+   "at": "2026-12-20T18:48:38+0400",
+   "healthy": true,
+   "health_code": 200,
+   "model": "inkling-2-mini-iq3s-200k",
+   "max_context": 237568,
+   "chat_ok": true,
+   "chat_code": 200,
+   "avail_gib": 41.76,
+   "vram_mib": 12931,
+   "temp_c": 63,
+   "util_pct": 99
+  }
+ ],
+ "router": {
+  "http": 200,
+  "body": {
+   "status": "ok",
+   "version": "fusion-v10.3-inkling-tokenrouter",
+   "keys": 10,
+   "qwen_ready": false,
+   "inkling_ready": true,
+   "tokenrouter_keys": 4,
+   "tokenrouter_chain": [
+    "z-ai/glm-5.3-flash-free",
+    "deepseek/deepseek-v4.1-flash-1214-free",
+    "deepseek/deepseek-v4.1-flash-1017-free"
+   ],
+   "chain": [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "recursive/flint-v1.1:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "liquid/lfm-3-1.7b:free",
+    "openrouter/free"
+   ],
+   "cooldowns_s": {}
+  }
+ },
+ "preserved_files": {
+  "pack_sha256": {
+   "path": "<R8>\\models\\A_IQ3S\\Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+   "sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+   "expected": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+   "unchanged": true
+  },
+  "prod_config_sha256": {
+   "path": "<R8>\\prod\\basalt_config_prod.json",
+   "sha256": "50AF00ED82BAA665356C566D8432693860A72AC137FB4757FEF396045FD52B98",
+   "expected": "50AF00ED82BAA665356C566D8432693860A72AC137FB4757FEF396045FD52B98",
+   "unchanged": true
+  },
+  "launcher_sha256": {
+   "path": "<LAB>\\U71_FUSION_V10\\fusion_launcher.py",
+   "sha256": "AB7B5AE3D8744CF765D0A0CFCC736935A24DDA872AD8DC10C436EBAF89C718AC",
+   "expected": "AB7B5AE3D8744CF765D0A0CFCC736935A24DDA872AD8DC10C436EBAF89C718AC",
+   "unchanged": true
+  },
+  "rollback_sha256": {
+   "path": "<R8>\\prod\\Rollback-To-Qwen.ps1",
+   "sha256": "2A4B9F4C5D6394C5876281AF9F8A48B7A197D8B2B1B0894DC2ECDEDEC6BAA679",
+   "expected": "2A4B9F4C5D6394C5876281AF9F8A48B7A197D8B2B1B0894DC2ECDEDEC6BAA679",
+   "unchanged": true
+  }
+ },
+ "pack_unchanged": true,
+ "timestamp_local": "2026-12-20T18:49:10",
+ "scheduled_tasks_raw": "[{\"TaskPath\":\"\\\\\",\"TaskName\":\"U71 OpenRouter Free Model Refresh\",\"State\":3},{\"TaskPath\":\"\\\\\",\"TaskName\":\"U71_BridgeMonitor\",\"State\":3},{\"TaskPath\":\"\\\\\",\"TaskName\":\"U71_GitBridge\",\"State\":3},{\"TaskPath\":\"\\\\\",\"TaskName\":\"U71_LAYA_FACTORY_RUNNER\",\"State\":3},{\"TaskPath\":\"\\\\\",\"TaskName\":\"U71_Qwen256K_Owner\",\"State\":3},{\"TaskPath\":\"\\\\\",\"TaskName\":\"U71_R8_RestoreWatchdog\",\"State\":3},{\"TaskPath\":\"\\\\\",\"TaskName\":\"U71_WindowGuard\",\"State\":4},{\"TaskPath\":\"\\\\U71\\\\\",\"TaskName\":\"U71_Bridge_Listener_Watchdog\",\"State\":1},{\"TaskPath\":\"\\\\U71\\\\\",\"TaskName\":\"U71_Inkling_Owner\",\"State\":3},{\"TaskPath\":\"\\\\U71\\\\\",\"TaskName\":\"U71_Inkling_Soak\",\"State\":3},{\"TaskPath\":\"\\\\U71\\\\\",\"TaskName\":\"U71_Qwen_Owner_System\",\"State\":3},{\"TaskPath\":\"\\\\U71\\\\\",\"TaskName\":\"U71_Qwen_Stop_System\",\"State\":3}]",
+ "listeners_raw": "[{\"LocalPort\":8080,\"OwningProcess\":18764},{\"LocalPort\":18090,\"OwningProcess\":21080},{\"LocalPort\":18790,\"OwningProcess\":28256}]",
+ "candidate_or_prod_engine_procs_raw": "[{\"Id\":29560,\"ProcessName\":\"basalt\",\"Path\":\"D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r6\\\\basalt\\\\basalt-v0.7.2-ampere.1-windows-x64\\\\bin\\\\basalt.exe\"},{\"Id\":38680,\"ProcessName\":\"basalt\",\"Path\":\"D:\\\\AI_MODEL_LAB\\\\DELL_NEXTGEN_SLM_R4_20261217\\\\work\\\\r6\\\\basalt\\\\basalt-v0.7.2-ampere.1-windows-x64\\\\bin\\\\basalt.exe\"}]",
+ "lease": {
+  "error": "JSONDecodeError('Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)')"
+ },
+ "watchdog_log_tail": [
+  "2026-12-20T18:44:02.6972270+04:00 LEASE_EXPIRED restoring production",
+  "2026-12-20T18:44:06.3666085+04:00 triggered \\U71\\U71_Inkling_Owner"
+ ],
+ "watchdog_expiry_verified": {
+  "lease_armed_for": "1 minute while production already healthy (idempotent ensure)",
+  "watchdog_trigger_log": [
+   "2026-12-20T18:44:02.6972270+04:00 LEASE_EXPIRED restoring production",
+   "2026-12-20T18:44:06.3666085+04:00 triggered \\U71\\U71_Inkling_Owner"
+  ],
+  "watchdog_task_last_result": 0,
+  "restored_by_watchdog_flag": true,
+  "production_stayed_healthy": true,
+  "note": "Full production restore at 18:41:45 was executed via scheduled task U71_Inkling_Owner after early stop of B full-suite run; watchdog expiry path was then verified on a short lease while production was already up (idempotent ensure, no downtime)."
+ },
+ "cleanup": {
+  "at": "2026-12-20T18:50:31",
+  "lease_disarmed": true,
+  "watchdog_task_unregistered": true,
+  "candidate_bel_server_processes": 0,
+  "listeners_after_cleanup": {
+   "8080": "shim",
+   "18090": "inkling engine",
+   "18790": "router",
+   "18093": null
+  },
+  "scheduled_tasks_after_cleanup": {
+   "U71_Inkling_Owner": "Ready",
+   "U71_Inkling_Soak": "Ready",
+   "U71_Qwen_Owner_System": "Ready",
+   "U71_Qwen_Stop_System": "Ready",
+   "U71_R8_RestoreWatchdog": "absent"
+  }
+ }
+}
