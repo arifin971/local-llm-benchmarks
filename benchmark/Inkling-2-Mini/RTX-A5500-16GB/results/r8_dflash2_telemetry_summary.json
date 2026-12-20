@@ -1,0 +1,23 @@
+{
+ "journal_telemetry_file": "work/r8_dflash2/journal/telemetry.jsonl",
+ "journal_file": "work/r8_dflash2/journal/journal.jsonl",
+ "journal_pid": "2540",
+ "interval_s": 20,
+ "samples": 141,
+ "first_ts": "2026-12-21T00:07:06",
+ "last_ts": "2026-12-21T01:01:05",
+ "production_healthy_samples": 107,
+ "production_unavailable_samples": 34,
+ "production_unavailable_first_ts": "2026-12-21T00:37:24",
+ "production_unavailable_last_ts": "2026-12-21T00:51:46",
+ "router_inkling_ready_samples": 107,
+ "all_samples_outside_maintenance_healthy": true,
+ "gpu_used_mib_min_max": [
+  130,
+  14957
+ ],
+ "gpu_free_mib_min": 1217,
+ "gpu_temp_c_max": 83,
+ "avail_ram_gib_min": 38.54,
+ "note": "Continuous 20 s telemetry from task start through preparation, the bounded maintenance comparison window, and production restore. Production was intentionally stopped only inside the maintenance window; every sample outside that window is production-healthy."
+}

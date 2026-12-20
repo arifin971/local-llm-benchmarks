@@ -1,0 +1,162 @@
+{
+ "started": "2026-12-21T00:25:18",
+ "bench_gate_original": {
+  "unit_rc": 0,
+  "unit_out": "BENCH_GATE_COMPILE_OK\nELIMINATION_RULES_OK 9",
+  "unit_err": "",
+  "integration_rc": 0,
+  "integration_out": "{\n \"exit_zero\": true,\n \"eliminated\": true,\n \"elimination_task_X2\": true,\n \"reasons_has_length\": true,\n \"reasons_has_repetition\": true,\n \"tasks_completed_X1_X2\": true,\n \"X3_skipped\": true,\n \"X2_cached_skipped\": true,\n \"X1_cached_present\": true,\n \"suite_complete_false\": true,\n \"summary_flushed\": true,\n \"gpu_samples_flushed\": true,\n \"mock_calls\": 3\n}\nGATE_INTEGRATION_OK elapsed_s 1.4",
+  "integration_err": ""
+ },
+ "dflash2_gate_rules": {
+  "ok": true,
+  "cases": 18,
+  "failures": []
+ },
+ "dflash2_bench_mock": {
+  "pass": {
+   "checks": {
+    "suite_complete": true,
+    "not_eliminated": true,
+    "cold_2_correct": true,
+    "cached_2": true,
+    "exact_prompt_ok": true,
+    "no_baseline_qualified_false": true,
+    "gpu_samples_flushed": true,
+    "calls_4": true
+   },
+   "summary": {
+    "cold_count": 2,
+    "cached_count": 2,
+    "cold_correct": [
+     "C8=True",
+     "SY8=True"
+    ],
+    "cold_correct_pass": 2,
+    "cold_total_tasks": 2,
+    "cold_engine_median_tok_s": 200.0,
+    "cold_request_median_tok_s": 38265.71,
+    "cold_ttft_median_s": 0.0,
+    "cold_prefill_median_tok_s": null,
+    "cold_completion_median": 100,
+    "cold_draft_accept_median_pct": 60.0,
+    "cold_draft_dl_median": null,
+    "all_prompts_exact_200k": true,
+    "cached_ttft_median_s": 0.0,
+    "cached_request_median_tok_s": 941.02,
+    "cached_cache_n_median": 199970,
+    "cached_prompt_n_new_median": 30,
+    "empty_answer_count": 0,
+    "truncated_length_count": 0,
+    "max_answer_dup_line_share": 0,
+    "max_reasoning_dup_line_share": 0,
+    "task_engine_speed_ratios": [],
+    "task_request_speed_ratios": [],
+    "suite_speed_geomean_engine": null,
+    "suite_speed_geomean_request": null,
+    "computed_on_partial_or_complete_flush": true,
+    "suite_speed_gate_pass": false
+   }
+  },
+  "validator_fail": {
+   "checks": {
+    "eliminated": true,
+    "task_C8": true,
+    "validator_fail_reason": true,
+    "tasks_completed_only_C8": true,
+    "no_cached_call": true,
+    "only_1_call": true,
+    "suite_complete_false": true,
+    "partial_true": true,
+    "gpu_samples_flushed": true,
+    "summary_flushed": true
+   },
+   "elimination_reasons": [
+    "validator_fail"
+   ]
+  },
+  "length_repetition": {
+   "checks": {
+    "eliminated": true,
+    "task_C8": true,
+    "length_reason": true,
+    "repetition_reason": true,
+    "no_cached_call": true,
+    "only_1_call": true,
+    "suite_complete_false": true,
+    "gpu_samples_flushed": true
+   },
+   "elimination_reasons": [
+    "output_budget_exhausted",
+    "empty_answer",
+    "validator_fail",
+    "reasoning_repetition"
+   ]
+  },
+  "speed_gate": {
+   "checks": {
+    "eliminated": true,
+    "reason_speed_task_engine_below_gate": true,
+    "no_request_speed_failure": true,
+    "stopped_after_first_call": true,
+    "suite_complete_false": true,
+    "qualified_false": true,
+    "threshold_1_05": true
+   },
+   "elimination_reasons": [
+    "speed_task_engine_below_gate"
+   ]
+  }
+ },
+ "watchdog_negative_controls": {
+  "parser_errors": 0,
+  "healthy_dryrun": {
+   "checks": {
+    "rc0": true,
+    "already_healthy": true,
+    "journal": true,
+    "lease_unchanged": true
+   }
+  },
+  "unreachable_dryrun": {
+   "checks": {
+    "rc0": true,
+    "would_restore": true,
+    "journal": true,
+    "lease_unchanged": true
+   }
+  },
+  "fake_task_fail": {
+   "checks": {
+    "rc1": true,
+    "lease_armed_after": true,
+    "lease_not_claimed_restored": true,
+    "log_restore_failed": true,
+    "journal_failed": true
+   },
+   "lease_after": {
+    "armed": true,
+    "expires_epoch": 1797798208,
+    "note": "negative-control expired lease"
+   },
+   "log": "\ufeff2026-12-21T00:25:31.1641672+04:00 LEASE_EXPIRED evaluating restore\n2026-12-21T00:25:31.1641672+04:00 RESTORE_FAILED scheduled task \\R8DF2_NegativeControl\\NoSuchTask not found; keeping lease armed",
+   "journal": "\ufeff{\"ts\":\"2026-12-21T00:25:31\",\"event\":\"watchdog_lease_expired\",\"expires_epoch\":1797798208,\"dry_run\":false}\n{\"ts\":\"2026-12-21T00:25:41\",\"event\":\"watchdog_restore_failed\",\"reason\":\"task_not_found\"}"
+  },
+  "malformed": {
+   "checks": {
+    "rc0": true,
+    "log_unreadable": true,
+    "lease_unchanged": true
+   }
+  },
+  "disarmed": {
+   "checks": {
+    "rc0": true,
+    "no_log": true,
+    "lease_unchanged": true
+   }
+  }
+ },
+ "all_ok": true,
+ "finished": "2026-12-21T00:25:41"
+}

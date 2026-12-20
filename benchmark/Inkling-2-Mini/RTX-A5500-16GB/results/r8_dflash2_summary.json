@@ -1,0 +1,1154 @@
+{
+ "task": "R8 DFlash2 native drafter: official config + BF16 checksum, separate pack attachment, SM86/tensor/memory verification, bounded matched 200K comparison vs production DSpark8, restore, additive publication",
+ "created": "2026-12-21T01:01:13",
+ "outcome": "DFlash2 pack attached and actually activated/memory-feasible; C8 accuracy PASS and resources PASS, but decode speed failed pre-registered gate (78.0 vs 80.5 tok/s, ratio 0.9689); stopped immediately; incumbent Inkling restored 10/10 and soak 2/2; no sustained testing or deployment",
+ "production_final": {
+  "endpoint": "127.0.0.1:8080",
+  "model": "inkling-2-mini-iq3s-200k",
+  "max_context": 237568,
+  "loaded": true,
+  "identity_verified": true,
+  "router_ready": true,
+  "scheduled_tasks": {
+   "U71_Inkling_Owner": "Ready",
+   "U71_Inkling_Soak": "Ready",
+   "U71_R8DFlash2_RestoreWatchdog": "ABSENT"
+  },
+  "listeners": [
+   8080,
+   18090,
+   18790
+  ],
+  "watchdog_lease": "disarmed",
+  "production_pack_sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+  "production_pack_unchanged": true,
+  "verify_production": {
+   "overall": "PASS",
+   "passed": 10
+  },
+  "soak_samples": [
+   {
+    "at": "2026-12-21T00:52:40+0400",
+    "healthy": true,
+    "health_code": 200,
+    "model": "inkling-2-mini-iq3s-200k",
+    "max_context": 237568,
+    "chat_ok": true,
+    "chat_code": 200,
+    "avail_gib": 41.41,
+    "vram_mib": 12927,
+    "temp_c": 58,
+    "util_pct": 63
+   },
+   {
+    "at": "2026-12-21T00:52:51+0400",
+    "healthy": true,
+    "health_code": 200,
+    "model": "inkling-2-mini-iq3s-200k",
+    "max_context": 237568,
+    "chat_ok": true,
+    "chat_code": 200,
+    "avail_gib": 41.41,
+    "vram_mib": 12927,
+    "temp_c": 52,
+    "util_pct": 99
+   }
+  ]
+ },
+ "official_pinned_drafter": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "commit": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "config": {
+   "url": "https://huggingface.co/incoai/Inkling-2-Mini-DFlash2/resolve/4f9088ea66c21f2b99ed657d1941c306b03e84d2/config.json",
+   "path": "work/r8_dflash2/official/config.json",
+   "bytes": 1311,
+   "sha256": "D094E435EB939E01FCA6297F637C5AF35E3DA4B552F8E1AB0A181CD278A1CEFA",
+   "http_etag": "\"757cd692eced9a0d8a23f13462fa9e4313f4524a\"",
+   "local_file": "work/r8_dflash2/official/config.json"
+  },
+  "official_model_lfs_oid": "217980ab00d116693fa5946df7bbfd967caf5fac1f529afd541fbd470ddb54ee",
+  "official_model_size": 989975616,
+  "local_bf16_drafter_path_alias": "<R2>/models/dflash2.safetensors",
+  "local_bf16_drafter_sha256": "217980AB00D116693FA5946DF7BBFD967CAF5FAC1F529AFD541FBD470DDB54EE",
+  "local_bf16_drafter_bytes": 989975616,
+  "checksum_match": true,
+  "weights_downloaded": false,
+  "note": "Only official pinned config.json (and HF tree metadata) retrieved; local BF16 drafter SHA-256 and size exactly match official model.safetensors LFS object."
+ },
+ "separate_pack_attachment": {
+  "tool": "work/r8_dflash2/attach_inkling2_dflash2.py (imports Basalt-Ampere checkpoint_inkling2.Dflash2 converter logic)",
+  "out_pack": "<R8>\\models\\A_IQ3S_DFLASH2\\Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2.basalt",
+  "out_pack_sha256": "66DC73349A760E0ACA3DA44B39ED284A406E2B624F14243FB985881C6B33DE02",
+  "out_pack_size": 13472207973,
+  "dflash2_section_sha256": "ba9816228f5ff833f85f8444817e294851eab6f433ffb6abd55ee5d920e3d3ea",
+  "dflash2_section_size": 622437376,
+  "dflash2_tensor_count": 81,
+  "production_pack_written": false,
+  "preservation": {
+   "original_non_meta_sections_preserved": 9,
+   "original_section_digests_verified": true,
+   "target_tensors_preserved_exact": 656,
+   "dflash2_tensors_verified": 81,
+   "dflash2_section_offset": 12840861696,
+   "dflash2_section_size": 622437376,
+   "dflash2_section_stored_digest_matches_file": true,
+   "spot_checks": [
+    "hidden_norm F32 vs raw BF16",
+    "selector.pred full unpadded rows vs raw BF16",
+    "blk.0.attn_k Q8 recomputed via converter._job"
+   ],
+   "undo_dir": "<R8>\\work\\r8_dflash2\\undo\\attach_20261221_001940"
+  },
+  "target_requantization": "none; original experts/gguf/tokenizer/experts.layout sections byte-identical",
+  "full_model_download": "none"
+ },
+ "sm86_tensor_memory_compatibility": {
+  "binary_sha256": "2609A64D8B6042887488F6A7E3E1602391EE5265408748C7CC9CE622F7F62296",
+  "source_tag": "v0.7.2-ampere.1",
+  "source_commit": "a9e0d930aff45fe4e0ab9fe926a65cf43d31ea84",
+  "cuda_elf_cubin_audit": {
+   "total": 174,
+   "arch_counts": {
+    "86": 174
+   },
+   "non_sm86": 0
+  },
+  "cuda_ptx_audit": {
+   "total": 156,
+   "arch_counts": {
+    "86": 156
+   },
+   "non_sm86": 0
+  },
+  "dflash2_strings_present": {
+   "dflash2": 254,
+   "DFlash 2": 9,
+   "inkling2.dflash2": 1
+  },
+  "tensor_compatibility": {
+   "checks": 20,
+   "tensors": 81,
+   "visits": 48,
+   "expected_plan_bytes": 622330880,
+   "problems": []
+  },
+  "static_weight_estimate": {
+   "plan_allocated_bytes_before_finish": 658172044,
+   "plan_allocated_gib": 0.613,
+   "after_finish_fp4_conversion_bytes": 491546764,
+   "after_finish_gib": 0.458,
+   "dspark_r7_log_gib": 0.43,
+   "notes": "DFlash2 allocations: selector pred/succ BF16 on GPU (sm86 head_cols=200058), Q8 projections (including block q/wo/gate/up/down), wk/wv fp4 planes, fc Q8 + Q8-planes copy, conv Q8 planes; finish() converts block q/wo/gate/up/down Q8 to NVFP4 planes in place (net reclaim ~158.9 MiB). Session rings ~43 MiB from KV pool. Actual startup memory/placement verified by preflight_B in maintenance window.",
+   "finish_net_reclaim_bytes": 166625280
+  },
+  "actual_preflight": {
+   "ok": true,
+   "boot_s": 8.6,
+   "checks": {
+    "http_ready_loaded_ctx": true,
+    "ctx_on_props": true,
+    "drafter_is_dflash2": true,
+    "drafter_dflash2_log": true,
+    "dflash2_block_products_log": true,
+    "no_dspark_drafter": true,
+    "vram_reserve_1536": true,
+    "kv_pool_237568": true,
+    "weights_loaded": true,
+    "engine_alive_after_idle": true,
+    "no_oom_error_in_log": true,
+    "gpu_headroom_ok": true,
+    "host_ram_ok": true
+   },
+   "startup_evidence": {
+    "vram_reserve": "12-21 00:41:07 basalt inkling2: VRAM reserve: 1536 MiB (--vram-reserve-mib)",
+    "drafter_plan": "12-21 00:41:07 basalt inkling2: drafter: DFlash 2, 5 non-causal sliding-window layers (window 2048) reading target visits 5, 23, 41, 0.61 GiB on the GPU (NVFP4 block/head/KV planes, Q8 convs & fc, rank-256 selector)",
+    "drafter_compaction": "12-21 00:41:12 basalt inkling2: drafter: DFlash 2 block products in NVFP4 planes, 158.9 MiB freed",
+    "kv_pool": "12-21 00:41:08 basalt inkling2: KV pool: 2567 MiB, 237568 positions across the 1 slot (237568 a slot when all are full; one slot can reach 237568)",
+    "experts_plan": "12-21 00:41:07 basalt inkling2: experts: 541 of 3072 in RAM (1.50 GiB, the least routed by the profile), 7.55 GiB on the card with 156 MiB of prompt staging, so --max-context 237568 fits",
+    "weights_loaded": "12-21 00:41:08 basalt inkling2: weights on the GPU: dense 1.14 GiB, experts 7.38 GiB; the embedding in host memory (0.86 GiB)",
+    "cpu_pool_workers": "12-21 00:41:08 basalt inkling2: experts in RAM run on the CPU: 11 pool workers",
+    "vram_free_loaded": "12-21 00:41:13 basalt serve: 3422 MiB of VRAM free with everything loaded",
+    "startup_placement_replan": "12-21 00:41:07 basalt inkling2: warning: startup placement: 1310 MiB short beside the requested context; replanning fixed experts (1/3)",
+    "elastic_spill_start": "12-21 00:41:13 basalt inkling2: elastic spill: serving start; expert copies 541 -> 541 (0 loaned after); 3486 MiB free, 1538.00 MiB paid mapped, 0.00 MiB to map; copy set b85d34067871d68f"
+   },
+   "idle_memory_summary": {
+    "min_free_vram_mib": 3341,
+    "max_used_vram_mib": 12833,
+    "max_temp_c": 41,
+    "min_avail_ram_gib": 42.25
+   }
+  },
+  "actual_activation": "PASS: engine log shows DFlash 2 plan 0.61 GiB, 158.9 MiB freed, ctx 237568, reserve 1536, KV pool 2567 MiB, 541/3072 experts in RAM 1.50 GiB, VRAM free loaded 3422 MiB"
+ },
+ "negative_controls": {
+  "all_ok": true,
+  "report": "work/r8_dflash2/negative_controls_report.json",
+  "bench_gate_original": {
+   "unit_rc": 0,
+   "unit_out": "BENCH_GATE_COMPILE_OK\nELIMINATION_RULES_OK 9",
+   "unit_err": "",
+   "integration_rc": 0,
+   "integration_out": "{\n \"exit_zero\": true,\n \"eliminated\": true,\n \"elimination_task_X2\": true,\n \"reasons_has_length\": true,\n \"reasons_has_repetition\": true,\n \"tasks_completed_X1_X2\": true,\n \"X3_skipped\": true,\n \"X2_cached_skipped\": true,\n \"X1_cached_present\": true,\n \"suite_complete_false\": true,\n \"summary_flushed\": true,\n \"gpu_samples_flushed\": true,\n \"mock_calls\": 3\n}\nGATE_INTEGRATION_OK elapsed_s 1.4",
+   "integration_err": ""
+  },
+  "dflash2_gate_rules": {
+   "ok": true,
+   "cases": 18,
+   "failures": []
+  },
+  "dflash2_bench_mock": {
+   "pass": {
+    "checks": {
+     "suite_complete": true,
+     "not_eliminated": true,
+     "cold_2_correct": true,
+     "cached_2": true,
+     "exact_prompt_ok": true,
+     "no_baseline_qualified_false": true,
+     "gpu_samples_flushed": true,
+     "calls_4": true
+    },
+    "summary": {
+     "cold_count": 2,
+     "cached_count": 2,
+     "cold_correct": [
+      "C8=True",
+      "SY8=True"
+     ],
+     "cold_correct_pass": 2,
+     "cold_total_tasks": 2,
+     "cold_engine_median_tok_s": 200.0,
+     "cold_request_median_tok_s": 38265.71,
+     "cold_ttft_median_s": 0.0,
+     "cold_prefill_median_tok_s": null,
+     "cold_completion_median": 100,
+     "cold_draft_accept_median_pct": 60.0,
+     "cold_draft_dl_median": null,
+     "all_prompts_exact_200k": true,
+     "cached_ttft_median_s": 0.0,
+     "cached_request_median_tok_s": 941.02,
+     "cached_cache_n_median": 199970,
+     "cached_prompt_n_new_median": 30,
+     "empty_answer_count": 0,
+     "truncated_length_count": 0,
+     "max_answer_dup_line_share": 0,
+     "max_reasoning_dup_line_share": 0,
+     "task_engine_speed_ratios": [],
+     "task_request_speed_ratios": [],
+     "suite_speed_geomean_engine": null,
+     "suite_speed_geomean_request": null,
+     "computed_on_partial_or_complete_flush": true,
+     "suite_speed_gate_pass": false
+    }
+   },
+   "validator_fail": {
+    "checks": {
+     "eliminated": true,
+     "task_C8": true,
+     "validator_fail_reason": true,
+     "tasks_completed_only_C8": true,
+     "no_cached_call": true,
+     "only_1_call": true,
+     "suite_complete_false": true,
+     "partial_true": true,
+     "gpu_samples_flushed": true,
+     "summary_flushed": true
+    },
+    "elimination_reasons": [
+     "validator_fail"
+    ]
+   },
+   "length_repetition": {
+    "checks": {
+     "eliminated": true,
+     "task_C8": true,
+     "length_reason": true,
+     "repetition_reason": true,
+     "no_cached_call": true,
+     "only_1_call": true,
+     "suite_complete_false": true,
+     "gpu_samples_flushed": true
+    },
+    "elimination_reasons": [
+     "output_budget_exhausted",
+     "empty_answer",
+     "validator_fail",
+     "reasoning_repetition"
+    ]
+   },
+   "speed_gate": {
+    "checks": {
+     "eliminated": true,
+     "reason_speed_task_engine_below_gate": true,
+     "no_request_speed_failure": true,
+     "stopped_after_first_call": true,
+     "suite_complete_false": true,
+     "qualified_false": true,
+     "threshold_1_05": true
+    },
+    "elimination_reasons": [
+     "speed_task_engine_below_gate"
+    ]
+   }
+  },
+  "watchdog": {
+   "parser_errors": 0,
+   "healthy_dryrun": {
+    "checks": {
+     "rc0": true,
+     "already_healthy": true,
+     "journal": true,
+     "lease_unchanged": true
+    }
+   },
+   "unreachable_dryrun": {
+    "checks": {
+     "rc0": true,
+     "would_restore": true,
+     "journal": true,
+     "lease_unchanged": true
+    }
+   },
+   "fake_task_fail": {
+    "checks": {
+     "rc1": true,
+     "lease_armed_after": true,
+     "lease_not_claimed_restored": true,
+     "log_restore_failed": true,
+     "journal_failed": true
+    },
+    "lease_after": {
+     "armed": true,
+     "expires_epoch": 1797798208,
+     "note": "negative-control expired lease"
+    },
+    "log": "\ufeff2026-12-21T00:25:31.1641672+04:00 LEASE_EXPIRED evaluating restore\n2026-12-21T00:25:31.1641672+04:00 RESTORE_FAILED scheduled task \\R8DF2_NegativeControl\\NoSuchTask not found; keeping lease armed",
+    "journal": "\ufeff{\"ts\":\"2026-12-21T00:25:31\",\"event\":\"watchdog_lease_expired\",\"expires_epoch\":1797798208,\"dry_run\":false}\n{\"ts\":\"2026-12-21T00:25:41\",\"event\":\"watchdog_restore_failed\",\"reason\":\"task_not_found\"}"
+   },
+   "malformed": {
+    "checks": {
+     "rc0": true,
+     "log_unreadable": true,
+     "lease_unchanged": true
+    }
+   },
+   "disarmed": {
+    "checks": {
+     "rc0": true,
+     "no_log": true,
+     "lease_unchanged": true
+    }
+   }
+  }
+ },
+ "benchmark_comparison": {
+  "task": "R8 DFlash2 native drafter vs production DSpark8 - matched first-two workload gate",
+  "created": "2026-12-21T01:01:13",
+  "conditions": {
+   "prompt_tokens_exact": 200000,
+   "max_tokens": 32768,
+   "temperature": 0,
+   "reasoning_effort": "max",
+   "max_context": 237568,
+   "tasks": [
+    "C8",
+    "SY8"
+   ]
+  },
+  "gates": {
+   "require_draft_active": true,
+   "require_cache_reuse": true,
+   "min_cache_reuse_tokens": 199000,
+   "max_cached_prompt_new_tokens": 1024,
+   "reasoning_dup_threshold": 0.5,
+   "answer_dup_threshold": 0.5,
+   "min_task_speedup": 1.05,
+   "min_request_ratio": 1.0,
+   "min_suite_geomean": 1.1,
+   "min_free_vram_mib": 256,
+   "max_temp_c": 90,
+   "min_avail_ram_gib": 4.0
+  },
+  "A_incumbent_dspark8": {
+   "pack": "models/A_IQ3S/Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+   "pack_sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+   "requests": [
+    {
+     "name": "C8_cold",
+     "task": "C8",
+     "http": 200,
+     "wall_s": 156.35,
+     "prompt_tokens": 200000,
+     "completion_tokens": 3207,
+     "reasoning_tokens_usage": 2717,
+     "cached_tokens_usage": 0,
+     "finish_reason": "stop",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 200000,
+      "prompt_ms": 113428.8,
+      "prompt_per_token_ms": 0.567,
+      "prompt_per_second": 1763.2,
+      "predicted_n": 3207,
+      "predicted_ms": 39849.0,
+      "predicted_per_token_ms": 12.426,
+      "predicted_per_second": 80.5,
+      "decode_windows": 818,
+      "decode_window_tokens": 3207,
+      "draft_n": 3303,
+      "draft_n_accepted": 2389
+     },
+     "prompt_n_new": 200000,
+     "prompt_ms": 113428.8,
+     "cache_n": 0,
+     "predicted_n": 3207,
+     "predicted_ms": 39849.0,
+     "ttft_s": 114.5,
+     "prefill_s": 113.4,
+     "prefill_tok_s": 1763,
+     "engine_decode_tok_s": 80.5,
+     "request_tok_s": 74.72,
+     "draft_n": 3303,
+     "draft_n_accepted": 2389,
+     "draft_accept_pct": 72.3,
+     "draft_dl": 3.9,
+     "draft_acc_pct_done": 72,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "done": {
+      "pp": 200000,
+      "cached": 0,
+      "prefill_s": 113.4,
+      "prefill_tok_s": 1763,
+      "tg": 3207,
+      "engine_decode_tok_s": 80.5,
+      "draft_acc_pct": 72,
+      "draft_dl": 3.9,
+      "ttft_s": 114.5,
+      "end": "stop",
+      "expert_hit_pct": 100.0,
+      "expert_pcie_pct": 0.0,
+      "raw": "[server] s1 done  pp=200000/0c 113.4s 1763t/s  tg=3207 80.5t/s acc=72% dl=3.9  ttft=114.5s  end=stop  hit=100.0%  pcie=0.0%"
+     },
+     "reasoning_chars": 9226,
+     "answer_chars": 1446,
+     "reasoning_dup_line_share": 0.4058,
+     "answer_dup_line_share": 0.0,
+     "tool_calls": null,
+     "correct": true,
+     "validator": {
+      "pass": true,
+      "rc": 0,
+      "stdout": "ok 8\n",
+      "stderr": "",
+      "validator_s": 0.16,
+      "timed_out": false,
+      "probe_flags": []
+     },
+     "speed_ratio_vs_baseline": null,
+     "task_resources": {
+      "samples": 155,
+      "gpu_samples": 155,
+      "min_free_vram_mib": 1283,
+      "peak_used_vram_mib": 14891,
+      "max_temp_c": 81,
+      "min_avail_ram_gib": 41.23,
+      "gpu_sample_errors": 0
+     },
+     "engine_healthy_after_task": true,
+     "task_elimination_reasons": []
+    },
+    {
+     "name": "C8_cached",
+     "task": "C8",
+     "http": 200,
+     "wall_s": 10.43,
+     "prompt_tokens": 200501,
+     "completion_tokens": 526,
+     "reasoning_tokens_usage": 485,
+     "cached_tokens_usage": 199999,
+     "finish_reason": "stop",
+     "timings": {
+      "cache_n": 199999,
+      "prompt_n": 502,
+      "prompt_ms": 763.3,
+      "prompt_per_token_ms": 1.521,
+      "prompt_per_second": 657.7,
+      "predicted_n": 526,
+      "predicted_ms": 9566.4,
+      "predicted_per_token_ms": 18.187,
+      "predicted_per_second": 55.0,
+      "decode_windows": 210,
+      "decode_window_tokens": 526,
+      "draft_n": 555,
+      "draft_n_accepted": 317
+     },
+     "prompt_n_new": 502,
+     "prompt_ms": 763.3,
+     "cache_n": 199999,
+     "predicted_n": 526,
+     "predicted_ms": 9566.4,
+     "ttft_s": 0.8,
+     "prefill_s": 0.8,
+     "prefill_tok_s": 657.7,
+     "engine_decode_tok_s": 55.0,
+     "request_tok_s": 54.42,
+     "draft_n": 555,
+     "draft_n_accepted": 317,
+     "draft_accept_pct": 57.1,
+     "draft_dl": 2.5,
+     "draft_acc_pct_done": 57,
+     "expert_hit_pct": 99.9,
+     "expert_pcie_pct": 0.0,
+     "done": {
+      "pp": 200501,
+      "cached": 199999,
+      "prefill_s": 0.8,
+      "prefill_tok_s": null,
+      "tg": 526,
+      "engine_decode_tok_s": 55.0,
+      "draft_acc_pct": 57,
+      "draft_dl": 2.5,
+      "ttft_s": 0.8,
+      "end": "stop",
+      "expert_hit_pct": 99.9,
+      "expert_pcie_pct": 0.0,
+      "raw": "[server] s1 done  pp=200501/199999c 0.8s  tg=526 55.0t/s acc=57% dl=2.5  ttft=0.8s  end=stop  hit=99.9%  pcie=0.0%"
+     },
+     "reasoning_chars": 2228,
+     "answer_chars": 173,
+     "reasoning_dup_line_share": 0.0,
+     "answer_dup_line_share": 0.0,
+     "tool_calls": null
+    },
+    {
+     "name": "SY8_cold",
+     "task": "SY8",
+     "http": 200,
+     "wall_s": 135.87,
+     "prompt_tokens": 200000,
+     "completion_tokens": 1149,
+     "reasoning_tokens_usage": 1130,
+     "cached_tokens_usage": 0,
+     "finish_reason": "stop",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 200000,
+      "prompt_ms": 122114.7,
+      "prompt_per_token_ms": 0.611,
+      "prompt_per_second": 1637.8,
+      "predicted_n": 1149,
+      "predicted_ms": 13622.7,
+      "predicted_per_token_ms": 11.856,
+      "predicted_per_second": 84.3,
+      "decode_windows": 247,
+      "decode_window_tokens": 1149,
+      "draft_n": 1173,
+      "draft_n_accepted": 902
+     },
+     "prompt_n_new": 200000,
+     "prompt_ms": 122114.7,
+     "cache_n": 0,
+     "predicted_n": 1149,
+     "predicted_ms": 13622.7,
+     "ttft_s": 122.2,
+     "prefill_s": 122.1,
+     "prefill_tok_s": 1638,
+     "engine_decode_tok_s": 84.3,
+     "request_tok_s": 83.53,
+     "draft_n": 1173,
+     "draft_n_accepted": 902,
+     "draft_accept_pct": 76.9,
+     "draft_dl": 4.7,
+     "draft_acc_pct_done": 77,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "done": {
+      "pp": 200000,
+      "cached": 0,
+      "prefill_s": 122.1,
+      "prefill_tok_s": 1638,
+      "tg": 1149,
+      "engine_decode_tok_s": 84.3,
+      "draft_acc_pct": 77,
+      "draft_dl": 4.7,
+      "ttft_s": 122.2,
+      "end": "stop",
+      "expert_hit_pct": 100.0,
+      "expert_pcie_pct": 0.0,
+      "raw": "[server] s1 done  pp=200000/0c 122.1s 1638t/s  tg=1149 84.3t/s acc=77% dl=4.7  ttft=122.2s  end=stop  hit=100.0%  pcie=0.0%"
+     },
+     "reasoning_chars": 3663,
+     "answer_chars": 25,
+     "reasoning_dup_line_share": 0.0,
+     "answer_dup_line_share": 0.0,
+     "tool_calls": null,
+     "correct": true,
+     "validator": {
+      "pass": true,
+      "rc": 0,
+      "stdout": "ok\n",
+      "stderr": "",
+      "validator_s": 0.18,
+      "timed_out": false,
+      "probe_flags": []
+     },
+     "speed_ratio_vs_baseline": null,
+     "task_resources": {
+      "samples": 133,
+      "gpu_samples": 133,
+      "min_free_vram_mib": 1287,
+      "peak_used_vram_mib": 14887,
+      "max_temp_c": 83,
+      "min_avail_ram_gib": 38.47,
+      "gpu_sample_errors": 0
+     },
+     "engine_healthy_after_task": true,
+     "task_elimination_reasons": []
+    },
+    {
+     "name": "SY8_cached",
+     "task": "SY8",
+     "http": 200,
+     "wall_s": 8.39,
+     "prompt_tokens": 200030,
+     "completion_tokens": 669,
+     "reasoning_tokens_usage": 642,
+     "cached_tokens_usage": 199999,
+     "finish_reason": "stop",
+     "timings": {
+      "cache_n": 199999,
+      "prompt_n": 31,
+      "prompt_ms": 10.5,
+      "prompt_per_token_ms": 0.339,
+      "prompt_per_second": 2952.4,
+      "predicted_n": 669,
+      "predicted_ms": 8311.7,
+      "predicted_per_token_ms": 12.424,
+      "predicted_per_second": 80.5,
+      "decode_windows": 154,
+      "decode_window_tokens": 669,
+      "draft_n": 654,
+      "draft_n_accepted": 517
+     },
+     "prompt_n_new": 31,
+     "prompt_ms": 10.5,
+     "cache_n": 199999,
+     "predicted_n": 669,
+     "predicted_ms": 8311.7,
+     "ttft_s": 0.3,
+     "prefill_s": 0.0,
+     "prefill_tok_s": 2952.4,
+     "engine_decode_tok_s": 80.5,
+     "request_tok_s": 79.82,
+     "draft_n": 654,
+     "draft_n_accepted": 517,
+     "draft_accept_pct": 79.1,
+     "draft_dl": 4.3,
+     "draft_acc_pct_done": 79,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "done": {
+      "pp": 200030,
+      "cached": 199999,
+      "prefill_s": 0.0,
+      "prefill_tok_s": null,
+      "tg": 669,
+      "engine_decode_tok_s": 80.5,
+      "draft_acc_pct": 79,
+      "draft_dl": 4.3,
+      "ttft_s": 0.3,
+      "end": "stop",
+      "expert_hit_pct": 100.0,
+      "expert_pcie_pct": 0.0,
+      "raw": "[server] s1 done  pp=200030/199999c 0.0s  tg=669 80.5t/s acc=79% dl=4.3  ttft=0.3s  end=stop  hit=100.0%  pcie=0.0%"
+     },
+     "reasoning_chars": 2206,
+     "answer_chars": 94,
+     "reasoning_dup_line_share": 0.0,
+     "answer_dup_line_share": 0.0,
+     "tool_calls": null
+    }
+   ],
+   "summary": {
+    "cold_count": 2,
+    "cached_count": 2,
+    "cold_correct": [
+     "C8=True",
+     "SY8=True"
+    ],
+    "cold_correct_pass": 2,
+    "cold_total_tasks": 2,
+    "cold_engine_median_tok_s": 84.3,
+    "cold_request_median_tok_s": 83.53,
+    "cold_ttft_median_s": 122.2,
+    "cold_prefill_median_tok_s": 1763,
+    "cold_completion_median": 3207,
+    "cold_draft_accept_median_pct": 76.9,
+    "cold_draft_dl_median": 4.7,
+    "all_prompts_exact_200k": true,
+    "cached_ttft_median_s": 0.8,
+    "cached_request_median_tok_s": 79.82,
+    "cached_cache_n_median": 199999,
+    "cached_prompt_n_new_median": 502,
+    "empty_answer_count": 0,
+    "truncated_length_count": 0,
+    "max_answer_dup_line_share": 0,
+    "max_reasoning_dup_line_share": 0.4058,
+    "task_engine_speed_ratios": [],
+    "task_request_speed_ratios": [],
+    "suite_speed_geomean_engine": null,
+    "suite_speed_geomean_request": null,
+    "computed_on_partial_or_complete_flush": true,
+    "suite_speed_gate_pass": false
+   },
+   "gpu_summary": {
+    "samples": 301,
+    "min_free_vram_mib": 1283,
+    "peak_used_vram_mib": 14891,
+    "max_temp_c": 83,
+    "p95_temp_c": 82,
+    "mean_temp_c": 74.2,
+    "min_avail_ram_gib": 38.47,
+    "max_pagefile_pct": 22.8,
+    "max_sm_mhz": 1927,
+    "max_mem_mhz": 7801,
+    "peak_power_w": 143.45,
+    "throttle_non_idle_bits_seen": [
+     0,
+     4
+    ]
+   },
+   "startup_evidence": {
+    "vram_reserve": "12-21 00:42:03 basalt inkling2: VRAM reserve: 1536 MiB (--vram-reserve-mib)",
+    "drafter_plan": "12-21 00:42:03 basalt inkling2: drafter: DSpark, 3 layers reading target visits 5, 23, 41, 0.43 GiB on the GPU (NVFP4 block products, Q8_0 context projections, the screen's copies), 102 MB of token rows in host memory",
+    "drafter_compaction": "12-21 00:42:09 basalt inkling2: drafter: compacted NVFP4 block products, reclaimed 118.1 MiB VRAM (no persistent fold, single Q8-plane k_ctx/v_ctx)",
+    "kv_pool": "12-21 00:42:04 basalt inkling2: KV pool: 3456 MiB, 237568 positions across the 1 slot (237568 a slot when all are full; one slot can reach 237568)",
+    "experts_plan": "12-21 00:42:03 basalt inkling2: experts: 805 of 3072 in RAM (2.20 GiB, the least routed by the profile), 6.90 GiB on the card with 206 MiB of prompt staging, so --max-context 237568 fits",
+    "weights_loaded": "12-21 00:42:04 basalt inkling2: weights on the GPU: dense 1.14 GiB, experts 6.67 GiB; the embedding in host memory (0.86 GiB)",
+    "cpu_pool_workers": "12-21 00:42:04 basalt inkling2: experts in RAM run on the CPU: 11 pool workers",
+    "vram_free_loaded": "12-21 00:42:10 basalt serve: 3568 MiB of VRAM free with everything loaded",
+    "startup_placement_replan": "12-21 00:42:03 basalt inkling2: warning: startup placement: 929 MiB short beside the requested context; replanning fixed experts (1/3)",
+    "elastic_spill_start": "12-21 00:42:10 basalt inkling2: elastic spill: serving start; expert copies 805 -> 805 (0 loaned after); 3632 MiB free, 2256.00 MiB paid mapped, 0.00 MiB to map; copy set fe0f2177879e530b"
+   },
+   "suite_complete": true,
+   "failures": []
+  },
+  "B_candidate_dflash2": {
+   "pack": "models/A_IQ3S_DFLASH2/Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2.basalt",
+   "pack_sha256": "66dc73349a760e0aca3da44b39ed284a406e2b624f14243fb985881c6b33de02",
+   "requests": [
+    {
+     "name": "C8_cold",
+     "task": "C8",
+     "http": 200,
+     "wall_s": 177.69,
+     "prompt_tokens": 200000,
+     "completion_tokens": 4488,
+     "reasoning_tokens_usage": 3987,
+     "cached_tokens_usage": 0,
+     "finish_reason": "stop",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 200000,
+      "prompt_ms": 117658.1,
+      "prompt_per_token_ms": 0.588,
+      "prompt_per_second": 1699.8,
+      "predicted_n": 4488,
+      "predicted_ms": 57511.5,
+      "predicted_per_token_ms": 12.815,
+      "predicted_per_second": 78.0,
+      "decode_windows": 1194,
+      "decode_window_tokens": 4488,
+      "draft_n": 4247,
+      "draft_n_accepted": 3293
+     },
+     "prompt_n_new": 200000,
+     "prompt_ms": 117658.1,
+     "cache_n": 0,
+     "predicted_n": 4488,
+     "predicted_ms": 57511.5,
+     "ttft_s": 118.3,
+     "prefill_s": 117.7,
+     "prefill_tok_s": 1700,
+     "engine_decode_tok_s": 78.0,
+     "request_tok_s": 74.77,
+     "draft_n": 4247,
+     "draft_n_accepted": 3293,
+     "draft_accept_pct": 77.5,
+     "draft_dl": 3.8,
+     "draft_acc_pct_done": 78,
+     "expert_hit_pct": 100.0,
+     "expert_pcie_pct": 0.0,
+     "done": {
+      "pp": 200000,
+      "cached": 0,
+      "prefill_s": 117.7,
+      "prefill_tok_s": 1700,
+      "tg": 4488,
+      "engine_decode_tok_s": 78.0,
+      "draft_acc_pct": 78,
+      "draft_dl": 3.8,
+      "ttft_s": 118.3,
+      "end": "stop",
+      "expert_hit_pct": 100.0,
+      "expert_pcie_pct": 0.0,
+      "raw": "[server] s1 done  pp=200000/0c 117.7s 1700t/s  tg=4488 78.0t/s acc=78% dl=3.8  ttft=118.3s  end=stop  hit=100.0%  pcie=0.0%"
+     },
+     "reasoning_chars": 12797,
+     "answer_chars": 1479,
+     "reasoning_dup_line_share": 0.2619,
+     "answer_dup_line_share": 0.0,
+     "tool_calls": null,
+     "correct": true,
+     "validator": {
+      "pass": true,
+      "rc": 0,
+      "stdout": "ok 8\n",
+      "stderr": "",
+      "validator_s": 0.15,
+      "timed_out": false,
+      "probe_flags": []
+     },
+     "speed_ratio_vs_baseline": 0.9689,
+     "baseline_engine_decode_tok_s": 80.5,
+     "baseline_request_tok_s": 74.72,
+     "task_resources": {
+      "samples": 164,
+      "gpu_samples": 164,
+      "min_free_vram_mib": 1217,
+      "peak_used_vram_mib": 14957,
+      "max_temp_c": 83,
+      "min_avail_ram_gib": 41.78,
+      "gpu_sample_errors": 0
+     },
+     "engine_healthy_after_task": true,
+     "task_elimination_reasons": [
+      "speed_task_engine_below_gate"
+     ]
+    }
+   ],
+   "summary": {
+    "cold_count": 1,
+    "cached_count": 0,
+    "cold_correct": [
+     "C8=True"
+    ],
+    "cold_correct_pass": 1,
+    "cold_total_tasks": 1,
+    "cold_engine_median_tok_s": 78.0,
+    "cold_request_median_tok_s": 74.77,
+    "cold_ttft_median_s": 118.3,
+    "cold_prefill_median_tok_s": 1700,
+    "cold_completion_median": 4488,
+    "cold_draft_accept_median_pct": 77.5,
+    "cold_draft_dl_median": 3.8,
+    "all_prompts_exact_200k": true,
+    "cached_ttft_median_s": null,
+    "cached_request_median_tok_s": null,
+    "cached_cache_n_median": null,
+    "cached_prompt_n_new_median": null,
+    "empty_answer_count": 0,
+    "truncated_length_count": 0,
+    "max_answer_dup_line_share": 0,
+    "max_reasoning_dup_line_share": 0.2619,
+    "task_engine_speed_ratios": [
+     0.968944099378882
+    ],
+    "task_request_speed_ratios": [
+     1.000669164882227
+    ],
+    "suite_speed_geomean_engine": 0.968944099378882,
+    "suite_speed_geomean_request": 1.000669164882227,
+    "computed_on_partial_or_complete_flush": true,
+    "suite_speed_gate_pass": false
+   },
+   "gpu_summary": {
+    "samples": 176,
+    "min_free_vram_mib": 1217,
+    "peak_used_vram_mib": 14957,
+    "max_temp_c": 83,
+    "p95_temp_c": 83,
+    "mean_temp_c": 77.2,
+    "min_avail_ram_gib": 41.78,
+    "max_pagefile_pct": 22.8,
+    "max_sm_mhz": 1912,
+    "max_mem_mhz": 7801,
+    "peak_power_w": 141.67,
+    "throttle_non_idle_bits_seen": [
+     0,
+     4
+    ]
+   },
+   "startup_evidence": {
+    "vram_reserve": "12-21 00:48:01 basalt inkling2: VRAM reserve: 1536 MiB (--vram-reserve-mib)",
+    "drafter_plan": "12-21 00:48:01 basalt inkling2: drafter: DFlash 2, 5 non-causal sliding-window layers (window 2048) reading target visits 5, 23, 41, 0.61 GiB on the GPU (NVFP4 block/head/KV planes, Q8 convs & fc, rank-256 selector)",
+    "drafter_compaction": "12-21 00:48:07 basalt inkling2: drafter: DFlash 2 block products in NVFP4 planes, 158.9 MiB freed",
+    "kv_pool": "12-21 00:48:02 basalt inkling2: KV pool: 2567 MiB, 237568 positions across the 1 slot (237568 a slot when all are full; one slot can reach 237568)",
+    "experts_plan": "12-21 00:48:02 basalt inkling2: experts: 541 of 3072 in RAM (1.50 GiB, the least routed by the profile), 7.55 GiB on the card with 156 MiB of prompt staging, so --max-context 237568 fits",
+    "weights_loaded": "12-21 00:48:02 basalt inkling2: weights on the GPU: dense 1.14 GiB, experts 7.38 GiB; the embedding in host memory (0.86 GiB)",
+    "cpu_pool_workers": "12-21 00:48:02 basalt inkling2: experts in RAM run on the CPU: 11 pool workers",
+    "vram_free_loaded": "12-21 00:48:08 basalt serve: 3422 MiB of VRAM free with everything loaded",
+    "startup_placement_replan": "12-21 00:48:02 basalt inkling2: warning: startup placement: 1310 MiB short beside the requested context; replanning fixed experts (1/3)",
+    "elastic_spill_start": "12-21 00:48:08 basalt inkling2: elastic spill: serving start; expert copies 541 -> 541 (0 loaned after); 3422 MiB free, 1538.00 MiB paid mapped, 0.00 MiB to map; copy set b85d34067871d68f"
+   },
+   "suite_complete": false,
+   "eliminated": true,
+   "elimination_task": "C8",
+   "elimination_reasons": [
+    "speed_task_engine_below_gate"
+   ],
+   "qualified": false,
+   "failures": [
+    "C8:eliminated:speed_task_engine_below_gate"
+   ]
+  },
+  "task_C8_comparison": {
+   "A_engine_decode_tok_s": 80.5,
+   "B_engine_decode_tok_s": 78.0,
+   "engine_ratio_B_over_A": 0.9689,
+   "A_request_tok_s": 74.72,
+   "B_request_tok_s": 74.77,
+   "request_ratio_B_over_A": 1.0007,
+   "per_task_engine_gate_min": 1.05,
+   "suite_geomean_gate_min": 1.1,
+   "speed_gate_pass": false,
+   "reason": "engine decode ratio 0.9689 < 1.05 per-task floor; stopped immediately",
+   "A_accuracy": true,
+   "B_accuracy": true,
+   "A_completion_tokens": 3207,
+   "B_completion_tokens": 4488,
+   "A_draft_accept_pct": 72.3,
+   "B_draft_accept_pct": 77.5,
+   "A_draft_dl": 3.9,
+   "B_draft_dl": 3.8,
+   "A_draft_n_accepted_n": [
+    2389,
+    3303
+   ],
+   "B_draft_n_accepted_n": [
+    3293,
+    4247
+   ]
+  },
+  "SY8_not_run_for_B": true,
+  "sustained_testing_run": false,
+  "deployment_performed": false,
+  "incumbent_restored": true,
+  "verdict": "Candidate B qualifies on accuracy, activation and resources for C8, but FAILS the pre-registered speed gate on C8 (engine decode 78.0 vs 80.5 tok/s, -3.1%). Automatic elimination stopped cached/SY8 immediately; sustained testing and deployment were not run; incumbent production DSpark8 restored and verified."
+ },
+ "telemetry_summary": {
+  "journal_telemetry_file": "work/r8_dflash2/journal/telemetry.jsonl",
+  "journal_file": "work/r8_dflash2/journal/journal.jsonl",
+  "journal_pid": "2540",
+  "interval_s": 20,
+  "samples": 141,
+  "first_ts": "2026-12-21T00:07:06",
+  "last_ts": "2026-12-21T01:01:05",
+  "production_healthy_samples": 107,
+  "production_unavailable_samples": 34,
+  "production_unavailable_first_ts": "2026-12-21T00:37:24",
+  "production_unavailable_last_ts": "2026-12-21T00:51:46",
+  "router_inkling_ready_samples": 107,
+  "all_samples_outside_maintenance_healthy": true,
+  "gpu_used_mib_min_max": [
+   130,
+   14957
+  ],
+  "gpu_free_mib_min": 1217,
+  "gpu_temp_c_max": 83,
+  "avail_ram_gib_min": 38.54,
+  "note": "Continuous 20 s telemetry from task start through preparation, the bounded maintenance comparison window, and production restore. Production was intentionally stopped only inside the maintenance window; every sample outside that window is production-healthy."
+ },
+ "window_restore": {
+  "maintenance_started": "2026-12-21T00:37:15",
+  "production_stopped_by": "00:37:38",
+  "production_restored_healthy_at": "2026-12-21T00:52:13",
+  "restore_elapsed_s": 16.5,
+  "verify_production": {
+   "label": "r8_dflash2_restore",
+   "port": 8080,
+   "passed": 10,
+   "total": 10,
+   "overall": "PASS",
+   "results": [
+    {
+     "name": "health_loaded",
+     "ok": true,
+     "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+    },
+    {
+     "name": "health_identity",
+     "ok": true,
+     "detail": "{'status': 'ok', 'loaded': True, 'max_context': 237568, 'model': 'inkling-2-mini-iq3s-200k', 'identity_verified': True, 'upstream': {'n_ctx': 237568, 'model_path': 'Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt', 'alias': 'inkling-2-mini-iq3s-200k', 'ids': ['inkling-2-mini-iq3s-200k']}}"
+    },
+    {
+     "name": "health_context",
+     "ok": true,
+     "detail": "237568"
+    },
+    {
+     "name": "models_alias",
+     "ok": true,
+     "detail": "['inkling-2-mini-iq3s-200k']"
+    },
+    {
+     "name": "props_n_ctx",
+     "ok": true,
+     "detail": "237568"
+    },
+    {
+     "name": "chat_plain",
+     "ok": true,
+     "detail": "READY"
+    },
+    {
+     "name": "sse_incremental",
+     "ok": true,
+     "detail": "deltas=44 first=[0.727] last=[0.942]"
+    },
+    {
+     "name": "tool_call",
+     "ok": true,
+     "detail": "[{'id': 'call_f3404bfdb87747acb518ddcf', 'type': 'function', 'function': {'name': 'u71_service_restart', 'arguments': '{\"service\": \"ingest-api\"}'}}]"
+    },
+    {
+     "name": "tool_result_continuation",
+     "ok": true,
+     "detail": "code=200 'The ingest-api service has been restarted successfully.'"
+    },
+    {
+     "name": "legacy_name_accepted",
+     "ok": true,
+     "detail": "code=200 served='inkling-2-mini-iq3s-200k'"
+    }
+   ]
+  },
+  "soak_samples": [
+   {
+    "at": "2026-12-21T00:52:40+0400",
+    "healthy": true,
+    "health_code": 200,
+    "model": "inkling-2-mini-iq3s-200k",
+    "max_context": 237568,
+    "chat_ok": true,
+    "chat_code": 200,
+    "avail_gib": 41.41,
+    "vram_mib": 12927,
+    "temp_c": 58,
+    "util_pct": 63
+   },
+   {
+    "at": "2026-12-21T00:52:51+0400",
+    "healthy": true,
+    "health_code": 200,
+    "model": "inkling-2-mini-iq3s-200k",
+    "max_context": 237568,
+    "chat_ok": true,
+    "chat_code": 200,
+    "avail_gib": 41.41,
+    "vram_mib": 12927,
+    "temp_c": 52,
+    "util_pct": 99
+   }
+  ],
+  "router": {
+   "http": 200,
+   "body": {
+    "status": "ok",
+    "version": "fusion-v10.3-inkling-tokenrouter",
+    "keys": 10,
+    "qwen_ready": false,
+    "inkling_ready": true,
+    "tokenrouter_keys": 4,
+    "tokenrouter_chain": [
+     "z-ai/glm-5.3-flash-free",
+     "deepseek/deepseek-v4.1-flash-1214-free",
+     "deepseek/deepseek-v4.1-flash-1017-free"
+    ],
+    "chain": [
+     "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "nvidia/nemotron-3.5-super-vl:free",
+     "recursive/flint-v1.1:free",
+     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "liquid/lfm-3-1.7b:free",
+     "openrouter/free"
+    ],
+    "cooldowns_s": {}
+   }
+  },
+  "preserved_files": {
+   "prod_pack": {
+    "path": "<R8>\\models\\A_IQ3S\\Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+    "sha256": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+    "expected": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+    "unchanged": true
+   },
+   "dflash2_pack": {
+    "path": "<R8>\\models\\A_IQ3S_DFLASH2\\Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2.basalt",
+    "sha256": "66DC73349A760E0ACA3DA44B39ED284A406E2B624F14243FB985881C6B33DE02",
+    "expected": "66DC73349A760E0ACA3DA44B39ED284A406E2B624F14243FB985881C6B33DE02",
+    "unchanged": true
+   },
+   "prod_config": {
+    "path": "<R8>\\prod\\basalt_config_prod.json",
+    "sha256": "50AF00ED82BAA665356C566D8432693860A72AC137FB4757FEF396045FD52B98",
+    "expected": "50AF00ED82BAA665356C566D8432693860A72AC137FB4757FEF396045FD52B98",
+    "unchanged": true
+   },
+   "prod_controller": {
+    "path": "<R8>\\prod\\inkling_ctl_basalt.py",
+    "sha256": "19B40E904F94CC00555EAE1C89A53DB40C997DCC7CCA3443278343CBAB816957",
+    "expected": "19B40E904F94CC00555EAE1C89A53DB40C997DCC7CCA3443278343CBAB816957",
+    "unchanged": true
+   },
+   "health_shim": {
+    "path": "<R8>\\prod\\health_shim.py",
+    "sha256": "87D943075A070C2079F5D9833F0C835243A82AD570FCDEAC9B643529D44E4DE6",
+    "expected": "87D943075A070C2079F5D9833F0C835243A82AD570FCDEAC9B643529D44E4DE6",
+    "unchanged": true
+   },
+   "launcher": {
+    "path": "<LAB>\\U71_FUSION_V10\\fusion_launcher.py",
+    "sha256": "AB7B5AE3D8744CF765D0A0CFCC736935A24DDA872AD8DC10C436EBAF89C718AC",
+    "expected": "AB7B5AE3D8744CF765D0A0CFCC736935A24DDA872AD8DC10C436EBAF89C718AC",
+    "unchanged": true
+   },
+   "rollback_qwen": {
+    "path": "<R8>\\prod\\Rollback-To-Qwen.ps1",
+    "sha256": "2A4B9F4C5D6394C5876281AF9F8A48B7A197D8B2B1B0894DC2ECDEDEC6BAA679",
+    "expected": "2A4B9F4C5D6394C5876281AF9F8A48B7A197D8B2B1B0894DC2ECDEDEC6BAA679",
+    "unchanged": true
+   },
+   "engine_bin": {
+    "path": "<R8>\\work\\r6\\basalt\\basalt-v0.7.2-ampere.1-windows-x64\\bin\\basalt.exe",
+    "sha256": "2609A64D8B6042887488F6A7E3E1602391EE5265408748C7CC9CE622F7F62296",
+    "expected": "2609A64D8B6042887488F6A7E3E1602391EE5265408748C7CC9CE622F7F62296",
+    "unchanged": true
+   },
+   "config_A": {
+    "path": "<R8>\\work\\r8_dflash2\\configs\\config_A_dspark8.json",
+    "sha256": "88A6E1CB0999A2F281F828608768FF79AFDA7F371A146A410D9E52F09430D4E9",
+    "expected": "88A6E1CB0999A2F281F828608768FF79AFDA7F371A146A410D9E52F09430D4E9",
+    "unchanged": true
+   },
+   "config_B": {
+    "path": "<R8>\\work\\r8_dflash2\\configs\\config_B_dflash2.json",
+    "sha256": "8A3ADB657DDC88B84BC0D1D970A24BF78EEAD59E3F507BFC606E21570F5474E2",
+    "expected": "8A3ADB657DDC88B84BC0D1D970A24BF78EEAD59E3F507BFC606E21570F5474E2",
+    "unchanged": true
+   }
+  },
+  "watchdog_task_unregistered_after_restore": true,
+  "lease_disarmed": true
+ },
+ "local_evidence_paths": {
+  "work": "work/r8_dflash2",
+  "sealed_bundle": "evidence/R8_DFLASH2_EVIDENCE_20261221.zip",
+  "pre_window_snapshot": "work/r8_dflash2/pre_window_snapshot.json",
+  "benchmark_A": "evidence/r8_dflash2/A_dspark8",
+  "benchmark_B": "evidence/r8_dflash2/B_dflash2",
+  "preflight_B": "evidence/r8_dflash2/preflight_B",
+  "production_restore": "evidence/r8_dflash2/production_restore.json"
+ }
+}

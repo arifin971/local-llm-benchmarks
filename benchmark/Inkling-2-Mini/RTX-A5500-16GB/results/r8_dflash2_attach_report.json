@@ -1,0 +1,48 @@
+{
+ "task": "R8 DFlash2 separate pack attachment",
+ "created": "2026-12-21T00:21:23",
+ "source_pack": "<R8>\\models\\A_IQ3S\\Inkling-2-Mini-GSQ-RCO-IQ3_S.basalt",
+ "source_pack_sha256_before": "db26e45e11b666386df5b556f1f943c3b78db9cbb653fddf52310377e6f6c526",
+ "source_pack_sha256_expected": "DB26E45E11B666386DF5B556F1F943C3B78DB9CBB653FDDF52310377E6F6C526",
+ "source_pack_size": 12838863837,
+ "source_pack_mtime_after": 1797536322.2762454,
+ "production_pack_written": false,
+ "out_pack": "<R8>\\models\\A_IQ3S_DFLASH2\\Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2.basalt",
+ "out_pack_sha256": "66dc73349a760e0aca3da44b39ed284a406e2b624f14243fb985881c6b33de02",
+ "out_pack_size": 13472207973,
+ "out_pack_delta_bytes": 633344136,
+ "dflash2_section_sha256": "ba9816228f5ff833f85f8444817e294851eab6f433ffb6abd55ee5d920e3d3ea",
+ "dflash2_section_size": 622437376,
+ "dflash2_section_alignment": 4096,
+ "dflash2_tensor_count": 81,
+ "dflash2_plan_bytes": 622330880,
+ "official_config_sha256": "d094e435eb939e01fca6297f637c5af35e3da4b552f8e1ab0a181cd278a1cefa",
+ "official_drafter_sha256": "217980ab00d116693fa5946df7bbfd967caf5fac1f529afd541fbd470ddb54ee",
+ "official_repo": "incoai/Inkling-2-Mini-DFlash2",
+ "official_commit": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+ "tensor_compatibility": {
+  "checks": 20,
+  "tensors": 81,
+  "visits": 48,
+  "expected_plan_bytes": 622330880,
+  "problems": []
+ },
+ "preservation_verify": {
+  "original_non_meta_sections_preserved": 9,
+  "original_section_digests_verified": true,
+  "target_tensors_preserved_exact": 656,
+  "dflash2_tensors_verified": 81,
+  "dflash2_section_offset": 12840861696,
+  "dflash2_section_size": 622437376,
+  "dflash2_section_stored_digest_matches_file": true,
+  "spot_checks": [
+   "hidden_norm F32 vs raw BF16",
+   "selector.pred full unpadded rows vs raw BF16",
+   "blk.0.attn_k Q8 recomputed via converter._job"
+  ],
+  "undo_dir": "<R8>\\work\\r8_dflash2\\undo\\attach_20261221_001940"
+ },
+ "undo_dir_for_new_pack": "<R8>\\work\\r8_dflash2\\undo\\attach_20261221_001940",
+ "elapsed_s": 102.9,
+ "note": "All original non-meta sections are byte-identical in place; all 656 original target tensor entries and all non-dspark target metadata keys preserved; dspark metadata removed, orphan dspark/weights section retained byte-identical but unreferenced."
+}

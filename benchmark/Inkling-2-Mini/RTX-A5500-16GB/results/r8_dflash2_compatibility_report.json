@@ -1,0 +1,91 @@
+{
+ "created": "2026-12-21T00:33:53",
+ "binary": {
+  "path": "<R8>\\work\\r6\\basalt\\basalt-v0.7.2-ampere.1-windows-x64\\bin\\basalt.exe",
+  "sha256": "2609A64D8B6042887488F6A7E3E1602391EE5265408748C7CC9CE622F7F62296",
+  "bytes": 154263040,
+  "source_tag": "v0.7.2-ampere.1",
+  "source_commit": "a9e0d930aff45fe4e0ab9fe926a65cf43d31ea84",
+  "cuda_elf_cubin_audit": {
+   "total": 174,
+   "arch_counts": {
+    "86": 174
+   },
+   "non_sm86": 0
+  },
+  "cuda_ptx_audit": {
+   "total": 156,
+   "arch_counts": {
+    "86": 156
+   },
+   "non_sm86": 0
+  },
+  "strings_dflash2": 254,
+  "strings_dflash2_log": 9,
+  "strings_inkling2_dflash2_key": 1,
+  "strings_dspark": 7
+ },
+ "tensor_compatibility": {
+  "checks": 20,
+  "tensors": 81,
+  "visits": 48,
+  "expected_plan_bytes": 622330880,
+  "problems": []
+ },
+ "dflash2_weights_static_estimate": {
+  "plan_allocated_bytes_before_finish": 658172044,
+  "plan_allocated_gib": 0.613,
+  "after_finish_fp4_conversion_bytes": 491546764,
+  "after_finish_gib": 0.458,
+  "dspark_r7_log_gib": 0.43,
+  "notes": "DFlash2 allocations: selector pred/succ BF16 on GPU (sm86 head_cols=200058), Q8 projections (including block q/wo/gate/up/down), wk/wv fp4 planes, fc Q8 + Q8-planes copy, conv Q8 planes; finish() converts block q/wo/gate/up/down Q8 to NVFP4 planes in place (net reclaim ~158.9 MiB). Session rings ~43 MiB from KV pool. Actual startup memory/placement verified by preflight_B in maintenance window.",
+  "finish_net_reclaim_bytes": 166625280
+ },
+ "actual_drafter_activation": {
+  "status": "PASS - verified inside maintenance window preflight B (production stopped)",
+  "preflight_ok": true,
+  "boot_s": 8.6,
+  "checks": {
+   "http_ready_loaded_ctx": true,
+   "ctx_on_props": true,
+   "drafter_is_dflash2": true,
+   "drafter_dflash2_log": true,
+   "dflash2_block_products_log": true,
+   "no_dspark_drafter": true,
+   "vram_reserve_1536": true,
+   "kv_pool_237568": true,
+   "weights_loaded": true,
+   "engine_alive_after_idle": true,
+   "no_oom_error_in_log": true,
+   "gpu_headroom_ok": true,
+   "host_ram_ok": true
+  },
+  "startup_evidence": {
+   "vram_reserve": "12-21 00:41:07 basalt inkling2: VRAM reserve: 1536 MiB (--vram-reserve-mib)",
+   "drafter_plan": "12-21 00:41:07 basalt inkling2: drafter: DFlash 2, 5 non-causal sliding-window layers (window 2048) reading target visits 5, 23, 41, 0.61 GiB on the GPU (NVFP4 block/head/KV planes, Q8 convs & fc, rank-256 selector)",
+   "drafter_compaction": "12-21 00:41:12 basalt inkling2: drafter: DFlash 2 block products in NVFP4 planes, 158.9 MiB freed",
+   "kv_pool": "12-21 00:41:08 basalt inkling2: KV pool: 2567 MiB, 237568 positions across the 1 slot (237568 a slot when all are full; one slot can reach 237568)",
+   "experts_plan": "12-21 00:41:07 basalt inkling2: experts: 541 of 3072 in RAM (1.50 GiB, the least routed by the profile), 7.55 GiB on the card with 156 MiB of prompt staging, so --max-context 237568 fits",
+   "weights_loaded": "12-21 00:41:08 basalt inkling2: weights on the GPU: dense 1.14 GiB, experts 7.38 GiB; the embedding in host memory (0.86 GiB)",
+   "cpu_pool_workers": "12-21 00:41:08 basalt inkling2: experts in RAM run on the CPU: 11 pool workers",
+   "vram_free_loaded": "12-21 00:41:13 basalt serve: 3422 MiB of VRAM free with everything loaded",
+   "startup_placement_replan": "12-21 00:41:07 basalt inkling2: warning: startup placement: 1310 MiB short beside the requested context; replanning fixed experts (1/3)",
+   "elastic_spill_start": "12-21 00:41:13 basalt inkling2: elastic spill: serving start; expert copies 541 -> 541 (0 loaned after); 3486 MiB free, 1538.00 MiB paid mapped, 0.00 MiB to map; copy set b85d34067871d68f"
+  },
+  "idle_memory_summary": {
+   "min_free_vram_mib": 3341,
+   "max_used_vram_mib": 12833,
+   "max_temp_c": 41,
+   "min_avail_ram_gib": 42.25
+  },
+  "log_gib_plan": 0.61,
+  "log_freed_mib": 158.9,
+  "kv_pool_mib": 2567,
+  "kv_pool_positions": 237568,
+  "experts_in_ram": 541,
+  "experts_in_ram_gib": 1.5,
+  "vram_free_with_everything_loaded_mib": 3422,
+  "comparison_note": "DFlash2 all-sliding-window rings keep pool at 2567 MiB (vs DSpark 3458 MiB in R7) while 0.61 GiB plan -> 158.9 MiB freed; actual GPU memory fits at ctx 237568 with 1536 MiB reserve, 3422 MiB VRAM free loaded, 541/3072 experts in RAM (1.50 GiB), idle min free 3341 MiB, max temp 41 C, min avail RAM 42.25 GiB."
+ },
+ "verdict_static": "compiled SM86 support and 81-tensor compatibility verified statically"
+}

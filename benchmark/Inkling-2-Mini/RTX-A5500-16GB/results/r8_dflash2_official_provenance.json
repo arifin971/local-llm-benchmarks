@@ -1,0 +1,62 @@
+{
+ "task": "R8 DFlash2 attachment - official pinned drafter provenance",
+ "repo": "incoai/Inkling-2-Mini-DFlash2",
+ "pinned_commit": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+ "retrieved": [
+  {
+   "url": "https://huggingface.co/incoai/Inkling-2-Mini-DFlash2/resolve/4f9088ea66c21f2b99ed657d1941c306b03e84d2/config.json",
+   "path": "work/r8_dflash2/official/config.json",
+   "bytes": 1311,
+   "sha256": "D094E435EB939E01FCA6297F637C5AF35E3DA4B552F8E1AB0A181CD278A1CEFA",
+   "http_etag": "\"757cd692eced9a0d8a23f13462fa9e4313f4524a\""
+  },
+  {
+   "url": "https://huggingface.co/api/models/incoai/Inkling-2-Mini-DFlash2/tree/4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+   "path": "work/r8_dflash2/official/hf_tree.json",
+   "note": "Official repository tree metadata only; no model weights were downloaded."
+  }
+ ],
+ "config_checks": {
+  "architectures": [
+   "DFlash2DraftModel"
+  ],
+  "hidden_size": 2304,
+  "num_hidden_layers": 5,
+  "num_attention_heads": 32,
+  "num_key_value_heads": 8,
+  "head_dim": 128,
+  "intermediate_size": 6912,
+  "vocab_size": 201024,
+  "sliding_window": 2048,
+  "dflash_block_size": 8,
+  "mask_token_id": 200056,
+  "target_layer_ids": [
+   5,
+   23,
+   41,
+   48
+  ],
+  "conv_kernel_size": 2,
+  "conv_group_size": 16,
+  "selector_rank": 256,
+  "selector_top_k": 16,
+  "selector_softcap_mode": "after_correction",
+  "final_logit_softcapping": 30.0
+ },
+ "official_model_artifact": {
+  "path": "model.safetensors",
+  "size": 989975616,
+  "lfs_sha256": "217980ab00d116693fa5946df7bbfd967caf5fac1f529afd541fbd470ddb54ee",
+  "source": "hf_tree.json lfs.oid for pinned commit; file not downloaded in this task"
+ },
+ "local_drafter_artifact": {
+  "path_alias": "<R2>/models/dflash2.safetensors",
+  "bytes": 989975616,
+  "sha256": "217980AB00D116693FA5946DF7BBFD967CAF5FAC1F529AFD541FBD470DDB54EE",
+  "tensor_count": 81,
+  "all_tensors_bf16": true,
+  "matches_official_size": true,
+  "matches_official_sha256": true
+ },
+ "verdict": "Local BF16 drafter is byte-identical (SHA-256 and size) to the official pinned model.safetensors LFS object; only official config.json was retrieved."
+}
