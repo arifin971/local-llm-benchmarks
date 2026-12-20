@@ -1,0 +1,20 @@
+{
+ "files": [
+  "watchdog_restore_v2.ps1"
+ ],
+ "original": "work/r8/watchdog_restore.ps1 (preserved, task unregistered after R8)",
+ "fixes": [
+  "idempotent: checks /health (loaded, identity_verified, model=inkling-2-mini-iq3s-200k, context=237568) first; if already healthy logs ALREADY_HEALTHY and disarms without restarting",
+  "atomic lease write (tmp+Move-Item) and DryRun mode",
+  "stops only candidate processes/port 18093; never touches basalt.exe or production ports 8080/18090/18790/18180",
+  "starts incumbent only via scheduled task \\U71\\U71_Inkling_Owner; polls health up to HealthTimeoutSec; sets armed=false/restored_by_watchdog=true ONLY after verified healthy; on failure keeps armed=true for retry and logs RESTORE_FAILED",
+  "logs to watchdog.log and journal JSONL; handles malformed/missing lease safely"
+ ],
+ "tests": {
+  "powershell_parser_errors": 0,
+  "dryrun_expired_lease_prod_healthy": "RC=0, log ALREADY_HEALTHY, journal watchdog_already_healthy, lease file untouched in dry run",
+  "dryrun_expired_lease_unreachable_health": "RC=0, log DRYRUN would stop candidate processes on port 18093 and start scheduled task, journal watchdog_dryrun_would_restore",
+  "live_production_touched": false
+ },
+ "verdict": "PASS (syntax + dry-run tests; no expiry/maintenance window triggered)"
+}

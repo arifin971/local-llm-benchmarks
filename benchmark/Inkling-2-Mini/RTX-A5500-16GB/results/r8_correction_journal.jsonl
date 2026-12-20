@@ -1,0 +1,13 @@
+{"ts": "2026-12-20T22:25:29", "event": "correction_campaign_started", "telemetry_pid": 1904, "production_left_live": true}
+{"ts": "2026-12-20T23:05:47", "event": "source_feasibility_assessment_started", "production_live": true, "no_gpu_window": true, "items": ["vmm_mixed_layouts", "qsa_layer_stream", "gdn_replay_verify", "237568_residency", "prefill_chunks_4096_6144_8192", "inkling_dflash2_basalt_ampere"]}
+{"event": "assessment_item1_vmm", "verdict": "statically_feasible_with_generalization_not_qualified", "active_layers": 40, "mtp_layer40_unused": true, "groups": 5, "gate_bypass": false, "ts": "2026-12-20T23:29:52"}
+{"event": "assessment_item2_qsa_layer_stream", "verdict": "root_cause_found_not_fixed_or_gpu_qualified", "root_cause": "load_layer reads host history without flushing dirty GPU hot slots; writeback_layer_rows writes back into hot slots", "kill_switch": "BEL_QSA_LAYER_STREAM=0", "ts": "2026-12-20T23:29:52"}
+{"event": "assessment_item3_gdn_replay", "verdict": "unresolved_correctness_blocker", "safe_fallback": "sequential verification n_rs_seq=0 or no drafter", "ts": "2026-12-20T23:29:52"}
+{"event": "assessment_item4_237568_residency", "verdict": "host_backed_fits_tunable_vmm_gpu_resident_blocked_by_item1_2", "ts": "2026-12-20T23:29:52"}
+{"event": "assessment_item5_prefill_chunks", "verdict": "not_safe_or_authorized_probe_vram_and_item2_block", "ts": "2026-12-20T23:29:52"}
+{"event": "assessment_item6_inkling_dflash2", "verdict": "runtime_supported_in_basalt_ampere_pack_artifact_blocker", "ts": "2026-12-20T23:29:52"}
+{"event": "benchmark_elimination_fix_tested", "file": "bench_r8_gate.py", "unit_tests": 9, "integration_test": "pass", "ts": "2026-12-20T23:29:52"}
+{"event": "watchdog_v2_tested_dryrun", "file": "watchdog_restore_v2.ps1", "parse_errors": 0, "dryrun_healthy": "pass", "dryrun_cold": "pass", "ts": "2026-12-20T23:29:52"}
+{"event": "decision_no_gpu_window", "reason": "no material architectural acceleration demonstrated and correctness-qualified; production kept live; documented technical blockers", "ts": "2026-12-20T23:29:52"}
+{"event": "feasibility_and_fixes_complete_decision", "gpu_window_authorized": false, "production_live": true, "technical_blockers_documented": true, "ts": "2026-12-20T23:34:19"}
+{"event": "correction_publish_start", "branch": "dell-inkling-2-mini-r5", "additive_only": true, "ts": "2026-12-20T23:34:19"}

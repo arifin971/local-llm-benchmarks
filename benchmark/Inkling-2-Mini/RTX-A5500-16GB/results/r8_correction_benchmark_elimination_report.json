@@ -1,0 +1,18 @@
+{
+ "files": [
+  "bench_r8_gate.py",
+  "test_correction.py",
+  "integration_test_gate.py"
+ ],
+ "derived_from": "work/r8/bench_r8.py (original preserved)",
+ "fixes": [
+  "automatic elimination on first mandatory failure: HTTP/error, finish_reason=length, empty answer, validator_fail, answer/reasoning repetition > threshold (default 0.5), cached HTTP error or prefix reuse failure (cached_n<199000 or prompt_n>400); skips cached continuation and all remaining tasks after elimination",
+  "explicit suite_complete / partial / eliminated / elimination_task / elimination_reasons in qualification.json; partial run can never be reported as complete",
+  "atomic qualification.json + gpu_samples.json + disk counters flushed after every task and in finally on exceptions; summary recomputed on partial data; sampler stopped/joined",
+  "pure evaluate_elimination() unit-tested; CPU-only mock-server integration verified X1 pass+cached, X2 eliminated (length+repetition), X2 cached skipped, X3 skipped, suite_complete=false, summary/gpu_samples flushed"
+ ],
+ "unit_test_output": "BENCH_GATE_COMPILE_OK\nELIMINATION_RULES_OK 9\n",
+ "integration_test_output": "{\n \"exit_zero\": true,\n \"eliminated\": true,\n \"elimination_task_X2\": true,\n \"reasons_has_length\": true,\n \"reasons_has_repetition\": true,\n \"tasks_completed_X1_X2\": true,\n \"X3_skipped\": true,\n \"X2_cached_skipped\": true,\n \"X1_cached_present\": true,\n \"suite_complete_false\": true,\n \"summary_flushed\": true,\n \"gpu_samples_flushed\": true,\n \"mock_calls\": 3\n}\nGATE_INTEGRATION_OK elapsed_s 1.35\n",
+ "gpu_used": false,
+ "verdict": "PASS (CPU-only tests; original history preserved)"
+}

@@ -1,0 +1,20 @@
+{
+ "journal_file": "work/r8/correction_journal/telemetry.jsonl",
+ "journal_pid": "28488",
+ "interval_s": 20,
+ "samples": 179,
+ "first_ts": "2026-12-20T22:27:01",
+ "last_ts": "2026-12-20T23:32:48",
+ "production_healthy_samples": 179,
+ "router_inkling_ready_samples": 179,
+ "production_uptime_pct_during_assessment": 100.0,
+ "gpu_used_mib_min_max": [
+  13019,
+  13019
+ ],
+ "gpu_free_mib_min": 3155,
+ "gpu_temp_c_max": 38,
+ "avail_ram_gib_min": 41.63,
+ "note": "Continuous journal kept throughout source feasibility preparation; no benchmark requests, no GPU engine launch, no production stop/restart was issued.",
+ "compute_only_notes": "The only GPU-touching commands were read-only nvidia-smi telemetry queries; no CUDA kernel/model test or benchmark was run."
+}
