@@ -1,0 +1,132 @@
+{
+  "round": "R9 corrective 529 context-fit and token accounting",
+  "date": "2026-12-21",
+  "sanitized": true,
+  "production_engine": {
+    "changed": false,
+    "model": "inkling-2-mini-iq3s-200k",
+    "context_window_tokens": 237568,
+    "framing_reserve_tokens": 8,
+    "restarted": false
+  },
+  "root_causes": [
+    "gateway forwarded max_tokens=32768 without fitting to remaining engine context",
+    "gateway rewrote upstream 400 invalid_request_error into 529 overloaded_error",
+    "gateway dropped cache_read_input_tokens and cache_creation_input_tokens from usage",
+    "gateway count_tokens used request_bytes//4 instead of engine tokenizer",
+    "shim upstream timeout 900s did not match gateway timeout 1800s"
+  ],
+  "fixes": {
+    "gateway": "fusion-v10.4-inkling-context-fit",
+    "shim": "inkling-shim/2.1",
+    "gateway_context_fit": "exact /v1/messages/count_tokens preflight; max_tokens=min(requested, n_ctx-prompt-8); no retry/fallback/reset/truncation",
+    "error_passthrough": "upstream 4xx status/type/message preserved; 5xx/timeouts retain real status detail",
+    "usage_accounting": "input_tokens, output_tokens, cache_read_input_tokens, cache_creation_input_tokens preserved in JSON and SSE",
+    "count_tokens": "forwarded to engine for Inkling",
+    "timeouts_seconds": {"gateway": 1800, "shim": 1800},
+    "shim_context_fit": "applies to all direct 18180 callers (Zotac reverse-bridge path) and normalizes non-stream usage cache fields"
+  },
+  "regression": {
+    "dell_existing_failing_session": {
+      "before": {
+        "client_http_equivalent_error": 529,
+        "upstream_status": 400,
+        "upstream_error_type": "invalid_request_error",
+        "prompt_tokens": 206061,
+        "requested_max_tokens": 32768,
+        "max_allowed_max_tokens": 31499
+      },
+      "after": {
+        "upstream_status": 200,
+        "client_error_529": false,
+        "result": "FINAL_ACCEPT_OK",
+        "is_error": false,
+        "elapsed_s": 156.3,
+        "prompt_tokens_engine": 232426,
+        "fitted_max_tokens": 5134,
+        "repeated_529": false
+      },
+      "original_backup_sha256": "1a1c08b2cd01c81071f8038b3ae45fea175aef3c390ec2466d836884695fa261",
+      "original_backup_preserved": true
+    },
+    "context_fit_and_cache_accounting": {
+      "dell_shim_8080_direct": {
+        "requested_max_tokens": 999999,
+        "http": 200,
+        "text": "DELL_SHIM_FIT_OK",
+        "first_usage": {"input_tokens": 39, "output_tokens": 90, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0},
+        "repeat_usage": {"input_tokens": 1, "output_tokens": 90, "cache_read_input_tokens": 38, "cache_creation_input_tokens": 0},
+        "repeat_total_input": 39,
+        "stream_events": 90
+      },
+      "razer_bridge_18180_direct": {
+        "requested_max_tokens": 999999,
+        "http": 200,
+        "text": "RZ_BRIDGE_FIT_OK",
+        "first_usage": {"input_tokens": 38, "output_tokens": 97, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0},
+        "repeat_usage": {"input_tokens": 1, "output_tokens": 97, "cache_read_input_tokens": 37, "cache_creation_input_tokens": 0},
+        "repeat_total_input": 38,
+        "stream_events": 97
+      },
+      "razer_gateway_18790": {
+        "requested_max_tokens": 999999,
+        "http": 200,
+        "text": "RZ_ROUTER_FIT_OK",
+        "first_usage": {"input_tokens": 35, "output_tokens": 96, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0},
+        "repeat_usage": {"input_tokens": 1, "output_tokens": 96, "cache_read_input_tokens": 34, "cache_creation_input_tokens": 0},
+        "repeat_total_input": 35
+      },
+      "zotac_direct_18180_path": {
+        "machine_online_at_final_run": false,
+        "path": "Zotac loopback 18180 reverse-forward -> Razer 18180 -> Dell shim 8080",
+        "context_fit_verified_at_shared_endpoint": true,
+        "endpoints_verified": ["dell_shim_8080_direct", "razer_bridge_18180_direct"],
+        "zotac_shortcut_verified_earlier_in_corrective_window": true
+      }
+    },
+    "cache_creation_tokens": {
+      "live_engine_native_flow": "local KV reuse only; no cache-write metering; cache_creation_input_tokens is 0 when absent and normalized/preserved as 0",
+      "synthetic_unit": {
+        "input_tokens": 7,
+        "output_tokens": 3,
+        "cache_read_input_tokens": 100,
+        "cache_creation_input_tokens": 321,
+        "preserved_json": true,
+        "preserved_sse_message_start": true,
+        "preserved_sse_message_delta": true
+      }
+    },
+    "concurrency": {
+      "requests": 4,
+      "workers": 4,
+      "paths": ["gateway_18790", "gateway_18790", "shim_8080", "shim_8080"],
+      "all_http_200": true,
+      "elapsed_s": 5.29,
+      "no_529": true,
+      "cache_fields_present": true
+    },
+    "error_and_timeout_handling": {
+      "overcontext_nonstream": {"http": 400, "error_type": "invalid_request_error", "prompt_tokens": 1200016, "context_tokens": 237568},
+      "overcontext_stream": {"http": 200, "sse_error_type": "invalid_request_error", "not_529": true},
+      "malformed_json": {"http": 400, "error_type": "invalid_request_error"},
+      "timeout_unit": {"status": 529, "error_type": "overloaded_error", "detail": "TimeoutError: timed out"},
+      "gateway_timeout_s": 1800,
+      "shim_timeout_s": 1800
+    },
+    "preserved": {
+      "production_engine_pid_unchanged": true,
+      "production_engine_process_not_restarted": true,
+      "provider_shortcuts_untouched": true,
+      "other_provider_configs_untouched": true,
+      "permission_settings_untouched": true,
+      "bridge_services_untouched": true,
+      "rollback_assets_untouched": true,
+      "original_session_backup_preserved": true
+    }
+  },
+  "artifacts": {
+    "gateway_version": "fusion-v10.4-inkling-context-fit",
+    "shim_version": "inkling-shim/2.1",
+    "local_sanitized_evidence_ref": "fix_529_20261221"
+  }
+}
