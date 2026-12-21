@@ -77,10 +77,17 @@
         "repeat_total_input": 35
       },
       "zotac_direct_18180_path": {
-        "machine_online_at_final_run": false,
+        "machine_online_at_final_run": true,
         "path": "Zotac loopback 18180 reverse-forward -> Razer 18180 -> Dell shim 8080",
         "context_fit_verified_at_shared_endpoint": true,
-        "endpoints_verified": ["dell_shim_8080_direct", "razer_bridge_18180_direct"],
+        "endpoints_verified": ["zotac_direct_18180", "dell_shim_8080_direct", "razer_bridge_18180_direct"],
+        "requested_max_tokens": 999999,
+        "http": 200,
+        "text": "ZOTAC_FIT_OK",
+        "first_usage": {"input_tokens": 41, "output_tokens": 92, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0},
+        "repeat_usage": {"input_tokens": 1, "output_tokens": 92, "cache_read_input_tokens": 40, "cache_creation_input_tokens": 0},
+        "repeat_total_input": 41,
+        "overcontext_http": 400,
         "zotac_shortcut_verified_earlier_in_corrective_window": true
       }
     },

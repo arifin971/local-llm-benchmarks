@@ -69,10 +69,11 @@ Across the local gateway, production shim, and Basalt engine (captured before th
     input 38 / cache_read 0 / cache_creation 0; repeat input 1 + cache_read 37 = total 38.
   - Razer gateway `18790/inkling`: HTTP 200; first input 35 / cache_read 0 /
     cache_creation 0; repeat input 1 + cache_read 34 = total 35.
-  - Zotac device was offline (Tailscale) during the final run; its direct loopback `18180`
-    is a reverse forward to Razer `18180` -> Dell shim `8080`, and both the shim and Razer
-    `18180` endpoints passed the fit/cache checks above. The Zotac shortcut launcher was
-    validated earlier in the same corrective window.
+  - Zotac direct loopback `18180` (reverse forward -> Razer `18180` -> Dell shim `8080`,
+    coming online during the final run): HTTP 200 with `max_tokens=999999` fitted; first
+    usage input 41 / cache_read 0 / cache_creation 0 (text `ZOTAC_FIT_OK`); repeat input 1
+    + cache_read 40 = total 41 (output 92); over-context prompt returned HTTP 400 directly
+    through the same `18180` path.
 - Cache-creation tokens: the local engine uses KV reuse only and emits no cache-write
   metering, so `cache_creation_input_tokens` is 0 in live responses. Synthetic regression
   confirmed input 7 / output 3 / cache_read 100 / cache_creation 321 is preserved intact in
